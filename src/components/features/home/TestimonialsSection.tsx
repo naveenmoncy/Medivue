@@ -5,7 +5,7 @@ import { testimonials } from "@/data/homepage";
 
 export function TestimonialsSection() {
   return (
-    <section className="bg-brand-white py-16 sm:py-20 lg:py-24">
+    <section className="bg-brand-white py-20 sm:py-24">
       <Container>
         <SectionHeading
           level="h2"
@@ -24,8 +24,8 @@ export function TestimonialsSection() {
             ))}
           </div>
         ) : (
-          <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-4 rounded-2xl border border-dashed border-brand-border bg-brand-soft px-6 py-10 text-center">
-            <span className="grid size-12 place-items-center rounded-full bg-brand-white text-brand-primary">
+          <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border-2 border-dashed border-brand-border bg-brand-soft px-6 py-10 text-center">
+            <span className="grid size-12 place-items-center rounded-full bg-brand-primary text-brand-white">
               <MessageSquareQuote aria-hidden="true" size={23} />
             </span>
             <p className="text-sm font-medium text-brand-muted">Patient stories will be shared here with permission.</p>

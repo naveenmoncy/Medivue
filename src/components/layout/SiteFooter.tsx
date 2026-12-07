@@ -13,7 +13,7 @@ const socialLinks = [
 function FooterLinkGroup({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
   return (
     <section aria-label={title}>
-      <h2 className="mb-4 text-sm font-semibold text-brand-white">{title}</h2>
+      <h2 className="mv-eyebrow mb-5 text-[0.72rem] text-brand-secondary">{title}</h2>
       <ul className="space-y-2.5">
         {links.map((link, index) => (
           <li key={`${link.href}-${link.label}-${index}`}>
@@ -32,14 +32,17 @@ function FooterLinkGroup({ title, links }: { title: string; links: readonly { la
 
 export function SiteFooter() {
   return (
-    <footer className="no-print bg-brand-primary text-brand-white">
-      <Container className="py-12 sm:py-14">
+    <footer className="no-print relative isolate overflow-hidden bg-brand-primary text-brand-white">
+      <div aria-hidden="true" className="mv-watermark-light absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="h-1.5 w-full bg-brand-secondary" />
+      <Container className="py-14 sm:py-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <Link href="/" aria-label="Medivue home" className="inline-flex rounded bg-brand-white p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary">
+            <Link href="/" aria-label="Medivue home" className="inline-flex rounded-xl bg-brand-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary">
               <MedivueLogo className="w-24 sm:w-28" />
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-6 text-white/70">{siteConfig.description}</p>
+            <p className="mt-5 max-w-xs font-heading text-lg font-semibold leading-snug text-brand-white">{siteConfig.description}</p>
+            <p className="mv-eyebrow mt-3 whitespace-nowrap text-[0.62rem] tracking-[0.2em] text-brand-secondary">Every step back to life.</p>
             {socialLinks.length > 0 ? (
               <ul className="mt-5 flex items-center gap-3" aria-label="Social media">
                 {socialLinks.map(({ label, href }) => (
@@ -64,7 +67,7 @@ export function SiteFooter() {
           <FooterLinkGroup title="Explore" links={siteConfig.footer.quickLinks} />
 
           <section aria-label="Contact information">
-            <h2 className="mb-4 text-sm font-semibold text-brand-white">Contact</h2>
+            <h2 className="mv-eyebrow mb-5 text-[0.72rem] text-brand-secondary">Contact</h2>
             <ul className="space-y-3">
               <li><Link href="/clinics" className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><MapPin aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.clinicName}<br />{siteConfig.location}</span></Link></li>
               <li><a href={siteConfig.phoneHref} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Phone aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.phone}</span></a></li>
@@ -75,7 +78,7 @@ export function SiteFooter() {
           </section>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {siteConfig.name}. All rights reserved.</p>
           <nav aria-label="Legal links" className="flex flex-wrap gap-x-5 gap-y-2">
             {siteConfig.footer.legalLinks.map((link) => (

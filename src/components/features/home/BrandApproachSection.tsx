@@ -1,20 +1,32 @@
-import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { brandMessaging, medivueApproach, servicePillars } from "@/data/brand";
+import { brandMessaging, medivueApproach } from "@/data/brand";
 
 export function BrandApproachSection() {
   return (
-    <section className="bg-brand-soft py-16 sm:py-20">
+    <section className="mv-chevrons relative isolate overflow-hidden py-20 text-brand-white sm:py-24">
       <Container>
-        <SectionHeading level="h2" subtitle="The Medivue Approach" title={brandMessaging.positioning} description="Personalised care and rehabilitation grounded in four principles." />
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {medivueApproach.map((item) => <article key={item.title} className="rounded-2xl border border-brand-border bg-brand-white p-5"><h3 className="text-xl font-semibold text-brand-primary">{item.title}</h3><p className="mt-2 text-sm leading-6 text-brand-muted">{item.description}</p></article>)}
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <SectionHeading
+            level="h2"
+            align="left"
+            tone="dark"
+            subtitle="The Medivue Approach"
+            title={brandMessaging.positioning}
+            description="Personalised care and rehabilitation grounded in four principles."
+          />
+          <ol className="grid gap-px overflow-hidden rounded-3xl bg-brand-white/15 sm:grid-cols-2">
+            {medivueApproach.map((item, index) => (
+              <li key={item.title} className="bg-brand-primary p-6 sm:p-7">
+                <span className="font-heading text-3xl font-bold text-brand-secondary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-xl font-bold text-brand-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-brand-white/80">{item.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {servicePillars.map((pillar) => <article key={pillar.slug} className="overflow-hidden rounded-2xl border border-brand-border bg-brand-white"><Image src={pillar.image} alt={pillar.alt} width={600} height={360} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="aspect-[16/9] w-full object-cover"/><h3 className="p-4 font-semibold text-brand-text">{pillar.title}</h3></article>)}
-        </div>
-        <p className="mx-auto mt-10 max-w-3xl text-center text-lg font-semibold leading-7 text-brand-primary">{brandMessaging.promise}</p>
       </Container>
     </section>
   );

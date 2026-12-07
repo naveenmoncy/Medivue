@@ -50,3 +50,29 @@ export const servicePillars = [
     programs: [],
   },
 ] as const;
+
+// Programme copy as printed on the Medivue inauguration services sheet.
+export const programmeGroups = {
+  womensHealth: {
+    title: "Women’s Health & Wellness",
+    strapline: "Every woman. Every stage. Every step.",
+    programmes: [
+      { title: "Medical Weight Management & Fitness", description: "Structured programmes for sustainable weight loss, fitness, strength and long-term well-being." },
+      { title: "PCOS & Metabolic Health", description: "Personalised exercise and lifestyle support for metabolic health and weight management." },
+      { title: "Pelvic Health & Rehabilitation", description: "Specialised care for pelvic floor function, core stability, comfort and confidence." },
+      { title: "Pregnancy & Postnatal Care", description: "Support through pregnancy, childbirth recovery and the return to an active lifestyle." },
+      { title: "Menopause & Healthy Ageing", description: "Muscle strength, bone health, mobility and balance through every stage of ageing." },
+    ],
+  },
+  rehabilitation: {
+    title: "Fitness & Specialised Rehabilitation",
+    strapline: "Beyond recovery. Towards better living.",
+    programmes: [
+      { title: "Neurological Physiotherapy & Rehabilitation", description: "Regaining movement, balance, coordination and functional independence." },
+      { title: "Orthopaedic & Musculoskeletal Physiotherapy", description: "Pain management, restoring mobility and rebuilding strength for everyday function." },
+      { title: "Sports Physiotherapy & Performance Rehabilitation", description: "Injury recovery, restored performance and a safe return to sport." },
+      { title: "Weight Management, Fitness & Lifestyle Rehabilitation", description: "A structured journey to sustainable health, fitness and an active, independent life." },
+    ],
+  },
+  closingLine: "Recovery is not just about getting better. It is about getting back to life.",
+} as const;

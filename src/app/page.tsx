@@ -5,6 +5,7 @@ import { ClinicsSection } from "@/components/features/home/ClinicsSection";
 import { FinalCTASection } from "@/components/features/home/FinalCTASection";
 import { HeroSection } from "@/components/features/home/HeroSection";
 import { HowItWorksSection } from "@/components/features/home/HowItWorksSection";
+import { ProgrammesSection } from "@/components/features/home/ProgrammesSection";
 import { OnlineConsultationSection } from "@/components/features/home/OnlineConsultationSection";
 import { ProfessionalsSection } from "@/components/features/home/ProfessionalsSection";
 import { ServicesSection } from "@/components/features/home/ServicesSection";
@@ -15,6 +16,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <AboutSection />
+      <ProgrammesSection />
       <BrandApproachSection />
       <ServicesSection />
       <CareOptionsSection />

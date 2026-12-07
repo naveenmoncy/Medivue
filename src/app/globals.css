@@ -13,8 +13,10 @@
   --color-border: color-mix(in srgb, var(--color-primary) 14%, var(--color-white));
   --color-primary-soft: color-mix(in srgb, var(--color-primary) 8%, var(--color-white));
   --color-secondary-soft: color-mix(in srgb, var(--color-secondary) 22%, var(--color-white));
+  --color-primary-deep: color-mix(in srgb, var(--color-primary) 82%, #000);
   --font-body-brand: "Source Sans 3", Arial, sans-serif;
-  --font-heading-brand: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  /* Josefin Sans stands in for Moirest (geometric, as in the printed Medivue collateral). */
+  --font-heading-brand: "Josefin Sans", "Century Gothic", Futura, sans-serif;
 }
 
 @theme inline {
@@ -29,6 +31,7 @@
   --color-brand-border: var(--color-border);
   --color-brand-primary-soft: var(--color-primary-soft);
   --color-brand-secondary-soft: var(--color-secondary-soft);
+  --color-brand-primary-deep: var(--color-primary-deep);
   --font-sans: var(--font-body-brand);
   --font-heading: var(--font-heading-brand);
 }
@@ -76,7 +79,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading-brand);
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: 0;
 }
 
@@ -100,31 +103,146 @@ svg {
   color: var(--color-text);
 }
 
-.home-hero-background {
+/* ---------- Medivue brand motifs (from the printed collateral) ---------- */
+
+/* Spaced capitals used for eyebrows and sub-lines, e.g. "EVERY STEP BACK TO LIFE." */
+.mv-eyebrow {
+  font-family: var(--font-heading-brand);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* The short green rule that sits above headlines in the brand pieces. */
+.mv-rule {
+  display: block;
+  width: 3.5rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-secondary);
+}
+
+/* Slanted photo frames, echoing the diagonal strokes of the AV mark. */
+.mv-slant {
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.mv-slant-soft {
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+
+.mv-slant-edge {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+}
+
+/* A thin green diagonal stroke, used as an accent between photos. */
+.mv-stroke {
+  position: absolute;
+  width: 10px;
+  border-radius: 5px;
+  background: var(--color-secondary);
+  transform: skewX(-22deg);
+}
+
+/* Blue bands with a diagonal top edge, as on the invitation and services sheet. */
+.mv-band-diagonal {
+  clip-path: polygon(0 3.5rem, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (min-width: 1024px) {
+  .mv-band-diagonal {
+    clip-path: polygon(0 5.5rem, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Faint oversized diagonal strokes in the background, after the brochure watermark. */
+.mv-watermark {
+  pointer-events: none;
   background-image:
-    radial-gradient(
-      ellipse at 78% 20%,
-      color-mix(in srgb, var(--color-secondary) 35%, transparent),
-      transparent 34%
-    ),
-    radial-gradient(
-      ellipse at 96% 88%,
-      color-mix(in srgb, var(--color-primary) 62%, transparent),
-      transparent 42%
+    linear-gradient(
+      58deg,
+      transparent 0 44%,
+      color-mix(in srgb, var(--color-primary) 5%, transparent) 44% 56%,
+      transparent 56% 100%
     ),
     linear-gradient(
-      115deg,
-      color-mix(in srgb, var(--color-primary) 84%, var(--color-white)) 0%,
-      var(--color-primary) 100%
+      58deg,
+      transparent 0 62%,
+      color-mix(in srgb, var(--color-primary) 4%, transparent) 62% 70%,
+      transparent 70% 100%
     );
 }
 
-.home-hero-grid {
+.mv-watermark-light {
+  pointer-events: none;
   background-image:
-    linear-gradient(color-mix(in srgb, var(--color-white) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-white) 7%, transparent) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: linear-gradient(to left, black, transparent 88%);
+    linear-gradient(
+      58deg,
+      transparent 0 44%,
+      color-mix(in srgb, var(--color-white) 6%, transparent) 44% 56%,
+      transparent 56% 100%
+    ),
+    linear-gradient(
+      58deg,
+      transparent 0 62%,
+      color-mix(in srgb, var(--color-white) 5%, transparent) 62% 70%,
+      transparent 70% 100%
+    );
+}
+
+/* Business-card texture: a quiet repeat of chevrons on Medivue Blue. */
+.mv-chevrons {
+  background-color: var(--color-primary);
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--color-white) 3.5%, transparent) 25%, transparent 25%),
+    linear-gradient(225deg, color-mix(in srgb, var(--color-white) 3.5%, transparent) 25%, transparent 25%);
+  background-size: 96px 96px;
+  background-position: 0 0, 48px 0;
+}
+
+/* Softer sweep for bands that carry white text across their full width. */
+.mv-gradient-cta {
+  background-image: linear-gradient(
+    118deg,
+    var(--color-primary) 0%,
+    var(--color-primary) 58%,
+    color-mix(in srgb, var(--color-primary) 72%, var(--color-secondary)) 84%,
+    color-mix(in srgb, var(--color-primary) 52%, var(--color-secondary)) 100%
+  );
+}
+
+/* Blue-to-green sweep from the brochure cover. */
+.mv-gradient {
+  background-image:
+    linear-gradient(
+      118deg,
+      var(--color-primary) 0%,
+      var(--color-primary) 42%,
+      color-mix(in srgb, var(--color-primary) 55%, var(--color-secondary)) 74%,
+      var(--color-secondary) 100%
+    );
+}
+
+.brand-hero-overlay {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-primary) 0%,
+    color-mix(in srgb, var(--color-primary) 88%, transparent) 45%,
+    color-mix(in srgb, var(--color-primary) 20%, transparent) 100%
+  );
+}
+
+/* Kept for pages that still reference the previous hero / CTA backgrounds. */
+.home-hero-background,
+.home-final-cta-background {
+  background-image: linear-gradient(
+    118deg,
+    var(--color-primary) 0%,
+    var(--color-primary) 55%,
+    color-mix(in srgb, var(--color-primary) 60%, var(--color-secondary)) 100%
+  );
 }
 
 .home-visual-pattern {
@@ -134,20 +252,6 @@ svg {
   );
   background-size: 20px 20px;
   mask-image: linear-gradient(to bottom right, black, transparent 80%);
-}
-
-.home-final-cta-background {
-  background-image:
-    radial-gradient(
-      ellipse at 88% 12%,
-      color-mix(in srgb, var(--color-secondary) 30%, transparent),
-      transparent 34%
-    ),
-    linear-gradient(
-      120deg,
-      var(--color-primary),
-      color-mix(in srgb, var(--color-primary) 78%, var(--color-white))
-    );
 }
 
 @media (prefers-reduced-motion: reduce) {

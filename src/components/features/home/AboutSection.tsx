@@ -7,24 +7,38 @@ import { siteImages } from "@/data/images";
 
 export function AboutSection() {
   return (
-    <section className="bg-brand-white py-16 sm:py-20 lg:py-24">
-      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <Image src={siteImages.about.src} alt={siteImages.about.alt} width={900} height={600} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-3xl object-cover object-[center_35%] sm:aspect-[3/2]" />
-          <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue patients or staff.</p>
+    <section className="bg-brand-white py-20 sm:py-24 lg:py-28">
+      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="relative">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] mv-slant-edge">
+            <Image
+              src={siteImages.brandScrubsRehab.src}
+              alt={siteImages.brandScrubsRehab.alt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-[60%_center]"
+            />
+          </div>
+          <div className="absolute -bottom-6 right-4 max-w-[15rem] rounded-2xl bg-brand-primary p-5 text-brand-white shadow-xl sm:right-8">
+            <p className="mv-eyebrow text-[0.68rem] text-brand-secondary">Our promise</p>
+            <p className="mt-2 font-heading text-base font-semibold leading-snug">
+              {brandMessaging.promise}
+            </p>
+          </div>
+          <p className="mt-2 text-xs text-brand-muted">Illustrative brand visual; not identified Medivue staff or patients.</p>
         </div>
         <div>
           <SectionHeading
             level="h2"
             align="left"
             subtitle="About Medivue"
-            title={brandMessaging.positioning}
+            title="We go beyond treatment."
             description={brandMessaging.introduction}
           />
-          <p className="mt-4 max-w-xl text-base text-brand-muted">
-            {brandMessaging.promise}
+          <p className="mt-6 border-l-4 border-brand-secondary pl-5 font-heading text-xl font-semibold leading-snug text-brand-primary">
+            {brandMessaging.tagline}
           </p>
-          <Button href="/about" variant="outline" className="mt-7">
+          <Button href="/about" variant="outline" className="mt-8">
             Learn More About Us
           </Button>
         </div>

@@ -5,7 +5,7 @@ import { careSteps } from "@/data/homepage";
 
 export function HowItWorksSection() {
   return (
-    <section className="bg-brand-soft py-16 sm:py-20 lg:py-24">
+    <section className="bg-brand-white py-20 sm:py-24">
       <Container>
         <SectionHeading
           level="h2"
@@ -13,23 +13,22 @@ export function HowItWorksSection() {
           title="Getting Started Is Simple"
           description="A few clear steps can help you explore your options and learn what comes next."
         />
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 xl:grid-cols-4">
+        <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+          <span aria-hidden="true" className="absolute left-[12%] right-[12%] top-8 hidden h-0.5 bg-brand-border xl:block" />
           {careSteps.map(({ title, description, Icon }, index) => (
-            <li key={title} className="relative rounded-2xl border border-brand-border bg-brand-white p-5 sm:p-6">
-              <div className="flex items-center justify-between">
-                <span className="grid size-12 place-items-center rounded-full bg-brand-secondary/25 text-brand-primary">
-                  <Icon aria-hidden="true" size={23} strokeWidth={1.7} />
-                </span>
-                <span className="font-mono text-sm font-medium text-brand-muted">
+            <li key={title} className="relative text-center">
+              <span className="relative mx-auto grid size-16 place-items-center rounded-full bg-brand-primary text-brand-white ring-8 ring-brand-white">
+                <Icon aria-hidden="true" size={24} strokeWidth={1.7} />
+                <span className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-brand-secondary pt-0.5 font-heading text-xs font-bold text-brand-text">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-              </div>
-              <h3 className="mt-5 text-base font-semibold text-brand-text">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-brand-muted">{description}</p>
+              </span>
+              <h3 className="mt-6 text-lg font-bold text-brand-primary">{title}</h3>
+              <p className="mx-auto mt-2 max-w-60 text-sm leading-6 text-brand-muted">{description}</p>
             </li>
           ))}
         </ol>
-        <div className="mt-8 flex justify-center">
+        <div className="mt-12 flex justify-center">
           <Button href="/book-appointment">Book an Appointment</Button>
         </div>
       </Container>
