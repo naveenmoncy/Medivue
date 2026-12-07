@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
 import { siteImages } from "@/data/images";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "About Medivue | Your Partner in Recovery",
@@ -15,14 +16,14 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <section className="home-hero-background text-brand-white">
-        <Container className="py-16 sm:py-20 lg:py-24">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-brand-secondary">About Medivue</p>
-          <h1 className="max-w-4xl text-4xl font-semibold text-brand-white sm:text-5xl">{aboutContent.tagline}</h1>
-          <p className="mt-4 text-xl font-semibold text-brand-secondary">{aboutContent.secondaryTagline}</p>
-          <p className="mt-6 max-w-3xl text-base leading-7 text-brand-white/85 sm:text-lg">{aboutContent.introduction}</p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="About Medivue"
+        title={aboutContent.tagline}
+        description={aboutContent.introduction}
+        image={{ src: siteImages.brandResistanceRehab.src, alt: siteImages.brandResistanceRehab.alt, caption: "Illustrative brand visual", objectPosition: "center" }}
+      >
+        <p className="font-heading text-xl font-bold text-brand-primary">{aboutContent.secondaryTagline}</p>
+      </PageHero>
       <section className="bg-brand-white py-14 sm:py-16">
         <Container className="grid items-center gap-10 lg:grid-cols-2">
           <div>

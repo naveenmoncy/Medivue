@@ -243,7 +243,7 @@ export function BookingWizard() {
           <div className="mt-8 border-t border-brand-border pt-7">
             {step === 1 ? (
               <form onSubmit={continueStep}>
-                <h2 className="mb-5 text-xl font-semibold text-brand-text">How would you like to receive care?</h2>
+                <h2 className="mb-5 text-xl font-bold text-brand-primary">How would you like to receive care?</h2>
                 <AppointmentTypeSelector value={details.appointmentType} onChange={(value) => update("appointmentType", value)} />
                 {errors.appointmentType ? <p className="mt-3 text-sm text-red-700">{errors.appointmentType}</p> : null}
                 <div className="mt-8 flex justify-end"><Button type="submit">Continue</Button></div>
@@ -252,7 +252,7 @@ export function BookingWizard() {
 
             {step === 2 ? (
               <form onSubmit={continueStep} className="space-y-6">
-                <h2 className="text-xl font-semibold text-brand-text">Choose a service and location</h2>
+                <h2 className="text-xl font-bold text-brand-primary">Choose a service and location</h2>
                 <FormField label="Healthcare service" error={errors.serviceSlug} htmlFor="booking-service">
                   <select id="booking-service" value={details.serviceSlug} onChange={(event) => {
                     const service = services.find((item) => item.slug === event.target.value);
@@ -295,7 +295,7 @@ export function BookingWizard() {
             {step === 3 ? (
               <form onSubmit={continueStep} className="space-y-7">
                 <div>
-                  <h2 className="text-xl font-semibold text-brand-text">Patient and contact details</h2>
+                  <h2 className="text-xl font-bold text-brand-primary">Patient and contact details</h2>
                   <p className="mt-2 rounded-xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted">This is a website preview. Do not enter real personal or medical information. Details entered here are not submitted to Medivue.</p>
                 </div>
                 {details.appointmentType === "home" ? (
@@ -340,7 +340,7 @@ export function BookingWizard() {
 
             {step === 4 ? (
               <form onSubmit={continueStep} className="space-y-6">
-                <h2 className="text-xl font-semibold text-brand-text">Choose your preferred date and time</h2>
+                <h2 className="text-xl font-bold text-brand-primary">Choose your preferred date and time</h2>
                 <p className="rounded-xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted">Your preferred time is a request and is subject to confirmation by Medivue. These are preferences, not available appointment slots.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <FormField label="Preferred appointment date" error={errors.date} htmlFor="booking-preferred-appointment-date">
@@ -359,16 +359,16 @@ export function BookingWizard() {
 
             {step === 5 ? (
               <div>
-                <h2 className="text-xl font-semibold text-brand-text">Review your appointment request</h2>
+                <h2 className="text-xl font-bold text-brand-primary">Review your appointment request</h2>
                 <p className="mt-2 rounded-xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted">This is a frontend demonstration. No appointment will be submitted or confirmed.</p>
                 <div className="mt-6 grid gap-7 sm:grid-cols-2">
-                  <section><h3 className="font-semibold text-brand-text">Appointment information</h3><dl className="mt-2">
+                  <section><h3 className="font-bold text-brand-primary">Appointment information</h3><dl className="mt-2">
                     <SummaryRow label="Appointment type" value={details.appointmentType === "clinic" ? "Clinic appointment" : "Home visit"} />
                     <SummaryRow label="Healthcare service" value={selectedService?.name ?? "Not selected"} />
                     <SummaryRow label={details.appointmentType === "clinic" ? "Clinic location" : "Home visit address"} value={appointmentLocation} />
                     <SummaryRow label="Preferred date" value={details.date} /><SummaryRow label="Preferred time" value={details.timeRange} />
                   </dl></section>
-                  <section><h3 className="font-semibold text-brand-text">People and contact</h3><dl className="mt-2">
+                  <section><h3 className="font-bold text-brand-primary">People and contact</h3><dl className="mt-2">
                     <SummaryRow label="Patient name" value={patientName} />
                     {details.bookingForSomeoneElse ? <><SummaryRow label="Booking person" value={details.contactName} /><SummaryRow label="Relationship" value={details.relationship} /></> : null}
                     <SummaryRow label="Mobile number" value={details.contactMobile} />

@@ -7,6 +7,8 @@ import { services } from "@/data/services";
 import { servicePillars } from "@/data/brand";
 import Image from "next/image";
 import Link from "next/link";
+import { PageHero } from "@/components/ui/PageHero";
+import { siteImages } from "@/data/images";
 
 export const metadata: Metadata = {
   title: "Our Healthcare Services | Medivue",
@@ -17,15 +19,18 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-brand-soft py-16 sm:py-20 lg:py-24">
-        <Container>
-          <SectionHeading
-            subtitle="Medivue Healthcare & Wellness"
-            title="Our Healthcare Services"
-            description="Restoring Movement. Rebuilding Strength. Empowering Independence."
-          />
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Medivue Healthcare & Wellness"
+        crumb="Services"
+        title="Our Healthcare Services"
+        description="Restoring Movement. Rebuilding Strength. Empowering Independence."
+        image={{ src: siteImages.brandWellnessStretch.src, alt: siteImages.brandWellnessStretch.alt, caption: "Illustrative brand visual" }}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href="/book-appointment">Book an Appointment</Button>
+          <Button href="/contact" variant="outline">Ask About a Programme</Button>
+        </div>
+      </PageHero>
 
       <section className="bg-brand-white py-12 sm:py-16" aria-label="Medivue service pillars">
         <Container>
@@ -61,7 +66,7 @@ export default function ServicesPage() {
       <section className="bg-brand-soft py-14 sm:py-16">
         <Container className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-brand-border bg-brand-white p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
-            <h2 className="text-xl font-semibold text-brand-text sm:text-2xl">
+            <h2 className="text-xl font-bold text-brand-primary sm:text-2xl">
               Explore the next step for your care
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-brand-muted sm:text-base">

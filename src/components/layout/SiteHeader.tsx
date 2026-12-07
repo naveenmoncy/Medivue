@@ -32,7 +32,7 @@ function NavigationLinks({ links, pathname, mobile = false, onNavigate }: Naviga
             aria-current={isActive ? "page" : undefined}
             className={
               mobile
-                ? `rounded-lg border-l-4 px-3 py-3 font-heading text-sm font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary ${isActive ? "border-brand-secondary bg-brand-soft text-brand-primary" : "border-transparent text-brand-text"}`
+                ? `rounded-lg border-l-4 px-3 py-3 font-heading mv-eyebrow transition-colors hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary ${isActive ? "border-brand-secondary bg-brand-soft text-brand-primary" : "border-transparent text-brand-text"}`
                 : `relative whitespace-nowrap py-2 font-heading text-[0.78rem] font-semibold uppercase tracking-[0.14em] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-brand-secondary after:transition-transform hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary ${isActive ? "text-brand-primary after:scale-x-100" : "text-brand-text after:scale-x-0 hover:after:scale-x-100"}`
             }
           >

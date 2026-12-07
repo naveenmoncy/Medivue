@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | Medivue",
@@ -42,18 +42,14 @@ const termsSections = [
 export default function TermsAndConditionsPage() {
   return (
     <>
-      <section className="bg-brand-soft py-14 sm:py-20">
-        <Container>
-          <SectionHeading level="h1" subtitle="Website information" title="Terms and Conditions" description="Preliminary website terms for company review." />
-        </Container>
-      </section>
+      <PageHero eyebrow="Website information" crumb="Terms and Conditions" title="Terms and Conditions" description="Preliminary website terms for company review." />
       <section className="bg-brand-white py-12 sm:py-16">
         <Container className="max-w-4xl">
           <p className="rounded-2xl border border-brand-secondary bg-brand-soft p-5 text-sm font-semibold leading-6 text-brand-text">DRAFT — NOT APPROVED. This page is not legal advice or a final legal document. It requires review by Medivue management and legal advisers.</p>
           <div className="mt-8 space-y-8">
             {termsSections.map((section) => (
               <section key={section.title} aria-labelledby={`terms-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-                <h2 id={`terms-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="text-2xl font-semibold text-brand-text">{section.title}</h2>
+                <h2 id={`terms-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="text-2xl font-bold text-brand-primary">{section.title}</h2>
                 <p className="mt-3 text-sm leading-7 text-brand-muted">{section.text}</p>
               </section>
             ))}

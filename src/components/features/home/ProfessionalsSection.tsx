@@ -22,7 +22,7 @@ export function ProfessionalsSection() {
         </div>
         <div>
           <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] mv-slant-edge">
-            <Image src={siteImages.about.src} alt={siteImages.about.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[center_35%]" />
+            <Image src={siteImages.fitness.src} alt={siteImages.fitness.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue professionals.</p>
         </div>

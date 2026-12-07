@@ -4,55 +4,30 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VisualPlaceholder } from "@/components/ui/VisualPlaceholder";
-import Image from "next/image";
+import { PageHero } from "@/components/ui/PageHero";
 
 interface ServicePageTemplateProps {
   service: HealthcareService;
 }
 
 export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
-  const { name, description, overview, whoMayBenefit, careTopics, Icon, image } = service;
+  const { name, description, overview, whoMayBenefit, careTopics, image } = service;
 
   return (
     <>
-      <section className="bg-brand-soft py-14 sm:py-16 lg:py-20">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-brand-primary">
-              Medivue Healthcare Service
-            </p>
-            <h1 className="text-4xl font-semibold tracking-tight text-brand-text sm:text-5xl">
-              {name}
-            </h1>
-            <p className="mt-5 max-w-2xl text-base text-brand-muted sm:text-lg">{description}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button href="/book-appointment">Book an Appointment</Button>
-              <Button href="/contact" variant="outline">
-                Contact Medivue
-              </Button>
-            </div>
-          </div>
-          {image ? (
-            <div>
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={900}
-                height={600}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-                className="aspect-[4/3] w-full rounded-3xl object-cover sm:aspect-[3/2]"
-                style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
-              />
-              <p className="mt-2 text-xs text-brand-muted">
-                Illustrative stock photo; pictured people are not Medivue staff or patients.
-              </p>
-            </div>
-          ) : (
-            <VisualPlaceholder Icon={Icon} label={`${name} service information`} tone="blue" className="min-h-64 sm:min-h-80" />
-          )}
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Medivue Healthcare Service"
+        crumb={name}
+        parent={{ label: "Services", href: "/services" }}
+        title={name}
+        description={description}
+        image={image ? { src: image.src, alt: image.alt, objectPosition: image.objectPosition, caption: "Illustrative stock photo; pictured people are not Medivue staff or patients." } : undefined}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href="/book-appointment">Book an Appointment</Button>
+          <Button href="/contact" variant="outline">Contact Medivue</Button>
+        </div>
+      </PageHero>
 
       <section className="bg-brand-white py-14 sm:py-16 lg:py-20">
         <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -61,10 +36,10 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
               <HeartPulse aria-hidden="true" size={24} />
             </span>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-primary">
+              <p className="mv-eyebrow text-brand-primary">
                 Service Overview
               </p>
-              <h2 className="mt-2 text-2xl font-semibold text-brand-text">About {name}</h2>
+              <h2 className="mt-2 text-2xl font-bold text-brand-primary">About {name}</h2>
             </div>
           </div>
           <p className="max-w-3xl text-base leading-7 text-brand-muted">{overview}</p>
@@ -148,10 +123,10 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       <section className="bg-brand-white py-14 sm:py-16">
         <Container className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-brand-border bg-brand-soft p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-primary">
+            <p className="mv-eyebrow text-brand-primary">
               Meet the Professionals
             </p>
-            <h2 className="mt-2 text-xl font-semibold text-brand-text sm:text-2xl">
+            <h2 className="mt-2 text-xl font-bold text-brand-primary sm:text-2xl">
               Learn about Medivue’s healthcare professionals
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-brand-muted sm:text-base">
@@ -167,7 +142,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
       <section className="home-final-cta-background py-14 text-brand-white sm:py-16">
         <Container>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-secondary">
+            <p className="mv-eyebrow text-brand-secondary">
               Next Steps
             </p>
             <h2 className="mt-2 text-2xl font-semibold text-brand-white sm:text-3xl">

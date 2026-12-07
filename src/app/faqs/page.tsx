@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { faqCategories } from "@/data/faqs";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | Medivue",
@@ -11,16 +11,12 @@ export const metadata: Metadata = {
 export default function FAQsPage() {
   return (
     <>
-      <section className="bg-brand-soft py-14 sm:py-20">
-        <Container>
-          <SectionHeading level="h1" subtitle="Help and information" title="Frequently Asked Questions" description="Find general information about Medivue services and the demonstration features on this website. Contact Medivue to confirm details for your enquiry." />
-        </Container>
-      </section>
+      <PageHero eyebrow="Help and information" crumb="FAQs" title="Frequently Asked Questions" description="Find general information about Medivue services and the demonstration features on this website. Contact Medivue to confirm details for your enquiry." />
       <div className="bg-brand-white py-12 sm:py-16">
         <Container className="max-w-4xl space-y-10">
           {faqCategories.map((category, index) => (
             <section key={category.title} aria-labelledby={`faq-category-${index}`}>
-              <h2 id={`faq-category-${index}`} className="text-2xl font-semibold text-brand-text">{category.title}</h2>
+              <h2 id={`faq-category-${index}`} className="text-2xl font-bold text-brand-primary">{category.title}</h2>
               <div className="mt-4 divide-y divide-brand-border rounded-2xl border border-brand-border bg-brand-white px-5">
                 {category.questions.map((item) => (
                   <details key={item.question} className="group py-4">

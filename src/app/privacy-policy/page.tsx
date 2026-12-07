@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Medivue",
@@ -42,18 +42,14 @@ const policySections = [
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <section className="bg-brand-soft py-14 sm:py-20">
-        <Container>
-          <SectionHeading level="h1" subtitle="Website information" title="Privacy Policy" description="A preliminary website privacy draft for review." />
-        </Container>
-      </section>
+      <PageHero eyebrow="Website information" crumb="Privacy Policy" title="Privacy Policy" description="A preliminary website privacy draft for review." />
       <section className="bg-brand-white py-12 sm:py-16">
         <Container className="max-w-4xl">
           <p className="rounded-2xl border border-brand-secondary bg-brand-soft p-5 text-sm font-semibold leading-6 text-brand-text">DRAFT — NOT APPROVED. This page requires review by Medivue management and legal advisers before it is treated as the company’s final Privacy Policy.</p>
           <div className="mt-8 space-y-8">
             {policySections.map((section) => (
               <section key={section.title} aria-labelledby={`privacy-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
-                <h2 id={`privacy-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="text-2xl font-semibold text-brand-text">{section.title}</h2>
+                <h2 id={`privacy-${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} className="text-2xl font-bold text-brand-primary">{section.title}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-3 text-sm leading-7 text-brand-muted">{paragraph}</p>)}
               </section>
             ))}

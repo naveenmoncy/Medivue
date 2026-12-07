@@ -114,14 +114,14 @@ export function ConsultationWizard() {
           <div className="booking-print-document rounded-3xl border border-brand-border bg-brand-white p-6 brand-shadow sm:p-10">
             <header className="border-b border-brand-border pb-6">
               <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand-primary">Online Consultation Request Preview</p>
-              <h2 id="consultation-confirmation-title" className="mt-2 text-3xl font-semibold text-brand-text">Demonstration request created</h2>
+              <h2 id="consultation-confirmation-title" className="mt-2 text-3xl font-bold text-brand-primary">Demonstration request created</h2>
               <p className="mt-5 inline-flex rounded-full bg-brand-secondary/30 px-4 py-2 text-xs font-bold tracking-wide text-brand-text">DEMONSTRATION ONLY — NOT SUBMITTED</p>
               <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-brand-muted">Demonstration reference ID</p>
               <p className="mt-1 break-all font-mono text-base font-semibold text-brand-text sm:text-lg">{referenceId}</p>
             </header>
             <div className="mt-6 grid gap-x-10 sm:grid-cols-2">
               <section aria-labelledby="consultation-summary-heading">
-                <h3 id="consultation-summary-heading" className="text-lg font-semibold text-brand-text">Request details</h3>
+                <h3 id="consultation-summary-heading" className="text-lg font-bold text-brand-primary">Request details</h3>
                 <dl className="mt-2">
                   <SummaryRow label="Consultation area" value={area?.name ?? ""} />
                   <SummaryRow label="Enquiry message" value={details.message} />
@@ -130,7 +130,7 @@ export function ConsultationWizard() {
                 </dl>
               </section>
               <section aria-labelledby="consultation-contact-heading" className="mt-6 sm:mt-0">
-                <h3 id="consultation-contact-heading" className="text-lg font-semibold text-brand-text">People and contact</h3>
+                <h3 id="consultation-contact-heading" className="text-lg font-bold text-brand-primary">People and contact</h3>
                 <dl className="mt-2">
                   <SummaryRow label="Patient name" value={patientName} />
                   {details.bookingForSomeoneElse ? <><SummaryRow label="Booking person" value={details.contactName} /><SummaryRow label="Relationship" value={details.relationship} /></> : null}
@@ -159,7 +159,7 @@ export function ConsultationWizard() {
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand-primary">Consultation enquiry</p>
-          <h2 id="consultation-request-title" className="mt-2 text-3xl font-semibold text-brand-text sm:text-4xl">Request an Online Consultation</h2>
+          <h2 id="consultation-request-title" className="mt-2 text-3xl font-bold text-brand-primary sm:text-4xl">Request an Online Consultation</h2>
           <p className="mx-auto mt-3 max-w-2xl text-brand-muted">Share a few details for a demonstration request. Medivue would need to confirm suitability and arrangements.</p>
           <p className="mx-auto mt-5 max-w-3xl rounded-2xl border border-brand-secondary bg-brand-white p-4 text-left text-sm leading-6 text-brand-muted">This is a website preview. Do not enter real personal or medical information. Details entered here are not submitted to Medivue.</p>
         </div>
@@ -169,7 +169,7 @@ export function ConsultationWizard() {
             {step === 1 ? (
               <form onSubmit={submitStep} className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-semibold text-brand-text">What would you like to discuss?</h3>
+                  <h3 className="text-xl font-bold text-brand-primary">What would you like to discuss?</h3>
                   <p className="mt-2 text-sm text-brand-muted">Choose an enquiry topic. This does not confirm online service availability.</p>
                 </div>
                 <FormField label="Consultation area" htmlFor="consultation-area">
@@ -193,7 +193,7 @@ export function ConsultationWizard() {
             {step === 2 ? (
               <form onSubmit={submitStep} className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-semibold text-brand-text">When would you prefer to talk?</h3>
+                  <h3 className="text-xl font-bold text-brand-primary">When would you prefer to talk?</h3>
                   <p className="mt-2 rounded-xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted">Your preferred date and time are requests and are subject to confirmation by Medivue. These are not available appointment slots.</p>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -213,7 +213,7 @@ export function ConsultationWizard() {
             {step === 3 ? (
               <form onSubmit={submitStep} className="space-y-6">
                 <div>
-                  <h3 className="text-xl font-semibold text-brand-text">Who is this request for?</h3>
+                  <h3 className="text-xl font-bold text-brand-primary">Who is this request for?</h3>
                   <p className="mt-2 text-sm text-brand-muted">Only share the contact details needed for this website preview.</p>
                 </div>
                 <div className="flex items-center gap-3 rounded-xl border border-brand-border p-4">
@@ -244,7 +244,7 @@ export function ConsultationWizard() {
 
             {step === 4 ? (
               <div>
-                <h3 className="text-xl font-semibold text-brand-text">Review your consultation request</h3>
+                <h3 className="text-xl font-bold text-brand-primary">Review your consultation request</h3>
                 <p className="mt-2 rounded-xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted">This is a website preview. No consultation request will be submitted to Medivue.</p>
                 <div className="mt-6 grid gap-7 sm:grid-cols-2">
                   <section><h4 className="font-semibold text-brand-text">Consultation preferences</h4><dl className="mt-2">

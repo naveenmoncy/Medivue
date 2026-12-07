@@ -12,11 +12,11 @@ export function AboutSection() {
         <div className="relative">
           <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] mv-slant-edge">
             <Image
-              src={siteImages.brandScrubsRehab.src}
-              alt={siteImages.brandScrubsRehab.alt}
+              src={siteImages.about.src}
+              alt={siteImages.about.alt}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[60%_center]"
+              className="object-cover object-[center_35%]"
             />
           </div>
           <div className="absolute -bottom-6 right-4 max-w-[15rem] rounded-2xl bg-brand-primary p-5 text-brand-white shadow-xl sm:right-8">
@@ -25,7 +25,7 @@ export function AboutSection() {
               {brandMessaging.promise}
             </p>
           </div>
-          <p className="mt-2 text-xs text-brand-muted">Illustrative brand visual; not identified Medivue staff or patients.</p>
+          <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue patients or staff.</p>
         </div>
         <div>
           <SectionHeading

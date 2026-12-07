@@ -42,7 +42,7 @@ export function BookingConfirmation({ details, referenceId, onStartAgain }: Book
 
           <div className="mt-6 grid gap-x-10 sm:grid-cols-2">
             <section aria-labelledby="confirmation-appointment-heading">
-              <h2 id="confirmation-appointment-heading" className="text-lg font-semibold text-brand-text">Appointment details</h2>
+              <h2 id="confirmation-appointment-heading" className="text-lg font-bold text-brand-primary">Appointment details</h2>
               <dl className="mt-2">
                 <Detail label="Appointment type" value={details.appointmentType === "clinic" ? "Clinic appointment request" : "Home visit request"} />
                 <Detail label="Healthcare service" value={details.serviceName} />
@@ -52,7 +52,7 @@ export function BookingConfirmation({ details, referenceId, onStartAgain }: Book
               </dl>
             </section>
             <section aria-labelledby="confirmation-people-heading" className="mt-6 sm:mt-0">
-              <h2 id="confirmation-people-heading" className="text-lg font-semibold text-brand-text">Contact details</h2>
+              <h2 id="confirmation-people-heading" className="text-lg font-bold text-brand-primary">Contact details</h2>
               <dl className="mt-2">
                 <Detail label="Patient name" value={details.patientName} />
                 {details.bookingForSomeoneElse ? <Detail label="Booking person" value={`${details.contactName} (${details.relationship})`} /> : null}

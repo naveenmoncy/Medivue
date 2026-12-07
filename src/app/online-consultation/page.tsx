@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { servicePillars } from "@/data/brand";
 import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Online Consultation | Medivue",
@@ -41,24 +42,18 @@ const faqs = [
 export default function OnlineConsultationPage() {
   return (
     <>
-      <section className="overflow-hidden bg-brand-primary text-brand-white">
-        <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:py-20">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-secondary">Online consultation</p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight text-brand-white sm:text-5xl lg:text-6xl">Healthcare Guidance, Wherever You Are.</h1>
-            <p className="mt-5 max-w-xl text-lg leading-7 text-white/85">Explore Medivue’s healthcare services and enquire about online consultation options from the convenience of your location.</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="#request-form" className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-white bg-brand-white px-5 py-2.5 text-sm font-semibold text-brand-primary transition-colors hover:bg-brand-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-white">Request an Online Consultation <ArrowRight aria-hidden="true" className="ml-2 shrink-0" size={17} /></Link>
-              <Button href="#how-it-works" variant="outline" className="border-white text-brand-white hover:bg-white/10">How it works</Button>
-            </div>
-            <p className="mt-5 max-w-xl text-sm leading-6 text-white/75">This page describes a consultation enquiry preview. Live scheduling and online consultations are not connected.</p>
-          </div>
-          <figure className="relative min-h-72 overflow-hidden rounded-3xl border border-white/20 sm:min-h-96 lg:min-h-[28rem]">
-            <Image src={siteImages.onlineConsultation.src} alt={siteImages.onlineConsultation.alt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-brand-primary/80 px-4 py-3 text-xs text-white/90">Illustrative healthcare image</figcaption>
-          </figure>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Online consultation"
+        title="Healthcare Guidance, Wherever You Are."
+        description="Explore Medivue’s healthcare services and enquire about online consultation options from the convenience of your location."
+        image={{ src: siteImages.onlineConsultation.src, alt: siteImages.onlineConsultation.alt, caption: "Illustrative healthcare image" }}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href="#request-form">Request an Online Consultation <ArrowRight aria-hidden="true" size={16} /></Button>
+          <Button href="#how-it-works" variant="outline">How it works</Button>
+        </div>
+        <p className="mt-5 max-w-xl text-sm leading-6 text-brand-muted">This page describes a consultation enquiry preview. Live scheduling and online consultations are not connected.</p>
+      </PageHero>
 
       <section className="bg-brand-white py-14 sm:py-20">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -80,14 +75,14 @@ export default function OnlineConsultationPage() {
             {servicePillars.map((pillar) => (
               <article key={pillar.slug} className="rounded-2xl border border-brand-border bg-brand-white p-5 sm:p-6">
                 <span className="grid size-11 place-items-center rounded-xl bg-brand-primary-soft text-brand-primary"><CheckCircle2 aria-hidden="true" size={22} /></span>
-                <h3 className="mt-4 text-lg font-semibold text-brand-text">{pillar.title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-brand-primary">{pillar.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-muted">{pillar.description || "Enquire about this area and ask Medivue whether an online discussion may be suitable."}</p>
               </article>
             ))}
             {services.map((service) => (
               <article key={service.slug} className="rounded-2xl border border-brand-border bg-brand-white p-5 sm:p-6">
                 <span className="grid size-11 place-items-center rounded-xl bg-brand-secondary-soft text-brand-primary"><service.Icon aria-hidden="true" size={22} /></span>
-                <h3 className="mt-4 text-lg font-semibold text-brand-text">{service.name}</h3>
+                <h3 className="mt-4 text-lg font-bold text-brand-primary">{service.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-muted">{service.description} Online suitability and availability must be confirmed by Medivue.</p>
               </article>
             ))}
@@ -103,7 +98,7 @@ export default function OnlineConsultationPage() {
             {journeySteps.map((item, index) => (
               <li key={item.title} className="rounded-2xl border border-brand-border bg-brand-white p-5">
                 <span className="grid size-10 place-items-center rounded-full bg-brand-primary text-base font-bold text-brand-white">{index + 1}</span>
-                <h3 className="mt-4 text-lg font-semibold text-brand-text">{item.title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-brand-primary">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-muted">{item.description}</p>
               </li>
             ))}
@@ -118,7 +113,7 @@ export default function OnlineConsultationPage() {
             {benefits.map(({ Icon, title, description }) => (
               <li key={title} className="rounded-2xl border border-brand-border bg-brand-white p-5">
                 <Icon aria-hidden="true" className="text-brand-primary" size={24} />
-                <h3 className="mt-4 font-semibold text-brand-text">{title}</h3>
+                <h3 className="mt-4 font-bold text-brand-primary">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-muted">{description}</p>
               </li>
             ))}
@@ -137,7 +132,7 @@ export default function OnlineConsultationPage() {
           </div>
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand-primary">Healthcare professionals</p>
-            <h2 className="mt-2 text-3xl font-semibold text-brand-text">Professional guidance begins with listening.</h2>
+            <h2 className="mt-2 text-3xl font-bold text-brand-primary">Professional guidance begins with listening.</h2>
             <p className="mt-4 text-brand-muted">Learn about Medivue’s healthcare professionals and services. Verified professional profiles will be shared when available.</p>
             <Button href="/professionals" variant="outline" className="mt-6">Meet our professionals <ArrowRight aria-hidden="true" className="ml-2" size={17} /></Button>
           </div>

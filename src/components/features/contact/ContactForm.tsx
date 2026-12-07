@@ -43,13 +43,13 @@ export function ContactForm() {
   return (
     <section id="enquiry-form" aria-labelledby="enquiry-form-title" className="scroll-mt-24 rounded-3xl border border-brand-border bg-brand-white p-5 brand-shadow sm:p-8">
       <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand-primary">Customer enquiry</p>
-      <h2 id="enquiry-form-title" className="mt-2 text-3xl font-semibold text-brand-text">Send an enquiry preview</h2>
+      <h2 id="enquiry-form-title" className="mt-2 text-3xl font-bold text-brand-primary">Send an enquiry preview</h2>
       <p className="mt-3 text-sm leading-6 text-brand-muted">This is a website preview. Do not enter real personal or medical information. Your enquiry is not submitted to Medivue.</p>
 
       {previewShown ? (
         <div className="mt-6 rounded-2xl border border-brand-secondary bg-brand-soft p-5" role="status" aria-live="polite">
           <CheckCircle2 aria-hidden="true" className="mb-3 text-brand-primary" size={24} />
-          <h3 className="font-semibold text-brand-text">Enquiry preview complete</h3>
+          <h3 className="font-bold text-brand-primary">Enquiry preview complete</h3>
           <p className="mt-2 text-sm leading-6 text-brand-muted">Thank you for your interest in Medivue. This is a website preview, and your enquiry has not been submitted. Please call Medivue directly for assistance.</p>
           <Button type="button" variant="outline" className="mt-5" onClick={startAgain}>Start another preview</Button>
         </div>

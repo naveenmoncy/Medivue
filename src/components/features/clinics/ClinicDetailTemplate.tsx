@@ -1,12 +1,11 @@
-import Image from "next/image";
-import { Building2, Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import type { Clinic } from "@/data/clinics";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { VisualPlaceholder } from "@/components/ui/VisualPlaceholder";
 import { siteConfig } from "@/config/site";
+import { PageHero } from "@/components/ui/PageHero";
 
 interface ClinicDetailTemplateProps {
   clinic: Clinic;
@@ -18,28 +17,23 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
 
   return (
     <>
-      <section className="bg-brand-soft py-14 sm:py-16 lg:py-20">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-brand-primary">Medivue Clinic</p>
-            <h1 className="text-4xl font-semibold tracking-tight text-brand-text sm:text-5xl">{clinic.name}</h1>
-            <p className="mt-4 flex items-center gap-2 text-base text-brand-muted sm:text-lg">
-              <MapPin aria-hidden="true" size={20} className="shrink-0 text-brand-primary" />
-              {[clinic.area, clinic.city].filter(Boolean).join(", ")}
-            </p>
-            {clinic.description ? <p className="mt-5 max-w-2xl text-base leading-7 text-brand-muted">{clinic.description}</p> : null}
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button href="/book-appointment">Book an Appointment</Button>
-              <Button href={siteConfig.phoneHref} variant="outline">Contact Medivue</Button>
-            </div>
-          </div>
-          {clinic.image ? (
-            <Image src={clinic.image} alt={clinic.name} width={800} height={560} sizes="(max-width: 1024px) 100vw, 50vw" className="min-h-64 w-full rounded-3xl border border-brand-border object-cover sm:min-h-80" />
-          ) : (
-            <VisualPlaceholder Icon={Building2} label={`${clinic.name} clinic information`} tone="blue" className="min-h-64 sm:min-h-80" />
-          )}
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Medivue Clinic"
+        crumb={clinic.name}
+        parent={{ label: "Our Clinics", href: "/clinics" }}
+        title={clinic.name}
+        description={clinic.description}
+        image={clinic.image ? { src: clinic.image, alt: clinic.name } : undefined}
+      >
+        <p className="mb-6 flex items-center gap-2 text-base font-semibold text-brand-primary sm:text-lg">
+          <MapPin aria-hidden="true" size={20} className="shrink-0 text-brand-secondary" />
+          {[clinic.area, clinic.city].filter(Boolean).join(", ")}
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button href="/book-appointment">Book an Appointment</Button>
+          <Button href={siteConfig.phoneHref} variant="outline">Contact Medivue</Button>
+        </div>
+      </PageHero>
 
       <section className="bg-brand-white py-14 sm:py-16 lg:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">

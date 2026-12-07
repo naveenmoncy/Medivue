@@ -30,6 +30,11 @@ export const siteConfig = {
   location: "Pallikkal, Kerala, India",
   clinicName: "Medivue Physiotherapy – Pallikkal",
   managedBy: "Medivue International Rehab Centre Pvt. Ltd., India",
+  // Inauguration notice from the printed invitation. Set to null after the event.
+  announcement: {
+    label: "Grand opening",
+    text: "Inauguration of Medivue Physiotherapy · Thursday 10 December 2026, 10:30 AM · Pallickal, Kerala · All are welcome",
+  } as { label: string; text: string } | null,
   contact: {
     email: null as string | null,
     whatsappUrl: null as string | null,

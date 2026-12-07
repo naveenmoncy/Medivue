@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { professionals } from "@/data/professionals";
 import { siteImages } from "@/data/images";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Our Healthcare Professionals | Medivue",
@@ -15,23 +15,12 @@ export const metadata: Metadata = {
 export default function ProfessionalsPage() {
   return (
     <>
-      <section className="bg-brand-soft py-16 sm:py-20 lg:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <SectionHeading
-              level="h1"
-              align="left"
-              subtitle="Our Professionals"
-              title="Our Healthcare Professionals"
-              description="Healthcare professionals play an important role in delivering healthcare services. Learn more about Medivue’s services while verified professional profiles are being prepared."
-            />
-          </div>
-          <div>
-            <Image src={siteImages.womensHealth.src} alt={siteImages.womensHealth.alt} width={4000} height={6000} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-3xl object-cover sm:aspect-[3/2]" />
-            <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue professionals.</p>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Our Professionals"
+        title="Our Healthcare Professionals"
+        description="Healthcare professionals play an important role in delivering healthcare services. Learn more about Medivue’s services while verified professional profiles are being prepared."
+        image={{ src: siteImages.womensHealth.src, alt: siteImages.womensHealth.alt, caption: "Illustrative stock photo; pictured people are not identified as Medivue professionals." }}
+      />
 
       <section className="bg-brand-white py-14 sm:py-16" aria-label="Professional directory">
         <Container>
@@ -48,7 +37,7 @@ export default function ProfessionalsPage() {
                       className="mb-5 aspect-[3/2] w-full rounded-xl object-cover"
                     />
                   ) : null}
-                  <h2 className="text-lg font-semibold text-brand-text">{professional.name}</h2>
+                  <h2 className="text-lg font-bold text-brand-primary">{professional.name}</h2>
                   {professional.qualifications?.length ? (
                     <p className="mt-2 text-sm text-brand-muted">
                       {professional.qualifications.join(" · ")}
@@ -85,7 +74,7 @@ export default function ProfessionalsPage() {
       <section className="bg-brand-soft py-14 sm:py-16">
         <Container className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-brand-border bg-brand-white p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
-            <h2 className="text-xl font-semibold text-brand-text sm:text-2xl">
+            <h2 className="text-xl font-bold text-brand-primary sm:text-2xl">
               Explore Medivue healthcare services
             </h2>
             <p className="mt-2 text-sm text-brand-muted sm:text-base">

@@ -28,8 +28,8 @@ export function HomecareAvailabilityChecker() {
     <section id="homecare-availability" className="scroll-mt-24 bg-brand-soft py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl rounded-3xl border border-brand-border bg-brand-white p-6 brand-shadow sm:p-8 lg:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-brand-primary">Homecare Preview</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-brand-text sm:text-3xl">
+          <p className="mv-eyebrow text-brand-primary">Homecare Preview</p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-brand-primary sm:text-3xl">
             Check Homecare Availability
           </h2>
           <p className="mt-3 text-sm leading-6 text-brand-muted sm:text-base">
@@ -92,7 +92,7 @@ export function HomecareAvailabilityChecker() {
           </form>
           {showPreviewMessage ? (
             <div role="status" aria-live="polite" className="mt-6 rounded-2xl border border-brand-secondary bg-brand-soft p-5">
-              <h3 className="font-semibold text-brand-text">Availability preview only</h3>
+              <h3 className="font-bold text-brand-primary">Availability preview only</h3>
               <p className="mt-2 text-sm leading-6 text-brand-muted">
                 Thank you. Live homecare availability checking is not connected in this website preview yet. No availability decision has been made for PIN code {pinCode} and {selectedService}. Please contact Medivue to confirm availability.
               </p>

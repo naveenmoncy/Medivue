@@ -26,7 +26,7 @@ export function ClinicCard({ clinic }: ClinicCardProps) {
         />
       ) : null}
       <div className="flex flex-1 flex-col p-6">
-        <h2 className="text-xl font-semibold text-brand-text">{clinic.name}</h2>
+        <h2 className="text-xl font-bold text-brand-primary">{clinic.name}</h2>
         <p className="mt-2 flex items-center gap-2 text-sm text-brand-muted">
           <MapPin aria-hidden="true" size={16} className="shrink-0 text-brand-primary" />
           {[clinic.area, clinic.city].filter(Boolean).join(", ")}
@@ -35,7 +35,7 @@ export function ClinicCard({ clinic }: ClinicCardProps) {
         {clinic.description ? <p className="mt-3 text-sm leading-6 text-brand-muted">{clinic.description}</p> : null}
         {availableServices.length ? (
           <div className="mt-4">
-            <h3 className="text-sm font-semibold text-brand-text">Available services</h3>
+            <h3 className="text-sm font-bold text-brand-primary">Available services</h3>
             <ul className="mt-2 flex flex-wrap gap-2">
               {availableServices.map((service) => (
                 <li key={service} className="rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand-text">

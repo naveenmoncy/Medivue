@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Building2 } from "lucide-react";
 import { ClinicDirectory } from "@/components/features/clinics/ClinicDirectory";
 import { HomecareAvailabilityChecker } from "@/components/features/clinics/HomecareAvailabilityChecker";
@@ -8,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { clinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Our Clinics | Medivue Healthcare & Wellness",
@@ -18,21 +18,12 @@ export const metadata: Metadata = {
 export default function ClinicsPage() {
   return (
     <>
-      <section className="bg-brand-soft py-16 sm:py-20 lg:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <SectionHeading
-            level="h1"
-            align="left"
-            subtitle="Our Clinics"
-            title="Find a Medivue Clinic"
-            description="Visit Medivue Physiotherapy in Pallikkal, Kerala. Contact Medivue to confirm service availability."
-          />
-          <div>
-            <Image src={siteImages.clinic.src} alt={siteImages.clinic.alt} width={4000} height={3000} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-3xl object-cover" />
-            <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; not a photograph of Medivue’s Pallikkal clinic.</p>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Our Clinics"
+        title="Find a Medivue Clinic"
+        description="Visit Medivue Physiotherapy in Pallikkal, Kerala. Contact Medivue to confirm service availability."
+        image={{ src: siteImages.clinic.src, alt: siteImages.clinic.alt, caption: "Illustrative stock photo; not a photograph of Medivue’s Pallikkal clinic." }}
+      />
 
       <section id="clinic-directory" className="scroll-mt-24 bg-brand-white py-14 sm:py-16 lg:py-20">
         <Container>
@@ -51,7 +42,7 @@ export default function ClinicsPage() {
               <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-white text-brand-primary">
                 <Building2 aria-hidden="true" size={26} />
               </span>
-              <h3 className="mt-4 text-xl font-semibold text-brand-text">Clinic locations will be available here soon.</h3>
+              <h3 className="mt-4 text-xl font-bold text-brand-primary">Clinic locations will be available here soon.</h3>
               <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-brand-muted sm:text-base">
                 Medivue clinic information will be added when verified location and service details are available.
               </p>

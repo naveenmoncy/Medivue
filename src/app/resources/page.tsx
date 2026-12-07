@@ -3,8 +3,8 @@ import Image from "next/image";
 import { ArrowRight, BookOpenCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { resourceCategories } from "@/data/resources";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Health and Wellness Resources | Medivue",
@@ -14,12 +14,9 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <>
-      <section className="bg-brand-soft py-14 sm:py-20">
-        <Container>
-          <SectionHeading level="h1" subtitle="Learn and explore" title="Health and Wellness Resources" description="A future home for clear, responsible health and wellness information from Medivue." />
-          <p className="mx-auto mt-6 max-w-3xl rounded-2xl border border-brand-secondary bg-brand-white p-5 text-center text-sm leading-6 text-brand-muted">Detailed educational resources are being prepared. Content will be published after review by qualified Medivue professionals. This page does not provide individual medical advice.</p>
-        </Container>
-      </section>
+      <PageHero eyebrow="Learn and explore" crumb="Resources" title="Health and Wellness Resources" description="A future home for clear, responsible health and wellness information from Medivue.">
+        <p className="max-w-2xl rounded-2xl border-l-4 border-brand-secondary bg-brand-white p-5 text-sm leading-6 text-brand-muted">Detailed educational resources are being prepared. Content will be published after review by qualified Medivue professionals. This page does not provide individual medical advice.</p>
+      </PageHero>
       <section className="bg-brand-white py-12 sm:py-16">
         <Container>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -30,7 +27,7 @@ export default function ResourcesPage() {
                 </div>
                 <div className="flex h-full flex-col p-5">
                   <p className="text-xs font-semibold uppercase tracking-wide text-brand-primary">Resource category</p>
-                  <h2 className="mt-2 text-xl font-semibold text-brand-text">{category.title}</h2>
+                  <h2 className="mt-2 text-xl font-bold text-brand-primary">{category.title}</h2>
                   <p className="mt-2 text-sm leading-6 text-brand-muted">{category.description}</p>
                   <p className="mt-5 flex items-center gap-2 border-t border-brand-border pt-4 text-sm font-medium text-brand-muted"><BookOpenCheck aria-hidden="true" className="shrink-0 text-brand-primary" size={18} />Articles are being prepared</p>
                   <p className="mt-3 text-xs text-brand-muted">Illustrative image; it does not identify Medivue staff or patients.</p>
