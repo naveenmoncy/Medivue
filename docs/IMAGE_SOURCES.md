@@ -1,0 +1,115 @@
+# Medivue image research and sources
+
+All photographs below are illustrative stock images downloaded from Pexels and stored locally. They do not depict Medivue staff, patients, locations, treatment outcomes, or endorsements. Pexels' free-use license page was reviewed at [pexels.com/license](https://www.pexels.com/license/); each selected source page showed the free download option. Company review is still required before launch to confirm public-use and model/property suitability for Medivue's context.
+
+The official site palette remains Medivue Blue `#0E5285`, Citrus Green `#94C000`, White Smoke `#F3F6F3`, White `#FFFFFF`, and Abyss Black `#242424` for text only. Photos were left natural. Bright rooms, neutral settings, and natural greenery harmonise with the palette without recolouring skin or clothing.
+
+## Selected files
+
+| Local file | Website use | Original Pexels page | Photographer / contributor | Why selected and palette fit | Approval |
+| --- | --- | --- | --- | --- | --- |
+| `public/images/homepage/guided-rehabilitation.jpg` | Homepage hero; physiotherapy service card and page | [A Therapist Assisting a Client](https://www.pexels.com/photo/a-therapist-assisting-a-client-5793687/) | Yan Krukau | Guided mobility stretch, bright neutral room, natural light, clear interaction, and horizontal composition. Neutral whites and warm tones sit comfortably beside Medivue Blue and White Smoke. | Medivue approval before launch; stock subjects are illustrative. |
+| `public/images/about/patient-centred-consultation.jpg` | About section and Professionals introduction | [A Woman Talking to her Doctor](https://www.pexels.com/photo/a-woman-talking-to-her-doctor-4266930/) | Cedric Fauntleroy | A calm professional conversation with good daylight and uncluttered framing; neutral tones support the blue UI. Used with captions that explicitly say the pictured people are not Medivue staff. | Medivue approval before launch. |
+| `public/images/womens-health/health-consultation.jpg` | Women’s Health & Wellness pillar | [A Patient Having a Consultation with Her Doctor](https://www.pexels.com/photo/a-patient-having-a-consultation-with-her-doctor-5214997/) | Antoni Shkraba | Respectful clinical interaction and a bright, neutral interior. Natural colours work with the approved blue, green, and white UI. | Medivue approval before launch. |
+| `public/images/womens-health/pregnancy-movement.jpg` | Reviewed supporting asset; not currently displayed on the Services page | [Pregnant Woman doing Excercise](https://www.pexels.com/photo/pregnant-woman-doing-excercise-7155392/) | Yan Krukau | Gentle pregnancy movement in a soft neutral room. If used later, keep it within prenatal movement context, not as evidence of a Medivue programme or outcome. | Medivue approval before launch. |
+| `public/images/weight-management/nutrition-consultation.jpg` | Weight Management pillar; Nutrition and Dietetics card/detail | [A Nutritionist Educating a Woman](https://www.pexels.com/photo/a-nutritionist-educating-a-woman-8844553/) | Yaroslav Shuraev | Shows a food-focused discussion with vegetables in a light kitchen. This supports sustainable nutrition messaging and adds natural greens without forcing brand colours. | Medivue approval before launch. |
+| `public/images/weight-management/guided-functional-fitness.jpg` | Reviewed supporting asset; not currently displayed on the Services page | [Trainer and Athlete Exercising with Medicine Balls](https://www.pexels.com/photo/concentrated-young-diverse-trainer-and-athlete-exercising-with-medicine-balls-in-gym-6455797/) | Julia Larson | Supervised functional movement and a diverse client; neutral gym colours pair with the brand. If used later, avoid adjacent copy that promises weight-loss results. | Medivue approval before launch. |
+| `public/images/rehabilitation/sports-physiotherapy.jpg` | Specialised Physiotherapy & Rehabilitation pillar; sports rehabilitation | [Sports Injury Treatment on Football Field](https://www.pexels.com/photo/sports-injury-treatment-on-football-field-34085834/) | Ollie Craig | Clearly sports-focused therapist-athlete interaction and green field detail. It supports the sports subsection without implying a specific Medivue treatment. | Medivue approval before launch. |
+| `public/images/rehabilitation/orthopaedic-mobility.jpg` | Reviewed supporting asset; not currently displayed on the Services page | [A Man Putting Kinesio Tape on a Woman’s Injured Knee](https://www.pexels.com/photo/overhead-shot-of-a-man-putting-a-kinesio-tape-on-a-woman-s-injured-knee-7339493/) | cottonbro studio | Specific knee-focused care and uncluttered close crop; neutral skin and clothing work with the palette. If used later, do not imply a specific treatment method. | Medivue approval before launch. |
+| `public/images/lifestyle/active-rehabilitation.jpg` | Lifestyle Rehabilitation pillar | [Woman in Rehabilitation Exercising in a Bright Room](https://www.pexels.com/photo/woman-in-rehabilitation-exercising-in-a-bright-room-25596776/) | Ahmet Kurt | Bright room and functional movement suggest activity and independence. Its neutral walls and natural light complement White Smoke and Medivue Blue. | Medivue approval before launch. |
+| `public/images/services/occupational-therapy.jpg` | Occupational Therapy card and detail page | [Hands Manipulating Putty for Occupational Therapy](https://www.pexels.com/photo/hands-manipulating-putty-for-occupational-therapy-30483024/) | Cansu Hangül | A relevant hand-function activity with no visible brand marks. The close portrait crop is appropriate in the service card and detail hero. | Medivue approval before launch. |
+| `public/images/services/speech-language-communication.jpg` | Speech and Language Therapy card and detail page | [Woman Holding Card Illustrations](https://www.pexels.com/photo/woman-holding-card-illustrations-7156130/) | Gustavo Fring | A bright, neutral conversation scene with picture flashcards. Used as a language-learning concept only; it is not presented as a speech-therapy session. Soft whites and greys harmonise with the blue-and-white interface; the orange cards remain natural. | Medivue approval before launch; stock subjects are illustrative. |
+| `public/images/services/home-nursing-support.jpg` | Home Nursing card and detail page | [Woman Measuring an Older Man’s Blood Pressure](https://www.pexels.com/photo/woman-measuring-the-blood-pressure-of-an-elderly-man-with-a-blood-pressure-monitor-7345476/) | Antoni Shkraba | A healthcare worker and older adult in a bright home-like room, with a clear supportive interaction. The source describes a healthcare worker, so the page does not identify her as a nurse or Medivue professional. Natural whites and soft neutrals complement Medivue Blue and White Smoke. | Medivue approval before launch; stock subjects are illustrative. |
+| `public/images/services/elder-care.jpg` | Elder Care card and detail page | [Elderly Caregiver Assisting Senior Woman at Home](https://www.pexels.com/photo/elderly-caregiver-assisting-senior-woman-at-home-29372727/) | Jsme MILA | Shows a caregiver assisting an older woman at home, a direct elder-care context with natural, warm light. It is not described as nursing. | Medivue approval before launch. |
+| `public/images/clinics/illustrative-physiotherapy-clinic.jpg` | Clinic directory introduction and homepage clinic section | [Physiotherapist in Examination Room](https://www.pexels.com/photo/physiotherapist-in-examination-room-7942574/) | Basil Otshudi | A clinical treatment room with daylight and neutral surfaces. It is captioned as illustrative and explicitly not the Pallikkal clinic. | Medivue approval before launch; replace with an authentic Pallikkal photo when available. |
+| `public/images/consultation/online-healthcare-consultation.jpg` | Homepage online-consultation section and `/online-consultation` hero | [A Doctor Doing Online Consultation](https://www.pexels.com/photo/a-doctor-doing-online-consultation-8376266/) | Tima Miroshnichenko | A professional shown during a remote consultation; bright, neutral office colours harmonise with the brand. The route provides consultation information and a demonstration request workflow; no live scheduling or consultation is connected. | Medivue approval before launch. |
+
+## Candidate comparison
+
+The shortlist sheets show three inspected Pexels images for each major image family. Candidate counts below refer to distinct relevant photos reviewed in search results and original source pages; a count is only described as inspected when it was visually checked. Two new service comparison sheets complete the service shortlist without replacing the existing useful service sheet.
+
+### Homepage rehabilitation hero — 5 candidates
+
+| Candidate | Source | Decision |
+| --- | --- | --- |
+| Selected: Yan Krukau, [therapist assisting a client](https://www.pexels.com/photo/a-therapist-assisting-a-client-5793687/) | Pexels | Best balance of guided movement, human connection, natural light, and a wide composition. |
+| Shortlist: Yan Krukau, [physiotherapist at work](https://www.pexels.com/photo/physiotherapist-at-work-5793695/) | Pexels | Strong treatment context and natural light; close crop has less room for flexible hero cropping. |
+| Shortlist: Basil Otshudi, [physiotherapist in examination room](https://www.pexels.com/photo/physiotherapist-in-examination-room-7942574/) | Pexels | Bright clinical room, but no patient interaction and more equipment-led. |
+| Considered: Ahmet Kurt, [woman exercising in a rehabilitation room](https://www.pexels.com/photo/woman-in-rehabilitation-exercising-in-a-bright-room-25596776/) | Pexels | Bright functional movement, but the subject is exercising alone. |
+| Considered: Ollie Craig, [sports injury treatment](https://www.pexels.com/photo/sports-injury-treatment-on-football-field-34085834/) | Pexels | Credible sport context, but too specific for the all-service homepage. |
+
+See [homepage-candidates.jpg](image-review/homepage-candidates.jpg).
+
+### About Medivue — 5 candidates
+
+| Candidate | Source | Decision |
+| --- | --- | --- |
+| Selected: Cedric Fauntleroy, [woman talking to her doctor](https://www.pexels.com/photo/a-woman-talking-to-her-doctor-4266930/) | Pexels | Calm conversation, bright natural light, and a broadly patient-centred subject; works across desktop and portrait crops. |
+| Shortlist: Antoni Shkraba, [patient consultation](https://www.pexels.com/photo/a-patient-having-a-consultation-with-her-doctor-5214997/) | Pexels | Clear healthcare setting, but more specific to a clinical check. |
+| Shortlist: Yaroslav Shuraev, [nutritionist educating a woman](https://www.pexels.com/photo/a-nutritionist-educating-a-woman-8844553/) | Pexels | Strong professional interaction, but too nutrition-specific for the About section. |
+| Considered: Tima Miroshnichenko, [doctor doing online consultation](https://www.pexels.com/photo/a-doctor-doing-online-consultation-8376266/) | Pexels | Clearly remote care; reserved for the online-consultation section. |
+| Considered: Jsme MILA, [caregiver assisting an older woman](https://www.pexels.com/photo/elderly-caregiver-assisting-senior-woman-at-home-29372727/) | Pexels | Warm caregiver interaction, but specific to elder care at home. |
+
+See [about-candidates.jpg](image-review/about-candidates.jpg).
+
+### Women’s Health & Wellness — 5 candidates
+
+| Candidate | Source | Decision |
+| --- | --- | --- |
+| Selected: Antoni Shkraba, [patient consultation](https://www.pexels.com/photo/a-patient-having-a-consultation-with-her-doctor-5214997/) | Pexels | Best respectful, clearly clinical consultation for the broad pillar. |
+| Shortlist: Cedric Fauntleroy, [woman talking to her doctor](https://www.pexels.com/photo/a-woman-talking-to-her-doctor-4266930/) | Pexels | Good conversation and light; less distinct from the general About visual. |
+| Shortlist: Yan Krukau, [pregnant woman doing exercise](https://www.pexels.com/photo/pregnant-woman-doing-excercise-7155392/) | Pexels | Strong for pregnancy movement only; too narrow for the whole pillar. |
+| Considered: Yaroslav Shuraev, [nutritionist educating a woman](https://www.pexels.com/photo/a-nutritionist-educating-a-woman-8844553/) | Pexels | More appropriate for nutrition and weight management than women’s health generally. |
+| Considered: Jsme MILA, [caregiver assisting an older woman](https://www.pexels.com/photo/elderly-caregiver-assisting-senior-woman-at-home-29372727/) | Pexels | Older-adult support rather than a women’s health consultation. |
+
+See [womens-health-candidates.jpg](image-review/womens-health-candidates.jpg). No image in this set is labelled as PCOS, pelvic-health, or menopause treatment.
+
+### Weight Management & Fitness — 5 candidates
+
+| Candidate | Source | Decision |
+| --- | --- | --- |
+| Selected: Yaroslav Shuraev, [nutritionist educating a woman](https://www.pexels.com/photo/a-nutritionist-educating-a-woman-8844553/) | Pexels | Directly communicates a calm food-focused consultation without weight-loss claims. |
+| Shortlist: Julia Larson, [trainer and client exercising](https://www.pexels.com/photo/concentrated-young-diverse-trainer-and-athlete-exercising-with-medicine-balls-in-gym-6455797/) | Pexels | Good supervised activity, but a gym is less clinical than the selected consultation. |
+| Shortlist: Ahmet Kurt, [rehabilitation room exercise](https://www.pexels.com/photo/woman-in-rehabilitation-exercising-in-a-bright-room-25596776/) | Pexels | Bright, gentle movement; less nutrition-specific. |
+| Considered: Yan Krukau, [pregnancy movement exercise](https://www.pexels.com/photo/pregnant-woman-doing-excercise-7155392/) | Pexels | Has a specific pregnancy context, so not used for general fitness messaging. |
+| Considered: Yan Krukau, [therapist assisting a client](https://www.pexels.com/photo/a-therapist-assisting-a-client-5793687/) | Pexels | Human-centred, but is a guided mobility stretch rather than nutrition or fitness guidance. |
+
+See [weight-management-candidates.jpg](image-review/weight-management-candidates.jpg).
+
+### Specialised Physiotherapy & Rehabilitation — 5 candidates
+
+| Candidate | Source | Decision |
+| --- | --- | --- |
+| Selected: Ollie Craig, [sports injury treatment](https://www.pexels.com/photo/sports-injury-treatment-on-football-field-34085834/) | Pexels | Most specific rehabilitation image for sports physiotherapy. |
+| Shortlist: cottonbro studio, [knee taping](https://www.pexels.com/photo/overhead-shot-of-a-man-putting-a-kinesio-tape-on-a-woman-s-injured-knee-7339493/) | Pexels | Specific musculoskeletal detail; portrait top-down composition is less versatile. |
+| Shortlist: Yan Krukau, [guided client stretch](https://www.pexels.com/photo/a-therapist-assisting-a-client-5793687/) | Pexels | Good human-centred guided movement but less specific to sports or orthopaedics. |
+| Considered: Ahmet Kurt, [rehabilitation room exercise](https://www.pexels.com/photo/woman-in-rehabilitation-exercising-in-a-bright-room-25596776/) | Pexels | Positive movement, but no therapist is visible. |
+| Considered: Basil Otshudi, [examination room](https://www.pexels.com/photo/physiotherapist-in-examination-room-7942574/) | Pexels | Clinical setting, but no active rehabilitation interaction. |
+
+See [rehabilitation-candidates.jpg](image-review/rehabilitation-candidates.jpg).
+
+### Service-specific comparisons and gaps
+
+| Service | Source-page candidates compared | Selection or limitation |
+| --- | --- | --- |
+| Physiotherapy | [guided client stretch](https://www.pexels.com/photo/a-therapist-assisting-a-client-5793687/), [shoulder treatment](https://www.pexels.com/photo/physiotherapist-at-work-5793695/), [examination room](https://www.pexels.com/photo/physiotherapist-in-examination-room-7942574/), [sports injury treatment](https://www.pexels.com/photo/sports-injury-treatment-on-football-field-34085834/), [rehabilitation room exercise](https://www.pexels.com/photo/woman-in-rehabilitation-exercising-in-a-bright-room-25596776/) | Selected guided client stretch for the service card/detail image. |
+| Occupational Therapy | [putty hand exercise](https://www.pexels.com/photo/hands-manipulating-putty-for-occupational-therapy-30483024/), [professional hand therapy](https://www.pexels.com/photo/professional-physiotherapist-conducting-hand-therapy-30483047/) | Selected putty exercise. Only two distinct suitable hand-function source images were identified; it is not represented as a daily-living activity. |
+| Speech and Language Therapy | [Pexels speech and language therapy search](https://www.pexels.com/search/speech%20and%20language%20therapy/); inspected [flashcard activity](https://www.pexels.com/photo/woman-holding-card-illustrations-7156130/), [talk letter tiles](https://www.pexels.com/photo/the-word-talk-is-spelled-out-in-scrabble-letters-18512922/), [picture-card activity](https://www.pexels.com/photo/woman-in-blue-denim-jeans-sitting-on-yellow-bean-bag-holding-a-picture-card-8613122/) | Reviewed seven relevant search-result images and opened the three shortlisted source pages. Selected the flashcard activity: it has a visible person-to-person learning context, bright neutral light, and a less saturated palette than the picture-card alternative. The tile image is clearer as a communication concept but less human. This is illustrative language-learning imagery, not a clinical session. See [speech-language-candidates.jpg](image-review/speech-language-candidates.jpg). |
+| Nutrition and Dietetics | [nutritionist consultation](https://www.pexels.com/photo/a-nutritionist-educating-a-woman-8844553/) | Selected. A broader five-image pool was not used because the other reviewed results did not show nutrition care clearly enough. |
+| Home Nursing | Reviewed eight relevant search-result images and opened the three shortlisted source pages: [healthcare worker checking blood pressure at home](https://www.pexels.com/photo/woman-measuring-the-blood-pressure-of-an-elderly-man-with-a-blood-pressure-monitor-7345476/), [healthcare worker assisting a patient at home](https://www.pexels.com/photo/a-doctor-holding-a-patient-s-arm-7659686/), and [home healthcare visit](https://www.pexels.com/photo/paramedic-checking-on-a-woman-6753262/) | Selected the blood-pressure check because it has clear supportive interaction in a bright home-like room and a landscape composition suited to cards. The second is gentle but portrait-oriented; the third reads as emergency care because of the paramedic uniform and bed scene. The selected source identifies the subject only as a healthcare worker. See [home-nursing-candidates.jpg](image-review/home-nursing-candidates.jpg). |
+| Elder Care | [caregiver assisting older woman at home](https://www.pexels.com/photo/elderly-caregiver-assisting-senior-woman-at-home-29372727/) | Selected for the explicit caregiver and older-adult context. |
+
+The existing [services-candidates.jpg](image-review/services-candidates.jpg) remains useful for Occupational Therapy, Nutrition and Dietetics, and Elder Care. Dedicated speech and home-nursing sheets compare the newly sourced illustrative images. All six service cards and service-detail hero areas now have a relevant local image. A generic visual placeholder remains in the shared “Service Approaches” section of each detail page; it is a decorative section visual, not a missing service hero.
+
+## Coverage and launch notes
+
+- The four Services pillar cards use one consistent primary photo, aspect ratio, content order, programme-list style, padding, and bottom-aligned contact link. Supporting photos remain in the local reviewed asset set but are not displayed in those cards, so no pillar receives an extra photo treatment.
+- The Home Nursing service card and detail image use an upper focal position to keep the older adult’s face visible in wide crops. The original photo and aspect-preserving `object-cover` behavior are retained.
+
+- The broad women’s-health image is a general consultation. The reviewed prenatal photo is not currently displayed. No image is used to depict PCOS, pelvic-health treatment, or menopause care specifically.
+- Speech and Language Therapy uses a conceptual flashcard-learning photo, not a therapy session. Home Nursing uses a general home healthcare interaction; it is not identified as nursing or a Medivue visit.
+- The Professionals page keeps its verified-profile empty state. Its introductory stock image is explicitly labelled as illustrative and does not create a profile or claim the subjects work at Medivue.
+- The online-consultation photograph is used in the homepage section and on the `/online-consultation` route. Phase 7's consultation information and demonstration request workflow are implemented; live scheduling and consultations are not connected.
+- The clinic photograph is illustrative only and is accompanied by a caption that it is not the Pallikkal clinic. Replace it with an authentic, company-approved location photo when one is available.
+- No image with an unrelated visible logo was selected. The logo-bearing physiotherapy candidate was rejected and was not copied into the project.
+- No image was recoloured or externally hotlinked. All production photographs are local files under `public/images/`.

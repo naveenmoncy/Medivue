@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Medivue project guidance
+
+- This repository is the customer-facing Medivue website, built with Next.js App Router, TypeScript, React, and Tailwind CSS 4.
+- Use Server Components by default. Add Client Components only when browser-side interaction requires them.
+- Keep components semantic, small, responsive, and accessible. Avoid `any` and unnecessary dependencies.
+- The official Medivue palette and temporary type alternatives live centrally in `src/app/globals.css`. Use its Tailwind `brand-*` tokens rather than repeating brand values. Abyss Black (`#242424`) is for text only; never use it as a background, button, border, shadow, decorative shape, or decorative icon color.
+- Use the supplied Medivue logo asset through `src/components/layout/MedivueLogo.tsx`; do not recreate or recolor it. Treat supplied brochure photographs as illustrative only.
+- Official copy, programme names, and approach principles are centralized in `src/data/brand.ts`.
+- Keep frontend work independent from backend, database, authentication, ERP, payment, and appointment integrations unless a later project phase explicitly authorizes them.
+- Read the relevant installed Next.js documentation under `node_modules/next/dist/docs/` before using unfamiliar framework APIs.

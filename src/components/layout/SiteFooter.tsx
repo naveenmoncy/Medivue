@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { Container } from "@/components/ui/Container";
+import { MedivueLogo } from "@/components/layout/MedivueLogo";
+
+const socialLinks = [
+  { label: "Instagram", href: siteConfig.social.instagram },
+  { label: "Facebook", href: siteConfig.social.facebook },
+  { label: "LinkedIn", href: siteConfig.social.linkedin },
+].filter((link): link is { label: string; href: string } => Boolean(link.href));
+
+function FooterLinkGroup({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
+  return (
+    <section aria-label={title}>
+      <h2 className="mb-4 text-sm font-semibold text-brand-white">{title}</h2>
+      <ul className="space-y-2.5">
+        {links.map((link, index) => (
+          <li key={`${link.href}-${link.label}-${index}`}>
+            <Link
+              href={link.href}
+              className="text-sm text-white/70 transition-colors hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="no-print bg-brand-primary text-brand-white">
+      <Container className="py-12 sm:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            <Link href="/" aria-label="Medivue home" className="inline-flex rounded bg-brand-white p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary">
+              <MedivueLogo className="w-24 sm:w-28" />
+            </Link>
+            <p className="mt-3 max-w-xs text-sm leading-6 text-white/70">{siteConfig.description}</p>
+            {socialLinks.length > 0 ? (
+              <ul className="mt-5 flex items-center gap-3" aria-label="Social media">
+                {socialLinks.map(({ label, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={label}
+                      className="inline-flex size-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-brand-secondary hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+
+          <FooterLinkGroup title="Company" links={siteConfig.footer.companyLinks} />
+          <FooterLinkGroup title="Services" links={siteConfig.footer.serviceLinks} />
+          <FooterLinkGroup title="Explore" links={siteConfig.footer.quickLinks} />
+
+          <section aria-label="Contact information">
+            <h2 className="mb-4 text-sm font-semibold text-brand-white">Contact</h2>
+            <ul className="space-y-3">
+              <li><Link href="/clinics" className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><MapPin aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.clinicName}<br />{siteConfig.location}</span></Link></li>
+              <li><a href={siteConfig.phoneHref} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Phone aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.phone}</span></a></li>
+              {siteConfig.contact.email ? <li><a href={`mailto:${siteConfig.contact.email}`} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Mail aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span className="break-all">{siteConfig.contact.email}</span></a></li> : null}
+              {siteConfig.contact.whatsappUrl ? <li><a href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" className="text-sm text-white/70 transition-colors hover:text-brand-white">WhatsApp</a></li> : null}
+            </ul>
+            <p className="mt-4 text-xs leading-5 text-white/70">Managed by {siteConfig.managedBy}</p>
+          </section>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {siteConfig.name}. All rights reserved.</p>
+          <nav aria-label="Legal links" className="flex flex-wrap gap-x-5 gap-y-2">
+            {siteConfig.footer.legalLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="transition-colors hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </Container>
+    </footer>
+  );
+}

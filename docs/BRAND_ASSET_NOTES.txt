@@ -1,0 +1,10 @@
+Medivue brand assets extracted from the PDFs supplied in this conversation.
+
+Files:
+- medivue-logo-full-lockup-transparent.png: Full AV + MEDIVUE + PHYSIOTHERAPY logo lockup, cropped from MEDIVUE FONT, COLOR, SCRUBS, VC.pdf page 1.
+- photos/*: Illustrative photographs cropped from Brochure.pdf page 2 and MEDIVUE FONT, COLOR, SCRUBS, VC.pdf page 3.
+
+Important usage notes:
+- The logo is a raster extraction from the supplied brand guide, not the original vector master. Replace it when Medivue supplies its official SVG/high-resolution source. Preserve aspect ratio; do not stretch or recolour it.
+- The photographs are brochure visuals, not verified Medivue staff, patients, clinics or treatment outcomes. The brand-guideline page 3 explicitly marks its images as “for visualization purpose only.” Treat all extracted photos as illustrative only; get company approval and confirm usage rights before public launch.
+- These files are prepared for a local website prototype. Do not imply any pictured person is a Medivue employee or patient.
