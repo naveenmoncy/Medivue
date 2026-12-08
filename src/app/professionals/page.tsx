@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Award, GraduationCap, Languages, Stethoscope, type LucideIcon } from "lucide-react";
+import { ProfessionalCard } from "@/components/features/professionals/ProfessionalCard";
 import { ProfessionalDirectory } from "@/components/features/professionals/ProfessionalDirectory";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -14,6 +15,7 @@ import { siteConfig } from "@/config/site";
 import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
 import { getProfessionals } from "@/lib/professionals/api";
+import type { Professional } from "@/lib/professionals/types";
 import { reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
@@ -85,32 +87,66 @@ export default function ProfessionalsPage() {
   );
 }
 
-// The directory comes from the Medivue API (see src/lib/professionals/api.ts). Until profiles are
-// published, the page explains what each profile will hold.
+// The directory shows only professionals published in the Medivue backend (see
+// src/lib/professionals/api.ts): one card each, and nothing else. Until there are any, the page
+// explains what each profile will hold. Search and filters appear once the list is long enough
+// to need them.
+const MIN_PROFILES_FOR_FILTERS = 4;
+
 async function DirectoryContent() {
   const { professionals, source } = await getProfessionals();
 
+  // Development server without an API: the "coming soon" state, plus one demo card to review.
+  if (source === "sample") {
+    return (
+      <>
+        <DirectoryEmptyState unavailable={false} />
+        {professionals[0] ? <DemoCard professional={professionals[0]} /> : null}
+      </>
+    );
+  }
+
   if (!professionals.length) return <DirectoryEmptyState unavailable={source === "error"} />;
 
+  const searchable = professionals.length >= MIN_PROFILES_FOR_FILTERS;
   return (
     <>
       <SectionHeading
         level="h2"
         align="left"
-        subtitle="Find a professional"
+        subtitle={searchable ? "Find a professional" : "Our team"}
         title="Meet our healthcare professionals"
-        description="Search by name, specialisation or condition, or narrow the list by discipline, clinic and type of visit."
+        description={
+          searchable
+            ? "Search by name, specialisation or condition, or narrow the list by discipline, clinic and type of visit."
+            : "Get to know the professionals who support your recovery at Medivue."
+        }
       />
-      {source === "sample" ? (
-        <Notice surface="white" className="mt-8 max-w-3xl" title="Sample profiles: development server only">
-          These placeholder profiles show how the directory will look. They appear only while running the site locally without
-          MEDIVUE_API_URL, and are never shown on the live website.
-        </Notice>
-      ) : null}
       <div className="mt-10">
-        <ProfessionalDirectory professionals={professionals} />
+        <ProfessionalDirectory professionals={professionals} filters={searchable} />
       </div>
     </>
+  );
+}
+
+function DemoCard({ professional }: { professional: Professional }) {
+  return (
+    <div className="mt-16 grid items-start gap-8 border-t border-brand-border pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-16">
+      <div {...reveal("up")}>
+        <p className="mv-eyebrow text-brand-primary">Demo</p>
+        <h2 className="mt-3 text-2xl font-bold leading-tight text-brand-primary sm:text-3xl">How a professional’s card will look</h2>
+        <p className="mt-4 max-w-xl text-base leading-7 text-brand-muted">
+          Each professional entered in the Medivue backend gets a card like this one, with a full profile behind “View profile”.
+          Only professionals whose details have been entered are shown.
+        </p>
+        <Notice surface="white" className="mt-6 max-w-xl" title="Development server only">
+          This demo appears only while running the site locally without MEDIVUE_API_URL. The live website never shows it.
+        </Notice>
+      </div>
+      <div {...reveal("up", 1)}>
+        <ProfessionalCard professional={professional} />
+      </div>
+    </div>
   );
 }
 

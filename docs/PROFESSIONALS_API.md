@@ -143,4 +143,4 @@ If the call fails, nothing breaks: the website picks up the change at the next h
    `MEDIVUE_API_URL=http://localhost:8000/api/v1`
 2. Restart `npm run dev` and open `/professionals`.
 
-Without `MEDIVUE_API_URL`, the development server shows clearly labelled **sample** profiles so the layout can be reviewed. Production builds never show them; they show "Profiles coming soon" until the API is connected. Photos from `localhost` are shown without Next.js image optimisation, which refuses local addresses.
+Without `MEDIVUE_API_URL`, the development server shows "Profiles coming soon" plus one clearly labelled **demo** card and profile page (`/professionals/demo-physiotherapist`) so the layout can be reviewed. Production builds never show the demo: they show only "Profiles coming soon" until the API returns real profiles, and then a card for each published professional and nothing else. Photos from `localhost` are shown without Next.js image optimisation, which refuses local addresses.

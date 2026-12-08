@@ -68,7 +68,7 @@ export interface Professional {
   memberships: string[];
   awards: string[];
   acceptingAppointments: boolean;
-  /** Development-only placeholder data; never served in production. */
+  /** The development-only demo profile; never served in production. */
   isSample?: boolean;
 }
 

@@ -39,7 +39,7 @@ function readApiConfig(): ApiConfig | null {
   }
 }
 
-/** Sample profiles appear only on the development server, and can be switched off there too. */
+/** The demo profile appears only on the development server, and can be switched off there too. */
 function samplesEnabled(): boolean {
   return process.env.NODE_ENV === "development" && process.env.MEDIVUE_SAMPLE_PROFESSIONALS !== "false";
 }

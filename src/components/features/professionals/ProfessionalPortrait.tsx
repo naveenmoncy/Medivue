@@ -44,7 +44,7 @@ export function ProfessionalPortrait({ professional }: ProfessionalPortraitProps
         <span aria-hidden="true" className="mv-stroke top-[8%] h-[44%]" style={{ left: "calc(var(--mv-slant-tan) * 92cqh - 1.35rem)" }} />
         {isSample ? (
           <span className="absolute bottom-4 left-4 rounded-full bg-brand-white px-3 py-1 font-heading text-[0.62rem] font-bold uppercase tracking-[0.16em] text-brand-primary">
-            Sample profile
+            Demo profile
           </span>
         ) : null}
       </div>

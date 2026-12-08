@@ -49,7 +49,7 @@ export function ProfessionalCard({ professional, headingLevel: Heading = "h3" }:
     <article className="mv-card mv-card-hover flex h-full flex-col">
       {isSample ? (
         <span className="absolute right-4 top-4 z-[3] rounded-full bg-brand-secondary-soft px-2.5 py-1 font-heading text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-primary">
-          Sample
+          Demo
         </span>
       ) : null}
 

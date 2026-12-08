@@ -119,7 +119,7 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
           </Button>
         </div>
         {isSample ? (
-          <Notice surface="white" className="mt-6 max-w-xl" title="Sample profile">
+          <Notice surface="white" className="mt-6 max-w-xl" title="Demo profile">
             Placeholder data shown only on the development server. It is never published on the live website.
           </Notice>
         ) : null}

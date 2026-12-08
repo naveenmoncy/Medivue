@@ -15,6 +15,8 @@ const filterColumns: Record<number, string> = { 1: "", 2: "md:grid-cols-[1.4fr_1
 
 interface ProfessionalDirectoryProps {
   professionals: Professional[];
+  /** Show search and filters; worth it only once the list is long. Defaults to true. */
+  filters?: boolean;
 }
 
 function searchableText(professional: Professional): string {
@@ -40,7 +42,7 @@ function uniqueSorted(values: (string | undefined)[]): string[] {
 // Search and filters for the directory. Filtering runs in the browser over the list the server
 // already rendered, so it stays instant however many profiles the backend publishes; cards are
 // shown a page at a time to keep long lists light.
-export function ProfessionalDirectory({ professionals }: ProfessionalDirectoryProps) {
+export function ProfessionalDirectory({ professionals, filters = true }: ProfessionalDirectoryProps) {
   const [query, setQuery] = useState("");
   const [discipline, setDiscipline] = useState("");
   const [clinic, setClinic] = useState("");
@@ -90,94 +92,98 @@ export function ProfessionalDirectory({ professionals }: ProfessionalDirectoryPr
 
   return (
     <>
-      <div className="mv-card p-5 pt-7 sm:p-6 sm:pt-8">
-        <div className={`grid gap-4 ${filterColumns[1 + (clinicNames.length ? 1 : 0) + (modes.length > 1 ? 1 : 0)]}`}>
-          <FormField label="Search professionals" htmlFor="professional-search">
-            <div className="relative">
-              <Search aria-hidden="true" size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-brand-muted" />
-              <input
-                id="professional-search"
-                type="search"
-                value={query}
-                onChange={(event) => changeQuery(event.target.value)}
-                placeholder="Name, specialisation or condition"
-                className={`${fieldClassName} pl-11`}
-              />
-            </div>
-          </FormField>
-          {clinicNames.length ? (
-            <FormField label="Clinic" htmlFor="professional-clinic">
-              <select id="professional-clinic" value={clinic} onChange={(event) => changeClinic(event.target.value)} className={fieldClassName}>
-                <option value="">All clinics</option>
-                {clinicNames.map((name) => (
-                  <option key={name} value={name}>{name}</option>
-                ))}
-              </select>
-            </FormField>
-          ) : null}
-          {modes.length > 1 ? (
-            <FormField label="Type of visit" htmlFor="professional-mode">
-              <select
-                id="professional-mode"
-                value={mode}
-                onChange={(event) => changeMode(event.target.value as ConsultationMode | "")}
-                className={fieldClassName}
-              >
-                <option value="">Any type of visit</option>
-                {modes.map((item) => (
-                  <option key={item} value={item}>{consultationModeLabels[item]}</option>
-                ))}
-              </select>
-            </FormField>
-          ) : null}
-        </div>
-
-        {disciplines.length > 1 ? (
-          <div className="mt-5 border-t border-brand-border pt-5">
-            <p id="professional-discipline-label" className="mv-eyebrow text-[0.62rem] text-brand-muted">Discipline</p>
-            <div role="group" aria-labelledby="professional-discipline-label" className="mt-3 flex flex-wrap gap-2">
-              {["", ...disciplines].map((item) => {
-                const active = discipline === item;
-                return (
-                  <button
-                    key={item || "all"}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => changeDiscipline(item)}
-                    className={`min-h-10 rounded-full border-2 px-4 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${
-                      active
-                        ? "border-brand-primary bg-brand-primary text-brand-white"
-                        : "border-brand-border bg-brand-white text-brand-primary hover:border-brand-primary"
-                    }`}
+      {filters ? (
+        <>
+          <div className="mv-card p-5 pt-7 sm:p-6 sm:pt-8">
+            <div className={`grid gap-4 ${filterColumns[1 + (clinicNames.length ? 1 : 0) + (modes.length > 1 ? 1 : 0)]}`}>
+              <FormField label="Search professionals" htmlFor="professional-search">
+                <div className="relative">
+                  <Search aria-hidden="true" size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-brand-muted" />
+                  <input
+                    id="professional-search"
+                    type="search"
+                    value={query}
+                    onChange={(event) => changeQuery(event.target.value)}
+                    placeholder="Name, specialisation or condition"
+                    className={`${fieldClassName} pl-11`}
+                  />
+                </div>
+              </FormField>
+              {clinicNames.length ? (
+                <FormField label="Clinic" htmlFor="professional-clinic">
+                  <select id="professional-clinic" value={clinic} onChange={(event) => changeClinic(event.target.value)} className={fieldClassName}>
+                    <option value="">All clinics</option>
+                    {clinicNames.map((name) => (
+                      <option key={name} value={name}>{name}</option>
+                    ))}
+                  </select>
+                </FormField>
+              ) : null}
+              {modes.length > 1 ? (
+                <FormField label="Type of visit" htmlFor="professional-mode">
+                  <select
+                    id="professional-mode"
+                    value={mode}
+                    onChange={(event) => changeMode(event.target.value as ConsultationMode | "")}
+                    className={fieldClassName}
                   >
-                    {item || "All"}
-                  </button>
-                );
-              })}
+                    <option value="">Any type of visit</option>
+                    {modes.map((item) => (
+                      <option key={item} value={item}>{consultationModeLabels[item]}</option>
+                    ))}
+                  </select>
+                </FormField>
+              ) : null}
             </div>
-          </div>
-        ) : null}
-      </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-brand-muted" role="status" aria-live="polite">
-          {hasFilters
-            ? `${filtered.length} of ${professionals.length} ${professionals.length === 1 ? "professional" : "professionals"}`
-            : `${professionals.length} ${professionals.length === 1 ? "professional" : "professionals"}`}
-        </p>
-        {hasFilters ? (
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="text-sm font-semibold text-brand-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
-          >
-            Clear filters
-          </button>
-        ) : null}
-      </div>
+            {disciplines.length > 1 ? (
+              <div className="mt-5 border-t border-brand-border pt-5">
+                <p id="professional-discipline-label" className="mv-eyebrow text-[0.62rem] text-brand-muted">Discipline</p>
+                <div role="group" aria-labelledby="professional-discipline-label" className="mt-3 flex flex-wrap gap-2">
+                  {["", ...disciplines].map((item) => {
+                    const active = discipline === item;
+                    return (
+                      <button
+                        key={item || "all"}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => changeDiscipline(item)}
+                        className={`min-h-10 rounded-full border-2 px-4 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${
+                          active
+                            ? "border-brand-primary bg-brand-primary text-brand-white"
+                            : "border-brand-border bg-brand-white text-brand-primary hover:border-brand-primary"
+                        }`}
+                      >
+                        {item || "All"}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-brand-muted" role="status" aria-live="polite">
+              {hasFilters
+                ? `${filtered.length} of ${professionals.length} ${professionals.length === 1 ? "professional" : "professionals"}`
+                : `${professionals.length} ${professionals.length === 1 ? "professional" : "professionals"}`}
+            </p>
+            {hasFilters ? (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="text-sm font-semibold text-brand-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              >
+                Clear filters
+              </button>
+            ) : null}
+          </div>
+        </>
+      ) : null}
 
       {visible.length ? (
-        <ul className="mt-4 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <ul className={`grid gap-6 md:grid-cols-2 xl:grid-cols-3 ${filters ? "mt-4" : ""}`}>
           {visible.map((professional, position) => (
             <li key={professional.slug} {...reveal("up", position % 3)} className="min-w-0">
               <ProfessionalCard professional={professional} />
