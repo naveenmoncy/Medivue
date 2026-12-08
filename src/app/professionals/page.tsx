@@ -11,7 +11,6 @@ import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/config/site";
 import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
 import { getProfessionals } from "@/lib/professionals/api";
@@ -160,10 +159,10 @@ function DirectoryEmptyState({ unavailable }: { unavailable: boolean }) {
             <p className="mv-eyebrow text-brand-secondary">Profiles unavailable</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">Professional profiles could not be loaded just now.</h2>
             <p className="mt-4 max-w-md text-base leading-7 text-brand-white/85">
-              Please try again shortly, or call Medivue at{" "}
-              <a href={siteConfig.phoneHref} className="font-semibold text-brand-white underline underline-offset-4">
-                {siteConfig.phone}
-              </a>{" "}
+              Please try again shortly, or{" "}
+              <Link href="/contact" className="font-semibold text-brand-white underline underline-offset-4">
+                contact Medivue
+              </Link>{" "}
               to find the right professional.
             </p>
           </>

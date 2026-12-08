@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { IconTile } from "@/components/ui/IconTile";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { clinicCityList, clinicReference, clinics, hasMultipleClinics } from "@/data/clinics";
+import { clinicReference, clinics, hasMultipleClinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
 import { PageHero } from "@/components/ui/PageHero";
 
@@ -25,7 +25,7 @@ export default function ClinicsPage() {
       <PageHero
         eyebrow="Our Clinics"
         title="Find a Medivue Clinic"
-        description={`${hasMultipleClinics ? `Medivue Physiotherapy clinics in ${clinicCityList}` : `Medivue Physiotherapy in ${clinics[0]?.city ?? clinicCityList}`}. Contact ${clinicReference} to confirm services and timings.`}
+        description={`${hasMultipleClinics ? "Medivue Physiotherapy clinics share one personalised, multidisciplinary approach." : "Personalised, multidisciplinary care at the Medivue Physiotherapy clinic."} Each clinic’s page lists its location and contact details; contact ${clinicReference} to confirm services and timings.`}
         image={{ ...siteImages.clinicLegTreatment, caption: "Illustrative stock photos; not photographs of a Medivue clinic." }}
         secondaryImage={siteImages.orthopaedicRehabilitation}
       />

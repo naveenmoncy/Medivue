@@ -1,9 +1,8 @@
-import { CookingPot, MoonStar, Phone, Shirt, Sunrise, type LucideIcon } from "lucide-react";
+import { CookingPot, MoonStar, Shirt, Sunrise, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { IconTile } from "@/components/ui/IconTile";
 import { MarkedText } from "@/components/ui/MarkedText";
-import { siteConfig } from "@/config/site";
 import { brochureStories } from "@/data/brand";
 import { reveal } from "@/lib/motion";
 
@@ -69,13 +68,9 @@ export function StoriesSection() {
               <p className="mt-2 text-sm text-brand-muted">{brochureStories.footerLine}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Button href="/book-appointment">Book an Appointment</Button>
-                <a
-                  href={siteConfig.phoneHref}
-                  className="inline-flex min-h-12 items-center gap-2 font-heading text-base font-bold tracking-[0.06em] text-brand-primary transition-colors hover:text-brand-bridge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
-                >
-                  <Phone aria-hidden="true" size={18} className="text-brand-secondary" />
-                  {siteConfig.phone}
-                </a>
+                <Button href="/contact" variant="outline">
+                  Contact Us
+                </Button>
               </div>
             </div>
           </div>

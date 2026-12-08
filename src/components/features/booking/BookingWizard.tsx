@@ -266,7 +266,7 @@ export function BookingWizard() {
                 </FormField>
                 {details.appointmentType === "clinic" ? (
                   <div className="space-y-4">
-                    <FormField label="Clinic location" error={errors.clinicSlug} htmlFor="booking-clinic">
+                    <FormField label="Clinic" error={errors.clinicSlug} htmlFor="booking-clinic">
                       <select
                         id="booking-clinic"
                         value={details.clinicSlug}
@@ -276,18 +276,9 @@ export function BookingWizard() {
                         className={fieldClassName}
                       >
                         <option value="">Clinic to be confirmed with Medivue</option>
-                        {clinics.map((clinic) => <option key={clinic.id} value={clinic.slug}>{clinic.name} — {clinic.city}</option>)}
+                        {clinics.map((clinic) => <option key={clinic.id} value={clinic.slug}>{clinic.name}</option>)}
                       </select>
                     </FormField>
-                    {selectedClinic ? (
-                      <div className="mv-card mv-card-soft p-4 text-sm leading-6 text-brand-muted">
-                        <p className="font-heading font-bold text-brand-primary">{selectedClinic.name}</p>
-                        <p>{[selectedClinic.area, selectedClinic.city].filter(Boolean).join(", ")}</p>
-                        {selectedClinic.address ? <p>{selectedClinic.address}</p> : null}
-                        {selectedClinic.phone ? <p>Phone: {selectedClinic.phone}</p> : null}
-                        {selectedClinic.openingHours ? <p>Hours: {selectedClinic.openingHours}</p> : null}
-                      </div>
-                    ) : null}
                     {clinics.length ? (
                       <p className="text-sm text-brand-muted">Your clinic choice and appointment time are confirmed with you by phone.</p>
                     ) : (

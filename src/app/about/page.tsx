@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Building2, House, MapPin, MonitorSmartphone, Phone, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ArrowRight, Building2, HeartPulse, House, Layers, MonitorSmartphone, ShieldCheck, type LucideIcon } from "lucide-react";
 import { aboutContent } from "@/data/about";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -11,9 +11,9 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SlantedMedia } from "@/components/ui/SlantedMedia";
 import { siteConfig } from "@/config/site";
-import { programmeGroups } from "@/data/brand";
+import { programmeGroups, servicePillars } from "@/data/brand";
 import { siteImages } from "@/data/images";
-import { clinicCities, clinicReference, clinicVisitText, hasMultipleClinics } from "@/data/clinics";
+import { clinicReference, clinicVisitText, hasMultipleClinics } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
@@ -34,8 +34,8 @@ const careSettings: { title: string; text: string; href: string; Icon: LucideIco
 
 const facts: { label: string; value: string; href?: string; Icon: LucideIcon }[] = [
   { label: "Company", value: siteConfig.company, Icon: Building2 },
-  { label: hasMultipleClinics ? "Clinics" : "Clinic", value: clinicCities.join(" · "), href: "/clinics", Icon: MapPin },
-  { label: "Phone", value: siteConfig.phone, href: siteConfig.phoneHref, Icon: Phone },
+  { label: "Programmes", value: `${servicePillars.length} programme areas`, href: "/services", Icon: Layers },
+  { label: "Ways to receive care", value: "Clinic · Home · Online", href: "/services", Icon: HeartPulse },
   { label: "Managed by", value: siteConfig.managedBy, Icon: ShieldCheck },
 ];
 

@@ -12,12 +12,8 @@ export default function NotFound() {
           <p className="mv-eyebrow mb-3 text-brand-primary">Page not found</p>
           <h1 className="text-4xl font-bold leading-[1.1] text-brand-primary sm:text-5xl">We couldn’t find that page.</h1>
           <p className="mt-5 max-w-xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">
-            The link may be out of date, or the page may have moved. Start again from the homepage, browse our services, or call{" "}
-            {siteConfig.name} at{" "}
-            <a href={siteConfig.phoneHref} className="font-semibold text-brand-primary underline-offset-4 hover:underline">
-              {siteConfig.phone}
-            </a>
-            .
+            The link may be out of date, or the page may have moved. Start again from the homepage, browse our services, or contact{" "}
+            {siteConfig.name}.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href="/">Back to Homepage</Button>

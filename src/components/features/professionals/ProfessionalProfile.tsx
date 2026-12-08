@@ -6,12 +6,11 @@ import {
   Award,
   BadgeCheck,
   BriefcaseMedical,
+  Building2,
   CalendarClock,
   CircleCheck,
   GraduationCap,
   Languages,
-  MapPin,
-  Phone,
   Stethoscope,
   type LucideIcon,
 } from "lucide-react";
@@ -25,7 +24,6 @@ import { IconTile } from "@/components/ui/IconTile";
 import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
-import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 import { consultationModeLabels, type Professional } from "@/lib/professionals/types";
 import { reveal } from "@/lib/motion";
@@ -114,8 +112,8 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
         ) : null}
         <div className="mt-7 flex flex-wrap gap-3">
           {acceptingAppointments ? <Button href="/book-appointment">Book an appointment</Button> : null}
-          <Button href={siteConfig.phoneHref} variant="outline">
-            <Phone aria-hidden="true" size={16} /> Call Medivue
+          <Button href="/contact" variant="outline">
+            Contact Medivue
           </Button>
         </div>
         {isSample ? (
@@ -256,7 +254,7 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
                     </Fact>
                   ) : null}
                   {clinics.length ? (
-                    <Fact Icon={MapPin} label={clinics.length === 1 ? "Clinic" : "Clinics"}>
+                    <Fact Icon={Building2} label={clinics.length === 1 ? "Clinic" : "Clinics"}>
                       <ul className="flex flex-wrap gap-x-3 gap-y-1">
                         {clinics.map((clinic) => (
                           <li key={clinic.name}>
@@ -311,12 +309,12 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
                   ) : (
                     <p className="rounded-md bg-brand-soft p-3 text-center text-sm font-semibold text-brand-muted">Not taking new bookings at present</p>
                   )}
-                  <a
-                    href={siteConfig.phoneHref}
+                  <Link
+                    href="/contact"
                     className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-primary underline-offset-4 hover:underline"
                   >
-                    <Phone aria-hidden="true" size={15} className="text-brand-secondary" /> {siteConfig.phone}
-                  </a>
+                    Contact Medivue <ArrowRight aria-hidden="true" size={15} className="text-brand-secondary" />
+                  </Link>
                 </div>
               </div>
             </aside>
@@ -327,7 +325,7 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
       <CtaBand
         eyebrow="Speak with the team"
         title="Find the right professional for you"
-        description="Call Medivue to ask which professional and service may suit your needs, or request an appointment online."
+        description="Contact Medivue to ask which professional and service may suit your needs, or request an appointment online."
       />
     </>
   );

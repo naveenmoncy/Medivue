@@ -1,12 +1,11 @@
-import { ArrowRight, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Building2 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { IconTile } from "@/components/ui/IconTile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SlantedMedia } from "@/components/ui/SlantedMedia";
-import { siteConfig } from "@/config/site";
-import { clinicCityList, clinics, hasMultipleClinics } from "@/data/clinics";
+import { clinics, hasMultipleClinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
 import { reveal } from "@/lib/motion";
 
@@ -26,8 +25,8 @@ export function ClinicsSection() {
             title={hasMultipleClinics ? "Find a Medivue clinic near you" : "Visit a Medivue clinic"}
             description={
               hasMultipleClinics
-                ? `Medivue Physiotherapy clinics in ${clinicCityList}, with the same personalised, multidisciplinary care at each.`
-                : `Personalised, multidisciplinary physiotherapy and rehabilitation at Medivue Physiotherapy in ${clinicCityList}.`
+                ? "Medivue Physiotherapy clinics share the same personalised, multidisciplinary approach to physiotherapy and rehabilitation."
+                : "Personalised, multidisciplinary physiotherapy and rehabilitation at the Medivue Physiotherapy clinic."
             }
           />
           <ul className="mt-8 divide-y divide-brand-border border-y border-brand-border">
@@ -37,10 +36,10 @@ export function ClinicsSection() {
                   href={`/clinics/${clinic.slug}`}
                   className="group flex items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                 >
-                  <IconTile Icon={MapPin} size="sm" className="transition-colors group-hover:text-brand-bridge" />
+                  <IconTile Icon={Building2} size="sm" className="transition-colors group-hover:text-brand-bridge" />
                   <span className="flex-1">
                     <span className="block font-heading text-base font-bold text-brand-primary transition-colors group-hover:text-brand-bridge">{clinic.name}</span>
-                    <span className="block text-sm text-brand-muted">{clinic.city}</span>
+                    <span className="block text-sm text-brand-muted">Location, contact details and services</span>
                   </span>
                   <ArrowRight aria-hidden="true" size={18} className="text-brand-secondary transition-transform group-hover:translate-x-1" />
                 </Link>
@@ -54,13 +53,6 @@ export function ClinicsSection() {
             <Button href="/clinics#homecare-availability" variant="accent">
               Check Home Visit Availability
             </Button>
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex min-h-12 items-center gap-2 font-heading text-base font-bold tracking-[0.06em] text-brand-primary transition-colors hover:text-brand-bridge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
-            >
-              <Phone aria-hidden="true" size={18} className="text-brand-secondary" />
-              {siteConfig.phone}
-            </a>
           </div>
         </div>
       </Container>

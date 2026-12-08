@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Building2, ChevronRight, House, MonitorSmartphone, Phone } from "lucide-react";
+import { Building2, ChevronRight, House, MonitorSmartphone } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { MarkedText } from "@/components/ui/MarkedText";
 import { SlantedMedia, type SlantedMediaImage } from "@/components/ui/SlantedMedia";
-import { siteConfig } from "@/config/site";
+import { brandMessaging } from "@/data/brand";
 import { enterDelay } from "@/lib/motion";
 
 interface PageHeroProps {
@@ -97,13 +97,7 @@ export function PageHero({ eyebrow, title, description, crumb, parent, image, se
                 </li>
               ))}
             </ul>
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex items-center gap-2 font-heading text-base font-bold tracking-[0.06em] text-brand-white transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
-            >
-              <Phone aria-hidden="true" size={16} className="text-brand-secondary" />
-              {siteConfig.phone}
-            </a>
+            <p className="mv-eyebrow text-[0.64rem] text-brand-white/90">{brandMessaging.secondaryTagline}</p>
           </Container>
         </div>
       </div>

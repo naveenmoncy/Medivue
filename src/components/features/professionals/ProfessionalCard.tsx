@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BriefcaseMedical, Languages, MapPin } from "lucide-react";
+import { BriefcaseMedical, Building2, Languages } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { consultationModeIcons, ProfessionalAvatar } from "@/components/features/professionals/ProfessionalAvatar";
 import type { ConsultationMode, Professional } from "@/lib/professionals/types";
@@ -115,7 +115,7 @@ export function ProfessionalCard({ professional, headingLevel: Heading = "h3" }:
           {clinics.length ? (
             <div className="flex items-start gap-2.5">
               <dt className="mt-0.5 shrink-0 text-brand-secondary">
-                <MapPin aria-hidden="true" size={16} />
+                <Building2 aria-hidden="true" size={16} />
                 <span className="sr-only">Clinics</span>
               </dt>
               <dd>{clinics.map((clinic) => clinic.name).join(" · ")}</dd>

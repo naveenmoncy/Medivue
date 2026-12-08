@@ -2,18 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useRef, useState, type RefObject } from "react";
+import { Fragment, Suspense, useEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, ChevronDown, MapPin, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { brandMessaging } from "@/data/brand";
 import { Button } from "@/components/ui/Button";
 import { MedivueLogo } from "@/components/layout/MedivueLogo";
 import { servicePillars } from "@/data/brand";
-import { clinicLocationLine } from "@/data/clinics";
 import { services } from "@/data/services";
 
 const navLinks = siteConfig.navigation.links;
+
+/** "Your Partner in Recovery." and "Your Partner in Life.", set either side of a Citrus Green dot. */
+const taglineParts = brandMessaging.tagline.split(". ").map((part, index, all) => (index < all.length - 1 ? `${part}.` : part));
 
 function isActive(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -84,7 +86,7 @@ function ServicesMenu() {
 
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <ul className="flex items-center gap-5 xl:gap-7">
+    <ul className="flex items-center gap-4 xl:gap-7">
       {navLinks.map((link) => {
         const active = isActive(pathname, link.href);
         const hasMenu = link.href === "/services";
@@ -95,7 +97,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
             <Link
               href={link.href}
               aria-current={active ? "page" : undefined}
-              className={`relative inline-flex items-center whitespace-nowrap py-2 font-heading text-[0.68rem] font-semibold uppercase tracking-[0.14em] transition-colors xl:text-[0.72rem] xl:tracking-[0.16em] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-brand-secondary after:transition-transform hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary ${active ? "text-brand-primary after:scale-x-100" : "text-brand-text after:scale-x-0 hover:after:scale-x-100"}`}
+              className={`relative inline-flex items-center whitespace-nowrap py-2 font-heading text-[0.68rem] font-semibold uppercase tracking-[0.1em] transition-colors xl:text-[0.72rem] xl:tracking-[0.16em] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-brand-secondary after:transition-transform hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary ${active ? "text-brand-primary after:scale-x-100" : "text-brand-text after:scale-x-0 hover:after:scale-x-100"}`}
             >
               {link.label}
               {hasMenu ? (
@@ -176,17 +178,16 @@ function MobileDrawer({
           <Button href={siteConfig.navigation.appointment.href} variant="secondary" className="w-full" onClick={onClose}>
             {siteConfig.navigation.appointment.label}
           </Button>
-          <a
-            href={siteConfig.phoneHref}
-            className="flex min-h-11 items-center justify-center gap-2 font-heading text-base font-bold tracking-[0.04em] text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
-          >
-            <Phone aria-hidden="true" size={16} className="text-brand-secondary" />
-            {siteConfig.phone}
-          </a>
-          <Link href="/clinics" onClick={onClose} className="flex items-center justify-center gap-1.5 text-xs text-brand-muted transition-colors hover:text-brand-primary">
-            <MapPin aria-hidden="true" size={13} className="text-brand-secondary" />
-            {clinicLocationLine}
-          </Link>
+          <div className="pt-2 text-center">
+            <span aria-hidden="true" className="mx-auto mb-2.5 block h-[3px] w-8 rounded-full bg-brand-secondary" />
+            <p className="font-heading text-[0.62rem] font-semibold uppercase leading-5 tracking-[0.22em] text-brand-primary">
+              {taglineParts.map((part) => (
+                <span key={part} className="block">
+                  {part}
+                </span>
+              ))}
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -239,25 +240,30 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      <div className={`hidden overflow-hidden bg-brand-primary text-brand-white transition-[max-height,opacity] duration-300 sm:block ${scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"}`}>
-        <div className="mx-auto flex h-9 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <p className="mv-eyebrow hidden text-[0.62rem] text-brand-white/85 lg:block">{brandMessaging.tagline}</p>
-          <div className="flex items-center gap-6 text-xs text-brand-white/85">
-            <Link
-              href="/clinics"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
-            >
-              <MapPin aria-hidden="true" size={14} className="text-brand-secondary" />
-              {clinicLocationLine}
-            </Link>
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex items-center gap-1.5 font-semibold text-brand-white transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
-            >
-              <Phone aria-hidden="true" size={14} className="text-brand-secondary" />
-              {siteConfig.phone}
-            </a>
-          </div>
+      {/* Brand tagline bar: the tagline centred between hairlines that fade towards the edges, each closed
+          by a short Citrus Green slant from the logo's diagonal. Too long for phones, so it starts at sm;
+          the mobile menu carries the tagline instead. */}
+      <div
+        className={`hidden overflow-hidden bg-[linear-gradient(90deg,var(--color-primary-deep),var(--color-primary)_22%,var(--color-primary)_78%,var(--color-primary-deep))] text-brand-white transition-[max-height,opacity] duration-300 sm:block ${scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"}`}
+      >
+        <div className="mx-auto flex h-9 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:gap-5 lg:px-8">
+          <span aria-hidden="true" className="h-px min-w-6 flex-1 bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--color-white)_32%,transparent))]" />
+          <span aria-hidden="true" className="h-3.5 w-[3px] shrink-0 -skew-x-[18deg] bg-brand-secondary" />
+          <p className="whitespace-nowrap font-heading text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-brand-white/90 lg:text-[0.64rem] lg:tracking-[0.3em]">
+            {taglineParts.map((part, index) => (
+              <Fragment key={part}>
+                {index > 0 ? (
+                  <>
+                    {" "}
+                    <span aria-hidden="true" className="mx-2 inline-block size-[5px] -translate-y-px rounded-full bg-brand-secondary align-middle lg:mx-3" />{" "}
+                  </>
+                ) : null}
+                {part}
+              </Fragment>
+            ))}
+          </p>
+          <span aria-hidden="true" className="h-3.5 w-[3px] shrink-0 -skew-x-[18deg] bg-brand-secondary" />
+          <span aria-hidden="true" className="h-px min-w-6 flex-1 bg-[linear-gradient(270deg,transparent,color-mix(in_srgb,var(--color-white)_32%,transparent))]" />
         </div>
       </div>
 
@@ -270,33 +276,30 @@ export function SiteHeader() {
           <MedivueLogo />
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-6">
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-10">
           <WithPathname>{(pathname) => <DesktopNav pathname={pathname} />}</WithPathname>
-          <div className="ml-2 flex items-center gap-3">
-            <a
-              href={siteConfig.phoneHref}
-              aria-label={`Call Medivue on ${siteConfig.phone}`}
-              className="hidden size-11 place-items-center rounded-full border border-brand-border text-brand-primary transition-colors hover:border-brand-primary hover:bg-brand-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary xl:grid"
-            >
-              <Phone aria-hidden="true" size={17} />
-            </a>
-            <Button href={siteConfig.navigation.appointment.href} variant="secondary" className="whitespace-nowrap px-4 xl:px-5">
-              {siteConfig.navigation.appointment.label}
-            </Button>
-          </div>
+          <Button href={siteConfig.navigation.appointment.href} variant="secondary" className="lg:max-xl:px-4 lg:max-xl:tracking-[0.12em]">
+            {siteConfig.navigation.appointment.label}
+          </Button>
         </nav>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className="inline-flex size-11 items-center justify-center rounded-full border border-brand-border text-brand-text transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary lg:hidden"
-          aria-label="Open navigation menu"
-          aria-expanded={menuOpen}
-          aria-haspopup="dialog"
-          onClick={() => setMenuOpen(true)}
-        >
-          <Menu aria-hidden="true" size={20} />
-        </button>
+        {/* Below lg the links live in the menu; Book Appointment stays in view beside it from sm up. */}
+        <div className="flex items-center gap-3 lg:hidden">
+          <Button href={siteConfig.navigation.appointment.href} variant="secondary" className="max-sm:hidden">
+            {siteConfig.navigation.appointment.label}
+          </Button>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-brand-border text-brand-text transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            aria-haspopup="dialog"
+            onClick={() => setMenuOpen(true)}
+          >
+            <Menu aria-hidden="true" size={20} />
+          </button>
+        </div>
       </div>
 
       {menuOpen

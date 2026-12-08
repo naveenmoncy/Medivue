@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { MedivueLogo } from "@/components/layout/MedivueLogo";
-import { clinicLocationLine } from "@/data/clinics";
 
 const socialLinks = [
   { label: "Instagram", href: siteConfig.social.instagram },
@@ -67,15 +66,23 @@ export function SiteFooter() {
           <FooterLinkGroup title="Services" links={siteConfig.footer.serviceLinks} />
           <FooterLinkGroup title="Explore" links={siteConfig.footer.quickLinks} />
 
-          <section aria-label="Contact information">
-            <h2 className="mv-eyebrow mb-5 text-[0.72rem] text-brand-secondary">Contact</h2>
-            <ul className="space-y-3">
-              <li><Link href="/clinics" className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><MapPin aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.company}<br />{clinicLocationLine}</span></Link></li>
-              <li><a href={siteConfig.phoneHref} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Phone aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.phone}</span></a></li>
-              {siteConfig.contact.email ? <li><a href={`mailto:${siteConfig.contact.email}`} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Mail aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span className="break-all">{siteConfig.contact.email}</span></a></li> : null}
-              {siteConfig.contact.whatsappUrl ? <li><a href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" className="text-sm text-white/70 transition-colors hover:text-brand-white">WhatsApp</a></li> : null}
-            </ul>
-            <p className="mt-4 text-xs leading-5 text-white/70">Managed by {siteConfig.managedBy}</p>
+          {/* Company-level channels only: clinic locations and phone numbers live on the Contact and clinic pages. */}
+          <section aria-label="Get in touch">
+            <h2 className="mv-eyebrow mb-5 text-[0.72rem] text-brand-secondary">Get in touch</h2>
+            <p className="text-sm leading-6 text-white/70">Questions about services, clinics or appointments? Contact the Medivue team.</p>
+            <Link
+              href="/contact"
+              className="group mt-4 inline-flex items-center gap-2 font-heading text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-white transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+            >
+              Contact Medivue <ArrowRight aria-hidden="true" size={14} className="text-brand-secondary transition-transform group-hover:translate-x-1" />
+            </Link>
+            {siteConfig.contact.email || siteConfig.contact.whatsappUrl ? (
+              <ul className="mt-4 space-y-2.5">
+                {siteConfig.contact.email ? <li><a href={`mailto:${siteConfig.contact.email}`} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Mail aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span className="break-all">{siteConfig.contact.email}</span></a></li> : null}
+                {siteConfig.contact.whatsappUrl ? <li><a href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" className="text-sm text-white/70 transition-colors hover:text-brand-white">WhatsApp</a></li> : null}
+              </ul>
+            ) : null}
+            <p className="mt-5 border-t border-white/15 pt-4 text-xs leading-5 text-white/70">Managed by {siteConfig.managedBy}</p>
           </section>
         </div>
 

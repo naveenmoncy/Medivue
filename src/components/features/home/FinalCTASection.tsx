@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MarkedText } from "@/components/ui/MarkedText";
@@ -38,15 +37,9 @@ export function FinalCTASection() {
           </div>
           <div {...reveal("up", 2)} className="lg:justify-self-end">
             <div className="border-l-4 border-brand-secondary pl-6">
-              <a
-                href={siteConfig.phoneHref}
-                className="inline-flex items-center gap-3 font-heading text-3xl font-bold tracking-[0.06em] text-brand-white transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-white sm:text-4xl"
-              >
-                <Phone aria-hidden="true" size={30} className="text-brand-secondary" />
-                {siteConfig.phone}
-              </a>
-              <p className="mv-eyebrow mt-3 text-brand-white/90">{siteConfig.company}</p>
-              <nav aria-label="More ways to explore Medivue" className="mt-8 flex flex-col gap-2 text-sm text-brand-white/85">
+              <p className="mv-eyebrow text-brand-white/90">{siteConfig.company}</p>
+              <p className="mt-2 font-heading text-xl font-bold text-brand-white sm:text-2xl">Explore more</p>
+              <nav aria-label="More ways to explore Medivue" className="mt-5 flex flex-col gap-2.5 text-sm text-brand-white/85">
                 {moreLinks.map((link) => (
                   <Link
                     key={link.href}

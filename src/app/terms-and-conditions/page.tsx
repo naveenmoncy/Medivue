@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDocument, type LegalSection } from "@/components/features/legal/LegalDocument";
 import { PageHero } from "@/components/ui/PageHero";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | Medivue",
@@ -31,7 +30,7 @@ const termsSections: LegalSection[] = [
   },
   {
     title: "Contacting Medivue",
-    paragraphs: [`For assistance, contact Medivue by phone at ${siteConfig.phone}. The contact form on this site is a preview and does not send a message.`],
+    paragraphs: ["For assistance, contact Medivue through the Contact page of this website. The contact form on this site is a preview and does not send a message."],
   },
   {
     title: "Future updates",

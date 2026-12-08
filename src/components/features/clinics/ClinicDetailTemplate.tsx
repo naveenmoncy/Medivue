@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Building2, Clock3, House, Mail, MapPin, MonitorSmartphone, Phone, type LucideIcon } from "lucide-react";
-import type { Clinic } from "@/data/clinics";
+import { clinicLocation, phoneHref, type Clinic } from "@/data/clinics";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -10,7 +10,6 @@ import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { siteConfig } from "@/config/site";
 import { siteImages } from "@/data/images";
 
 interface ClinicDetailTemplateProps {
@@ -25,8 +24,9 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
   const availableServices = clinic.availableServices.filter((name) => serviceNames.has(name));
 
   const contactRows: { label: string; value: string; href?: string; external?: boolean; Icon: LucideIcon }[] = [
-    { label: "Address", value: clinic.address ?? "Street address to be confirmed. Call Medivue for directions.", Icon: MapPin },
-    ...(clinic.phone ? [{ label: "Phone", value: clinic.phone, href: siteConfig.phoneHref, Icon: Phone }] : []),
+    { label: "Location", value: clinicLocation(clinic), Icon: MapPin },
+    { label: "Address", value: clinic.address ?? "Street address to be confirmed. Call the clinic for directions.", Icon: MapPin },
+    ...(clinic.phone ? [{ label: "Phone", value: clinic.phone, href: phoneHref(clinic.phone), Icon: Phone }] : []),
     ...(clinic.email ? [{ label: "Email", value: clinic.email, href: `mailto:${clinic.email}`, Icon: Mail }] : []),
     { label: "Opening hours", value: clinic.openingHours ?? "Opening hours to be confirmed. Call ahead before you visit.", Icon: Clock3 },
   ];
@@ -49,13 +49,15 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
       >
         <p className="mb-6 flex items-center gap-2 text-base font-semibold text-brand-primary sm:text-lg">
           <MapPin aria-hidden="true" size={20} className="shrink-0 text-brand-secondary" />
-          {[clinic.area, clinic.city].filter(Boolean).join(", ")}
+          {clinicLocation(clinic)}
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="/book-appointment">Book an Appointment</Button>
-          <Button href={siteConfig.phoneHref} variant="outline">
-            Call the Clinic
-          </Button>
+          {clinic.phone ? (
+            <Button href={phoneHref(clinic.phone)} variant="outline">
+              Call the Clinic
+            </Button>
+          ) : null}
         </div>
       </PageHero>
 

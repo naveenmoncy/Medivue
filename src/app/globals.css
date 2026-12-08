@@ -38,8 +38,10 @@
   /* One slant angle for every diagonal motif, so photo edges and green strokes stay parallel. */
   --mv-slant: 12deg;
   --mv-slant-tan: 0.2126;
+  /* Official fonts: Moirest (headings) and Euphemia UCAS (body). Their licensed files have not been supplied yet,
+     so these two variables hold temporary stand-ins: Source Sans 3 and Montserrat, loaded in src/app/layout.tsx.
+     They are not approved replacements. To switch, see "Switching to the official fonts" in docs/BRAND_GUIDELINES.md. */
   --font-body-brand: "Source Sans 3", Arial, sans-serif;
-  /* Montserrat stands in for Moirest: a geometric sans with the wide bold capitals of the printed collateral. */
   --font-heading-brand: "Montserrat", "Century Gothic", Futura, sans-serif;
 }
 

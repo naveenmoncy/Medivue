@@ -140,7 +140,7 @@ export function ConsultationWizard() {
               </section>
             </div>
             <Notice className="mt-7">
-              This summary has not been sent to Medivue yet. To arrange your consultation, call {siteConfig.phone} and quote the reference above. The team confirms suitability and a time with you.
+              This summary has not been sent to Medivue yet. To arrange your consultation, contact Medivue through the Contact page of this website and quote the reference above. The team confirms suitability and a time with you.
             </Notice>
             <div className="no-print mt-7 flex flex-col gap-3 sm:flex-row">
               <Button onClick={() => window.print()}>
@@ -150,7 +150,7 @@ export function ConsultationWizard() {
               <Button variant="outline" onClick={startAgain}>Start a new request</Button>
             </div>
             <p className="mt-7 border-t border-brand-border pt-4 text-xs leading-5 text-brand-muted">
-              {siteConfig.name} · {siteConfig.phone} · Managed by {siteConfig.managedBy}
+              {siteConfig.name} · Managed by {siteConfig.managedBy}
             </p>
           </div>
           <p className="no-print mt-5 text-center text-xs text-brand-muted">Use your browser’s print dialog to print or choose Save as PDF. No PDF file is generated automatically.</p>

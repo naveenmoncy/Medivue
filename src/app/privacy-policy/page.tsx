@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDocument, type LegalSection } from "@/components/features/legal/LegalDocument";
 import { PageHero } from "@/components/ui/PageHero";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Medivue",
@@ -23,7 +22,7 @@ const policySections: LegalSection[] = [
   },
   {
     title: "How to contact Medivue",
-    paragraphs: [`For assistance, call ${siteConfig.phone}. An official email address and verified WhatsApp contact have not been provided for this website.`],
+    paragraphs: ["For assistance, contact Medivue through the Contact page of this website. An official email address and verified WhatsApp contact have not been provided for this website."],
   },
   {
     title: "External links and resources",

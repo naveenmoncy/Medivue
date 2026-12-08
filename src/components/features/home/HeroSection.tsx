@@ -1,4 +1,4 @@
-import { Building2, House, MonitorSmartphone, Phone } from "lucide-react";
+import { Building2, House, MonitorSmartphone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -106,13 +106,7 @@ export function HeroSection() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={siteConfig.phoneHref}
-                className="inline-flex items-center gap-2 font-heading text-lg font-bold tracking-[0.08em] text-brand-white transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
-              >
-                <Phone aria-hidden="true" size={18} className="text-brand-secondary" />
-                {siteConfig.phone}
-              </a>
+              <p className="mv-eyebrow text-[0.68rem] text-brand-white/90">{brandMessaging.secondaryTagline}</p>
             </Container>
           </div>
         </div>

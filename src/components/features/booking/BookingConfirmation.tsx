@@ -63,7 +63,7 @@ export function BookingConfirmation({ details, referenceId, onStartAgain }: Book
           </div>
 
           <Notice className="mt-7">
-            This summary has not been sent to Medivue yet. To confirm your appointment, call {siteConfig.phone} and quote the reference above. The team confirms the clinic, the professional and the time with you.
+            This summary has not been sent to Medivue yet. To confirm your appointment, contact Medivue through the Contact page of this website and quote the reference above. The team confirms the clinic, the professional and the time with you.
           </Notice>
           <div className="no-print mt-7 flex flex-col gap-3 sm:flex-row">
             <Button onClick={() => window.print()}>
@@ -73,7 +73,7 @@ export function BookingConfirmation({ details, referenceId, onStartAgain }: Book
             <Button variant="outline" onClick={onStartAgain}>Start a new request</Button>
           </div>
           <p className="mt-7 border-t border-brand-border pt-4 text-xs leading-5 text-brand-muted">
-            {siteConfig.company} · {siteConfig.phone} · Managed by {siteConfig.managedBy}
+            {siteConfig.company} · Managed by {siteConfig.managedBy}
           </p>
         </div>
         <p className="no-print mt-5 text-center text-xs text-brand-muted">Use your browser’s print dialog to print or choose Save as PDF. No PDF file is generated automatically.</p>

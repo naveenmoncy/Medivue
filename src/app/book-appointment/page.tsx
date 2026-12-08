@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import Link from "next/link";
 import { BookingWizard } from "@/components/features/booking/BookingWizard";
 import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
@@ -21,13 +21,13 @@ export default function BookAppointmentPage() {
         image={{ ...siteImages.homepageHero, caption: "Illustrative stock photo." }}
       >
         <Notice surface="white" className="max-w-2xl">
-          Online requests are not yet connected to our booking desk: this form prepares a request summary for you. To book right away, call Medivue.
+          Online requests are not yet connected to our booking desk: this form prepares a request summary for you. To book right away, contact Medivue.
         </Notice>
         <p className="mt-4 text-sm text-brand-muted">
           Prefer to talk?{" "}
-          <a href={siteConfig.phoneHref} className="font-semibold text-brand-primary underline-offset-4 hover:underline">
-            Call Medivue at {siteConfig.phone}
-          </a>
+          <Link href="/contact" className="font-semibold text-brand-primary underline-offset-4 hover:underline">
+            Contact Medivue
+          </Link>
           .
         </p>
       </PageHero>

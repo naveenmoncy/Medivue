@@ -1,4 +1,4 @@
-import { clinicCityList, clinicReference, clinics, hasMultipleClinics } from "@/data/clinics";
+import { clinicReference, hasMultipleClinics } from "@/data/clinics";
 
 export interface FAQItem {
   question: string;
@@ -42,9 +42,7 @@ export const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: hasMultipleClinics ? "Where are the Medivue clinics?" : "Where is the Medivue clinic?",
-        answer: hasMultipleClinics
-          ? `Medivue Physiotherapy clinics are in ${clinicCityList}. See Our Clinics for each clinic’s details.`
-          : `${clinics[0]?.name ?? "Medivue Physiotherapy"} is in ${clinics[0]?.city ?? clinicCityList}. See Our Clinics for its details.`,
+        answer: `See Our Clinics: ${hasMultipleClinics ? "each clinic’s page lists its" : "the clinic’s page lists its"} location and contact details. They are also on the Contact page.`,
       },
       {
         question: "Can I request a home visit?",
@@ -57,7 +55,7 @@ export const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "How do I book an appointment?",
-        answer: "Call +91 77365 00313 to book directly. You can also prepare an appointment request on this website; online requests are not yet connected to the booking desk, so please call to confirm.",
+        answer: "Contact Medivue to book directly: the Contact page has the phone number. You can also prepare an appointment request on this website; online requests are not yet connected to the booking desk, so please call to confirm.",
       },
       {
         question: "Is an appointment confirmed automatically?",
@@ -83,7 +81,7 @@ export const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "How can I contact Medivue?",
-        answer: "Call +91 77365 00313. Email and WhatsApp contact details will be added to this website once they are set up.",
+        answer: "Use the Contact page, which lists Medivue’s phone number and each clinic’s details. Email and WhatsApp contact details will be added to this website once they are set up.",
       },
       {
         question: "Does the contact form send my message?",

@@ -169,7 +169,7 @@ function readClinics(value: unknown): ProfessionalLink[] {
     const match = clinics.find((clinic) =>
       [clinic.slug, clinic.name, clinic.city, clinic.city.split(",")[0]].some((candidate) => candidate.trim().toLocaleLowerCase() === key),
     );
-    return match ? { name: match.city.split(",")[0].trim(), slug: match.slug } : { name: humanize(name ?? key) };
+    return match ? { name: match.name, slug: match.slug } : { name: humanize(name ?? key) };
   });
   return dedupeLinks(links);
 }

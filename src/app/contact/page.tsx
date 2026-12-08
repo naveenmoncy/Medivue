@@ -8,7 +8,7 @@ import { IconTile } from "@/components/ui/IconTile";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
-import { clinicLocationLine, clinicReference, hasMultipleClinics } from "@/data/clinics";
+import { clinicLocation, clinics, phoneHref } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
 import { siteImages } from "@/data/images";
 
@@ -71,7 +71,7 @@ export default function ContactPage() {
 
       <Section tone="white">
         <Container>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={`grid gap-5 sm:grid-cols-2 ${channels.length + clinics.length >= 3 ? "lg:grid-cols-3" : ""}`}>
             {channels.map(({ title, text, Icon, action }, index) => (
               <li key={title} {...reveal("up", index)} className="mv-card mv-card-soft mv-card-hover flex flex-col p-6 pt-8">
                 <IconTile Icon={Icon} tone="primary" />
@@ -87,21 +87,32 @@ export default function ContactPage() {
                 </a>
               </li>
             ))}
-            <li {...reveal("up", channels.length)} className="mv-card mv-card-soft mv-card-hover flex flex-col p-6 pt-8">
-              <IconTile Icon={Building2} tone="primary" />
-              <h2 className="mt-5 text-xl font-bold text-brand-primary">{hasMultipleClinics ? "Visit a clinic" : "Visit the clinic"}</h2>
-              <p className="mt-2 font-semibold text-brand-text">{siteConfig.company}</p>
-              <p className="mt-1 flex items-start gap-2 text-sm text-brand-muted">
-                <MapPin aria-hidden="true" className="mt-0.5 shrink-0 text-brand-secondary" size={17} />
-                {clinicLocationLine}
-              </p>
-              <p className="mt-3 flex-1 text-sm leading-6 text-brand-muted">
-                Call ahead to confirm opening hours and the services available at {clinicReference}.
-              </p>
-              <Button href="/clinics" variant="outline" className="mt-5 self-start">
-                Clinic Information
-              </Button>
-            </li>
+            {/* One card per verified clinic, from src/data/clinics.ts. With clinics in several countries,
+                each card carries its own location and number. */}
+            {clinics.map((clinic, index) => (
+              <li key={clinic.id} {...reveal("up", channels.length + index)} className="mv-card mv-card-soft mv-card-hover flex flex-col p-6 pt-8">
+                <IconTile Icon={Building2} tone="primary" />
+                <h2 className="mt-5 text-xl font-bold text-brand-primary">{clinic.name}</h2>
+                <p className="mt-2 flex items-start gap-2 text-sm font-semibold text-brand-text">
+                  <MapPin aria-hidden="true" className="mt-0.5 shrink-0 text-brand-secondary" size={17} />
+                  {clinicLocation(clinic)}
+                </p>
+                {clinic.address ? <p className="mt-1 pl-[1.6rem] text-sm leading-6 text-brand-muted">{clinic.address}</p> : null}
+                {/* The clinic's number is listed here unless it is the main Medivue number shown beside it. */}
+                {clinic.phone && clinic.phone !== siteConfig.phone ? (
+                  <a href={phoneHref(clinic.phone)} className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-brand-primary underline-offset-4 hover:underline">
+                    <Phone aria-hidden="true" className="shrink-0 text-brand-secondary" size={17} />
+                    {clinic.phone}
+                  </a>
+                ) : null}
+                <p className="mt-3 flex-1 text-sm leading-6 text-brand-muted">
+                  Call ahead to confirm opening hours and the services available at this clinic.
+                </p>
+                <Button href={`/clinics/${clinic.slug}`} variant="outline" className="mt-5 self-start">
+                  Clinic Details
+                </Button>
+              </li>
+            ))}
           </ul>
 
           <div className="mt-12 grid items-start gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
@@ -125,7 +136,6 @@ export default function ContactPage() {
         eyebrow="Ready to begin?"
         title="Book an appointment"
         description="Request a clinic visit or a home visit, and Medivue will confirm the details with you directly."
-        showPhone={false}
       >
         <Button href="/book-appointment" variant="secondary">
           Book an Appointment
