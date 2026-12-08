@@ -19,14 +19,14 @@ export function FaqList({ items, numbered = true, className = "" }: FaqListProps
         <details key={item.question} className="group">
           <summary className="flex cursor-pointer list-none items-start gap-4 py-5 pr-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary [&::-webkit-details-marker]:hidden">
             {numbered ? (
-              <span aria-hidden="true" className="w-8 shrink-0 pt-1 font-heading text-sm font-bold text-brand-primary/60">
+              <span aria-hidden="true" className="mv-num w-8 shrink-0 pt-1 text-sm">
                 {String(index + 1).padStart(2, "0")}
               </span>
             ) : null}
             <span className="flex-1 font-heading text-base font-bold leading-snug text-brand-primary sm:text-lg">{item.question}</span>
             <span
               aria-hidden="true"
-              className="grid size-8 shrink-0 place-items-center rounded-full border border-brand-border text-brand-primary transition-all group-open:rotate-45 group-open:border-brand-secondary group-open:bg-brand-secondary group-open:text-brand-text"
+              className="grid size-8 shrink-0 place-items-center rounded-full border border-brand-border text-brand-primary transition-all group-hover:border-brand-bridge group-open:rotate-45 group-open:border-brand-secondary group-open:bg-brand-secondary group-open:text-brand-primary"
             >
               <Plus size={16} />
             </span>

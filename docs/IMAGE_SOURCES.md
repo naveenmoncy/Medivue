@@ -4,6 +4,48 @@ All photographs below are illustrative stock images downloaded from Pexels and s
 
 The official site palette remains Medivue Blue `#0E5285`, Citrus Green `#94C000`, White Smoke `#F3F6F3`, White `#FFFFFF`, and Abyss Black `#242424` for text only. Photos were left natural. Bright rooms, neutral settings, and natural greenery harmonise with the palette without recolouring skin or clothing.
 
+## Frame-fit update (December 2026)
+
+The redesigned site frames photos in slanted panels. Each photo is now chosen for the shape it fills, so the subject stays whole and the scene reads at a glance:
+
+- **Tall slanted panels** (the paired photos in the homepage banner, page headers and feature sections) take portrait 2:3 photos with the people centred.
+- **Wide frames** (service and resource cards, 4:3 slanted frames, the 2:1 rehabilitation strips and the care-option panels) take landscape 3:2 photos.
+- **Women's health photos** appear only in women's health sections: the homepage Women's Health & Wellness list, the Women's Health pillar on `/services` and the Women's Health resource card. General pages and the homepage banner use general physiotherapy and rehabilitation photos.
+- **No overlays on photos.** The "Our promise" card now sits below the photos instead of covering them.
+
+All new photos are Pexels images under the [Pexels license](https://www.pexels.com/license/), downloaded once and stored locally. They are illustrative only and captioned as stock photos; none depicts Medivue staff, patients or clinics.
+
+| Local file | Frame | Website use | Original Pexels page | Photographer |
+| --- | --- | --- | --- | --- |
+| `public/images/homepage/physiotherapy-assisted-stretch.jpg` | Portrait | Homepage banner (main panel) | [Physiotherapist massaging arm](https://www.pexels.com/photo/physiotherapist-massaging-arm-20860585/) | Funkcinės Terapijos Centras |
+| `public/images/homepage/guided-strength-exercise.jpg` | Portrait | Homepage banner (second panel); `/services` header | [Assisting a patient with a dumbbell](https://www.pexels.com/photo/chiropractor-assisting-female-patient-with-dumbbell-in-doctor-office-4506073/) | kaboompics |
+| `public/images/rehabilitation/table-exercise-guidance.jpg` | Portrait | Homepage About section; `/resources` header | [Physiotherapist showing exercises to a patient](https://www.pexels.com/photo/physiotherapist-woman-showing-exercises-to-patient-5793918/) | Yan Krukau |
+| `public/images/clinics/clinic-leg-treatment.jpg` | Portrait | `/clinics` header | [Physiotherapist treating leg and hip](https://www.pexels.com/photo/physiotherapist-massaging-leg-and-hip-20860597/) | Funkcinės Terapijos Centras |
+| `public/images/rehabilitation/neck-shoulder-assessment.jpg` | Portrait | Homepage Professionals section; `/professionals` header | [Patient undergoing physiotherapy in the clinic](https://www.pexels.com/photo/patient-undergoing-physiotherapy-in-the-clinic-20860578/) | Funkcinės Terapijos Centras |
+| `public/images/rehabilitation/seated-arm-stretch.jpg` | Portrait | `/services` header | [Man exercising with physiotherapist](https://www.pexels.com/photo/man-exercising-with-physiotherapist-20860583/) | Funkcinės Terapijos Centras |
+| `public/images/about/guided-mobility-stretch.jpg` | Portrait | `/about` header | [Guided standing stretch](https://www.pexels.com/photo/a-woman-bending-over-5793679/) | Yan Krukau |
+| `public/images/womens-health/prenatal-exercise-ball.jpg` | Portrait | Homepage Women's Health & Wellness list | [Pregnant woman sitting on a gym ball](https://www.pexels.com/photo/pregnant-woman-sitting-on-a-gymball-7155357/) | Yan Krukau |
+| `public/images/womens-health/prenatal-exercise-ball-wide.jpg` | Landscape | Women's Health pillar on `/services`; Women's Health resource card | [Pregnant woman on an exercise ball](https://www.pexels.com/photo/a-pregnant-woman-meditating-7155364/) | Yan Krukau |
+| `public/images/rehabilitation/leg-rehabilitation.jpg` | Landscape | Homepage rehabilitation strip | [Physiotherapist holding a woman's leg](https://www.pexels.com/photo/physiotherapist-holding-womans-leg-5793895/) | Yan Krukau |
+| `public/images/consultation/online-video-consultation.jpg` | Landscape | Homepage online-consultation section; `/online-consultation` header | [Doctor consulting a patient by video call](https://www.pexels.com/photo/doctor-consulting-patient-via-online-video-call-39192424/) | Vitaly Gariev |
+| `public/images/consultation/telehealth-video-call.jpg` | Landscape | `/online-consultation` "Professional guidance" section | [Healthcare professional on a video call](https://www.pexels.com/photo/woman-in-teal-scrub-suit-on-a-video-call-7195115/) | kaboompics |
+| `public/images/consultation/clinic-consultation.jpg` | Landscape | `/faqs` header | [A doctor talking with a patient](https://www.pexels.com/photo/a-doctor-talking-the-patient-7579831/) | cottonbro studio |
+| `public/images/weight-management/nutritionist-office.jpg` | Landscape | Nutrition and Dietetics card and page; Weight Management pillar; Nutrition resource card | [Nutritionist holding broccoli in office](https://www.pexels.com/photo/nutritionist-holding-broccoli-in-office-15319047/) | beyzahzah |
+| `public/images/services/home-blood-pressure-check.jpg` | Landscape | Home Nursing card and page; homepage Homecare panel | [Blood pressure check at home](https://www.pexels.com/photo/man-and-woman-sitting-on-the-couch-7345459/) | Antoni Shkraba |
+| `public/images/services/hand-therapy.jpg` | Landscape | Occupational Therapy card and page | [Hand treatment](https://www.pexels.com/photo/crop-chiropractor-massaging-hand-of-patient-5473223/) | Ryutaro Tsukata |
+| `public/images/services/elder-care-arm-exercise.jpg` | Landscape | Elder Care card and page; Healthy Ageing resource card | [Helping an older man with an exercise](https://www.pexels.com/photo/a-woman-helping-a-man-in-doing-exercise-7551622/) | Kampus Production |
+
+Notes:
+
+- The hand-treatment photo is used as a general hand-function image for Occupational Therapy; it is not presented as an occupational therapy session. The blood-pressure photo's Pexels description names the man a healthcare professional; the site calls him a healthcare worker and does not identify him as a nurse.
+- **Kept on disk but no longer displayed:**
+  - The earlier portrait files `services/home-nursing-support.jpg` and `services/occupational-therapy.jpg`, which were cropped to slivers in wide cards.
+  - `services/elder-care.jpg`, whose tight crop hid both faces.
+  - `womens-health/pregnancy-movement.jpg`, whose subject's head is outside the photo.
+  - The brochure crops `brand/womens-wellness-stretch-illustrative.jpg`, `brand/healthy-ageing-wellness-illustrative.jpg`, `brand/pregnancy-postnatal-care-illustrative.jpg` (which has a baked-in inset), `brand/resistance-band-rehab-illustrative.jpg` and `brand/sports-knee-rehab-illustrative.jpg`.
+- Where this section and the "Website use" column below differ, this section is current.
+- All new subjects still need Medivue approval before launch.
+
 ## Selected files
 
 | Local file | Website use | Original Pexels page | Photographer / contributor | Why selected and palette fit | Approval |

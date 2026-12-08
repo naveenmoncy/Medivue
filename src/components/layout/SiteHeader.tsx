@@ -36,7 +36,7 @@ function WithPathname({ children }: { children: (pathname: string) => React.Reac
 function ServicesMenu() {
   return (
     <div className="invisible absolute left-1/2 top-full z-50 w-[46rem] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-      <div className="grid grid-cols-[1.15fr_0.85fr] gap-8 rounded-3xl bg-brand-white p-7 shadow-[0_28px_70px_-28px_color-mix(in_srgb,var(--color-primary)_50%,transparent)] ring-1 ring-brand-border">
+      <div className="grid grid-cols-[1.15fr_0.85fr] gap-8 mv-card p-7 shadow-[0_28px_70px_-28px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]">
         <div>
           <p className="mv-eyebrow text-[0.62rem] text-brand-primary">Programmes</p>
           <ul className="mt-4 space-y-1">
@@ -146,7 +146,7 @@ function MobileDrawer({
                     href={link.href}
                     onClick={onClose}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between rounded-xl border-l-4 px-4 py-3 font-heading text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-brand-primary ${active ? "border-brand-secondary bg-brand-soft text-brand-primary" : "border-transparent text-brand-text hover:bg-brand-soft hover:text-brand-primary"}`}
+                    className={`flex items-center justify-between rounded-r-md border-l-4 px-4 py-3 font-heading text-[0.72rem] font-semibold uppercase tracking-[0.16em] transition-colors focus-visible:outline-2 focus-visible:outline-brand-primary ${active ? "border-brand-secondary bg-brand-soft text-brand-primary" : "border-transparent text-brand-text hover:bg-brand-soft hover:text-brand-primary"}`}
                   >
                     {link.label}
                     <ArrowRight aria-hidden="true" size={14} className="text-brand-secondary" />

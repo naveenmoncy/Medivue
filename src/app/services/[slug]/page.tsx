@@ -50,7 +50,7 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
 function ServicePageSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading healthcare service" className="animate-pulse">
-      <section className="bg-brand-soft">
+      <section className="bg-brand-white">
         <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-20">
           <div>
             <div className="h-3 w-40 rounded bg-brand-border/60" />
@@ -72,8 +72,8 @@ function ServicePageSkeleton() {
       </section>
       <section className="bg-brand-white py-16 sm:py-20 lg:py-24">
         <Container className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div className="h-20 rounded-2xl bg-brand-border/30" />
-          <div className="h-24 rounded-2xl bg-brand-border/30" />
+          <div className="h-20 rounded-md bg-brand-border/30" />
+          <div className="h-24 rounded-md bg-brand-border/30" />
         </Container>
       </section>
     </div>

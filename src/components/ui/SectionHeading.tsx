@@ -1,3 +1,5 @@
+import { MarkedText } from "@/components/ui/MarkedText";
+
 interface SectionHeadingProps {
   title: string;
   /** Spaced-caps line above the title, e.g. "YOU ARE WARMLY INVITED TO THE". */
@@ -10,6 +12,8 @@ interface SectionHeadingProps {
   tone?: "light" | "dark";
   /** Set the title in wide capitals, as the section titles on the services sheet. */
   uppercase?: boolean;
+  /** Draw the slanted green marker under the title's last word, as in the homepage banner. */
+  marked?: boolean;
 }
 
 export function SectionHeading({
@@ -21,30 +25,32 @@ export function SectionHeading({
   align = "center",
   tone = "light",
   uppercase = false,
+  marked = true,
 }: SectionHeadingProps) {
   const Heading = level;
   const onDark = tone === "dark";
+  const centered = align === "center";
 
   return (
-    <div data-reveal="up" suppressHydrationWarning className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : "text-left"}`}>
-      <span aria-hidden="true" className={`mv-rule mb-5 ${align === "center" ? "mx-auto" : ""} ${onDark ? "bg-brand-white" : ""}`} />
+    <div data-reveal="up" suppressHydrationWarning className={`max-w-3xl ${centered ? "mx-auto text-center" : "text-left"}`}>
+      <span aria-hidden="true" className={`mv-rule mb-5 ${centered ? "mx-auto" : ""}`} />
       {subtitle ? (
-        <p className={`mv-eyebrow mb-3 ${onDark ? "text-brand-secondary" : "text-brand-primary"}`}>
+        <p className={`mv-eyebrow mb-4 ${onDark ? "text-brand-secondary" : "text-brand-primary"}`}>
           {subtitle}
         </p>
       ) : null}
       <Heading
-        className={`font-bold leading-[1.1] ${uppercase ? "text-[1.75rem] uppercase tracking-[0.04em] sm:text-4xl lg:text-[2.5rem]" : "text-3xl sm:text-4xl lg:text-[2.6rem]"} ${onDark ? "text-brand-white" : "text-brand-primary"}`}
+        className={`font-bold leading-[1.12] ${uppercase ? "text-[1.75rem] uppercase tracking-[0.04em] sm:text-4xl lg:text-[2.5rem]" : "text-[1.9rem] sm:text-4xl lg:text-[2.75rem]"} ${onDark ? "text-brand-white" : "text-brand-primary"}`}
       >
-        {title}
+        {marked ? <MarkedText text={title} light={onDark} /> : title}
       </Heading>
       {strapline ? (
-        <p className={`mv-eyebrow mt-3 ${onDark ? "text-brand-secondary" : "text-brand-secondary"}`}>
+        <p className="mv-eyebrow mt-4 text-brand-secondary">
           {strapline}
         </p>
       ) : null}
       {description ? (
-        <p className={`mt-5 text-base leading-7 sm:text-lg sm:leading-8 ${onDark ? "text-brand-white/80" : "text-brand-muted"}`}>
+        <p className={`mt-5 text-base leading-7 sm:text-lg sm:leading-8 ${centered ? "mx-auto max-w-2xl" : "max-w-xl"} ${onDark ? "text-brand-white/85" : "text-brand-muted"}`}>
           {description}
         </p>
       ) : null}

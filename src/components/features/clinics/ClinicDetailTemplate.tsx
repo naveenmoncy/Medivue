@@ -11,6 +11,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/config/site";
+import { siteImages } from "@/data/images";
 
 interface ClinicDetailTemplateProps {
   clinic: Clinic;
@@ -44,7 +45,7 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
         parent={{ label: "Our Clinics", href: "/clinics" }}
         title={clinic.name}
         description={clinic.description}
-        image={clinic.image ? { src: clinic.image, alt: clinic.name } : undefined}
+        image={clinic.image ? { src: clinic.image, alt: clinic.name } : { ...siteImages.clinic, caption: "Illustrative stock photo; not a photograph of this clinic." }}
       >
         <p className="mb-6 flex items-center gap-2 text-base font-semibold text-brand-primary sm:text-lg">
           <MapPin aria-hidden="true" size={20} className="shrink-0 text-brand-secondary" />
@@ -70,7 +71,7 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
           <div>
             <ul className="grid gap-4 sm:grid-cols-2">
               {contactRows.map(({ label, value, href, Icon }) => (
-                <li key={label} className="flex items-start gap-4 rounded-2xl bg-brand-white p-5 ring-1 ring-brand-border">
+                <li key={label} className="mv-card flex items-start gap-4 p-5 pt-7">
                   <IconTile Icon={Icon} size="sm" />
                   <div className="min-w-0">
                     <p className="mv-eyebrow text-[0.62rem] text-brand-muted">{label}</p>
@@ -90,7 +91,7 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
                 href={clinic.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary px-6 pb-2.5 pt-3 font-heading text-[0.8125rem] font-semibold uppercase leading-none tracking-[0.14em] text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.16em] text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
               >
                 Get directions
               </a>
@@ -124,7 +125,7 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
           )}
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {careSettings.map(({ title, text, href, linkLabel, Icon }) => (
-              <li key={title} className="flex flex-col rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border">
+              <li key={title} className="mv-card mv-card-hover flex flex-col p-6 pt-8">
                 <IconTile Icon={Icon} tone="primary" />
                 <h3 className="mt-4 text-lg font-bold text-brand-primary">{title}</h3>
                 <p className="mt-1 flex-1 text-sm leading-6 text-brand-muted">{text}</p>

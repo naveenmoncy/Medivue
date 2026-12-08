@@ -14,7 +14,7 @@ export function ClinicCard({ clinic }: ClinicCardProps) {
   const availableServices = clinic.availableServices.filter((name) => serviceNames.has(name));
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-brand-white ring-1 ring-brand-border transition-all hover:-translate-y-1 hover-brand-shadow">
+    <article className="flex h-full flex-col overflow-hidden mv-card mv-card-hover">
       <div className="relative aspect-[16/9] overflow-hidden mv-slant-edge">
         {clinic.image ? (
           <Image
@@ -25,8 +25,9 @@ export function ClinicCard({ clinic }: ClinicCardProps) {
             className="object-cover"
           />
         ) : (
-          <div className="mv-chevrons grid h-full place-items-center text-brand-white">
-            <span className="grid size-16 place-items-center rounded-full bg-brand-white/10 ring-1 ring-white/25">
+          <div className="mv-gradient-cta relative isolate grid h-full place-items-center text-brand-white">
+            <div aria-hidden="true" className="mv-watermark-light absolute inset-0 -z-10" />
+            <span className="mv-icon h-16 w-[4.5rem] bg-brand-white/10 ring-1 ring-white/25">
               <Building2 aria-hidden="true" size={30} strokeWidth={1.6} />
             </span>
           </div>

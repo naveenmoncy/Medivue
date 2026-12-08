@@ -54,8 +54,8 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             <p className="max-w-3xl text-base leading-7 text-brand-text sm:text-lg sm:leading-8">{overview}</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Care topics">
               {careTopics.map((topic) => (
-                <li key={topic} className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-semibold text-brand-primary">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-secondary" />
+                <li key={topic} className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-white px-3.5 py-1.5 text-sm font-semibold text-brand-primary">
+                  <span aria-hidden="true" className="h-2.5 w-1 -skew-x-12 bg-linear-to-b from-brand-bridge to-brand-secondary" />
                   {topic}
                 </li>
               ))}
@@ -66,13 +66,13 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
 
       <Section tone="soft" watermark>
         <Container className="grid gap-6 lg:grid-cols-2">
-          <article {...reveal("up")} className="rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border sm:p-8">
+          <article {...reveal("up")} className="mv-card mv-card-hover p-6 pt-9 sm:p-8 sm:pt-10">
             <IconTile Icon={Users} />
             <p className="mv-eyebrow mt-5 text-brand-primary">Explore the service</p>
             <h2 className="mt-2 text-2xl font-bold text-brand-primary">Who may consider this service?</h2>
             <p className="mt-4 text-base leading-7 text-brand-muted">{whoMayBenefit}</p>
           </article>
-          <article {...reveal("up", 1)} className="rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border sm:p-8">
+          <article {...reveal("up", 1)} className="mv-card mv-card-hover p-6 pt-9 sm:p-8 sm:pt-10">
             <IconTile Icon={MessageSquareText} />
             <p className="mv-eyebrow mt-5 text-brand-primary">Topics to discuss</p>
             <h2 className="mt-2 text-2xl font-bold text-brand-primary">Healthcare needs</h2>
@@ -82,7 +82,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             <ul className="mt-5 space-y-3">
               {careTopics.map((topic, index) => (
                 <li key={topic} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-2 border-t border-brand-border pt-3">
-                  <span aria-hidden="true" className="font-heading text-sm font-bold text-brand-primary/60">
+                  <span aria-hidden="true" className="mv-num text-sm">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="text-base text-brand-text">{topic}</span>
@@ -95,10 +95,10 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
 
       <Section tone="white">
         <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <ol {...reveal("left")} className="mv-chevrons grid gap-2 rounded-[2rem] p-3 text-brand-white sm:grid-cols-2" aria-label="The Medivue approach">
+          <ol {...reveal("left")} className="mv-panel grid gap-2 p-3 pl-6 sm:grid-cols-2" aria-label="The Medivue approach">
             {medivueApproach.map((item, index) => (
-              <li key={item.title} className="rounded-3xl p-5 sm:p-6">
-                <span className="font-heading text-3xl font-bold text-brand-secondary">{String(index + 1).padStart(2, "0")}</span>
+              <li key={item.title} className="rounded-md p-5 sm:p-6">
+                <span className="mv-num mv-num-light text-3xl">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-lg font-bold">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-white/80">{item.description}</p>
               </li>
@@ -129,7 +129,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
             description="Availability may vary depending on your location and the selected service. Contact Medivue to confirm."
           />
           <ul className="grid gap-4 sm:grid-cols-2">
-            <li className="flex flex-col rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border">
+            <li className="mv-card mv-card-hover flex flex-col p-6 pt-8">
               <IconTile Icon={House} tone="primary" />
               <h3 className="mt-4 text-lg font-bold text-brand-primary">Home-based care</h3>
               <p className="mt-1 flex-1 text-sm leading-6 text-brand-muted">Where available for this service and your area.</p>
@@ -137,7 +137,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                 Check availability <ArrowRight aria-hidden="true" size={16} />
               </Link>
             </li>
-            <li className="flex flex-col rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border">
+            <li className="mv-card mv-card-hover flex flex-col p-6 pt-8">
               <IconTile Icon={Building2} tone="primary" />
               <h3 className="mt-4 text-lg font-bold text-brand-primary">Clinic-based care</h3>
               <p className="mt-1 flex-1 text-sm leading-6 text-brand-muted">At a Medivue Physiotherapy clinic near you, where available.</p>
@@ -151,7 +151,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
 
       <Section tone="white">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand-soft p-6 ring-1 ring-brand-border sm:flex-row sm:items-center sm:p-8">
+          <div className="mv-card mv-tint flex flex-col items-start justify-between gap-6 border-transparent p-6 pt-8 sm:flex-row sm:items-center sm:p-8 sm:pt-10">
             <div>
               <p className="mv-eyebrow text-brand-primary">Meet the professionals</p>
               <h2 className="mt-2 text-xl font-bold text-brand-primary sm:text-2xl">Learn about Medivue’s healthcare professionals</h2>
@@ -171,7 +171,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                 <li key={other.slug} {...reveal("up", index % 3)}>
                   <Link
                     href={other.href}
-                    className="group flex h-full items-center gap-4 rounded-2xl bg-brand-white p-4 ring-1 ring-brand-border transition-all hover:-translate-y-0.5 hover-brand-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                    className="mv-card mv-card-hover group flex h-full items-center gap-4 p-4 pt-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                   >
                     <IconTile Icon={other.Icon} size="sm" />
                     <span className="flex-1 font-heading text-base font-bold text-brand-primary">{other.name}</span>

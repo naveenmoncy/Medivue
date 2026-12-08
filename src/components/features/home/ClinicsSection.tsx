@@ -1,9 +1,10 @@
 import { ArrowRight, MapPin, Phone } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { IconTile } from "@/components/ui/IconTile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlantedMedia } from "@/components/ui/SlantedMedia";
 import { siteConfig } from "@/config/site";
 import { clinicCities, clinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
@@ -11,14 +12,11 @@ import { reveal } from "@/lib/motion";
 
 export function ClinicsSection() {
   return (
-    <section className="bg-brand-white py-20 sm:py-24">
+    <section className="relative isolate overflow-hidden bg-brand-white py-20 sm:py-24 lg:py-28">
+      <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10 opacity-60" />
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div {...reveal("right")} className="relative lg:order-2">
-          <div className="relative aspect-[3/2] overflow-hidden mv-slant-edge">
-            <Image src={siteImages.clinic.src} alt={siteImages.clinic.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-          </div>
-          <span aria-hidden="true" className="mv-stroke -top-4 left-[6%] h-24" />
-          <p className="mt-3 text-right text-xs text-brand-muted">Illustrative stock photo; not a photograph of a Medivue clinic.</p>
+        <div {...reveal("right")} className="lg:order-2">
+          <SlantedMedia image={siteImages.clinic} caption="Illustrative stock photo; not a photograph of a Medivue clinic." />
         </div>
         <div className="lg:order-1">
           <SectionHeading
@@ -35,11 +33,9 @@ export function ClinicsSection() {
                   href={`/clinics/${clinic.slug}`}
                   className="group flex items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-primary-soft text-brand-primary">
-                    <MapPin aria-hidden="true" size={18} />
-                  </span>
+                  <IconTile Icon={MapPin} size="sm" className="transition-colors group-hover:text-brand-bridge" />
                   <span className="flex-1">
-                    <span className="block font-heading text-base font-bold text-brand-primary">{clinic.name}</span>
+                    <span className="block font-heading text-base font-bold text-brand-primary transition-colors group-hover:text-brand-bridge">{clinic.name}</span>
                     <span className="block text-sm text-brand-muted">{clinic.city}</span>
                   </span>
                   <ArrowRight aria-hidden="true" size={18} className="text-brand-secondary transition-transform group-hover:translate-x-1" />
@@ -56,7 +52,7 @@ export function ClinicsSection() {
             </Button>
             <a
               href={siteConfig.phoneHref}
-              className="inline-flex min-h-12 items-center gap-2 font-heading text-base font-bold tracking-[0.06em] text-brand-primary transition-colors hover:text-brand-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              className="inline-flex min-h-12 items-center gap-2 font-heading text-base font-bold tracking-[0.06em] text-brand-primary transition-colors hover:text-brand-bridge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             >
               <Phone aria-hidden="true" size={18} className="text-brand-secondary" />
               {siteConfig.phone}

@@ -15,7 +15,7 @@ export const resourceCategories: ResourceCategory[] = [
   {
     title: "Women’s Health",
     description: "Clear, practical information on pelvic health, pregnancy, postnatal recovery and menopause.",
-    image: siteImages.womensHealth,
+    image: siteImages.prenatalExerciseWide,
   },
   {
     title: "Fitness and Mobility",
@@ -25,7 +25,7 @@ export const resourceCategories: ResourceCategory[] = [
   {
     title: "Nutrition and Healthy Living",
     description: "Everyday nutrition and lifestyle guidance that supports recovery and long-term health.",
-    image: siteImages.nutrition,
+    image: siteImages.nutritionist,
   },
   {
     title: "Healthy Ageing",

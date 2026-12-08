@@ -16,16 +16,16 @@ export function Stepper({ steps, current, label }: StepperProps) {
           const isCurrent = number === current;
           const isComplete = number < current;
           const circle = isComplete
-            ? "bg-brand-primary text-brand-white"
+            ? "bg-brand-bridge text-brand-white"
             : isCurrent
-              ? "bg-brand-primary text-brand-white ring-4 ring-brand-primary/15"
+              ? "bg-brand-primary text-brand-white ring-4 ring-brand-secondary/35"
               : "bg-brand-white text-brand-muted ring-1 ring-brand-border";
 
           return (
             <li
               key={step}
               aria-current={isCurrent ? "step" : undefined}
-              className={`relative flex-1 text-center before:absolute before:left-1/2 before:top-4 before:h-0.5 before:w-full last:before:hidden ${isComplete ? "before:bg-brand-primary" : "before:bg-brand-border"}`}
+              className={`relative flex-1 text-center before:absolute before:left-1/2 before:top-4 before:h-0.5 before:w-full last:before:hidden ${isComplete ? "before:bg-brand-bridge" : "before:bg-brand-border"}`}
             >
               <span className={`relative z-10 mx-auto grid size-8 place-items-center rounded-full font-heading text-xs font-bold ${circle}`}>
                 {isComplete ? <Check aria-hidden="true" size={15} /> : number}

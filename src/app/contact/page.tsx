@@ -10,6 +10,7 @@ import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
 import { clinicCities } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
+import { siteImages } from "@/data/images";
 
 export const metadata: Metadata = {
   title: "Contact Us | Medivue",
@@ -56,12 +57,14 @@ export default function ContactPage() {
         crumb="Contact Us"
         title="Get in Touch with Medivue"
         description="Have questions about our healthcare services or need help finding the right care option? Get in touch with Medivue."
+        image={{ ...siteImages.about, objectPosition: "center 35%", caption: "Illustrative stock photos." }}
+        secondaryImage={siteImages.onlineConsultation}
       >
         <a
           href={siteConfig.phoneHref}
           className="inline-flex items-center gap-3 font-heading text-2xl font-bold tracking-[0.06em] text-brand-primary hover:text-brand-primary-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
         >
-          <IconTile Icon={Phone} tone="secondary" size="sm" className="rounded-full" />
+          <IconTile Icon={Phone} tone="secondary" size="sm" />
           {siteConfig.phone}
         </a>
       </PageHero>
@@ -70,7 +73,7 @@ export default function ContactPage() {
         <Container>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {channels.map(({ title, text, Icon, action }, index) => (
-              <li key={title} {...reveal("up", index)} className="flex flex-col rounded-3xl bg-brand-soft p-6 ring-1 ring-brand-border">
+              <li key={title} {...reveal("up", index)} className="mv-card mv-card-soft mv-card-hover flex flex-col p-6 pt-8">
                 <IconTile Icon={Icon} tone="primary" />
                 <h2 className="mt-5 text-xl font-bold text-brand-primary">{title}</h2>
                 <p className="mt-2 flex-1 text-sm leading-6 text-brand-muted">{text}</p>
@@ -84,7 +87,7 @@ export default function ContactPage() {
                 </a>
               </li>
             ))}
-            <li {...reveal("up", channels.length)} className="flex flex-col rounded-3xl bg-brand-soft p-6 ring-1 ring-brand-border">
+            <li {...reveal("up", channels.length)} className="mv-card mv-card-soft mv-card-hover flex flex-col p-6 pt-8">
               <IconTile Icon={Building2} tone="primary" />
               <h2 className="mt-5 text-xl font-bold text-brand-primary">Visit a clinic</h2>
               <p className="mt-2 font-semibold text-brand-text">{siteConfig.company}</p>
@@ -102,14 +105,14 @@ export default function ContactPage() {
           </ul>
 
           <div className="mt-12 grid items-start gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
-            <aside {...reveal("left")} className="mv-chevrons relative isolate overflow-hidden rounded-[2rem] p-6 text-brand-white sm:p-8">
+            <aside {...reveal("left")} className="mv-panel p-7 pl-9 sm:p-9 sm:pl-11">
               <span aria-hidden="true" className="mv-rule mb-5" />
               <p className="mv-eyebrow text-brand-secondary">Company information</p>
               <h2 className="mt-3 text-2xl font-bold leading-snug text-brand-white">We’re ready to help you find the right next step.</h2>
               <p className="mt-4 text-sm leading-6 text-brand-white/80">
                 Contact {siteConfig.managedBy} about service information, appointment requests, or any of our clinics.
               </p>
-              <Button href="/book-appointment" variant="white" className="mt-6">
+              <Button href="/book-appointment" variant="secondary" className="mt-6">
                 Request an Appointment
               </Button>
             </aside>
@@ -124,7 +127,7 @@ export default function ContactPage() {
         description="Request a clinic visit or a home visit, and Medivue will confirm the details with you directly."
         showPhone={false}
       >
-        <Button href="/book-appointment" variant="white">
+        <Button href="/book-appointment" variant="secondary">
           Book an Appointment
         </Button>
         <Button href="/clinics" variant="light">

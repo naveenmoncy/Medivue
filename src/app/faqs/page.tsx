@@ -7,6 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { faqCategories } from "@/data/faqs";
 import { reveal } from "@/lib/motion";
+import { siteImages } from "@/data/images";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | Medivue",
@@ -21,6 +22,7 @@ export default function FAQsPage() {
         crumb="FAQs"
         title="Frequently Asked Questions"
         description="Everything you need to know about Medivue services, clinics, appointments and online consultations. Still unsure? Call us."
+        image={{ ...siteImages.clinicConsultation, caption: "Illustrative stock photo." }}
       />
 
       <Section tone="white">
@@ -32,9 +34,9 @@ export default function FAQsPage() {
                 <li key={category.title}>
                   <a
                     href={`#faq-category-${index}`}
-                    className="flex items-baseline gap-3 rounded-full bg-brand-soft px-4 py-2 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-primary-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary lg:rounded-lg lg:bg-transparent lg:px-3"
+                    className="flex items-baseline gap-3 rounded-full bg-brand-soft px-4 py-2 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-bridge-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary lg:rounded-l-none lg:rounded-r-md lg:border-l-2 lg:border-transparent lg:bg-transparent lg:px-3 lg:hover:border-brand-secondary"
                   >
-                    <span aria-hidden="true" className="font-heading text-xs font-bold text-brand-primary/60">
+                    <span aria-hidden="true" className="mv-num text-xs">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {category.title}

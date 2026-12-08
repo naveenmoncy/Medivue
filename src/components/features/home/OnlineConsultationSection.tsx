@@ -1,13 +1,13 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlantedMedia } from "@/components/ui/SlantedMedia";
 import { siteImages } from "@/data/images";
 import { reveal } from "@/lib/motion";
 
 export function OnlineConsultationSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-soft py-20 sm:py-24">
+    <section className="relative isolate overflow-hidden bg-brand-soft py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
@@ -22,8 +22,8 @@ export function OnlineConsultationSection() {
             Book an Online Consultation
           </Button>
         </div>
-        <div {...reveal("right")} className="relative aspect-[3/2] overflow-hidden mv-slant-edge">
-          <Image src={siteImages.onlineConsultation.src} alt={siteImages.onlineConsultation.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center" />
+        <div {...reveal("right")}>
+          <SlantedMedia image={siteImages.onlineVideoConsultation} caption="Illustrative stock photo." />
         </div>
       </Container>
     </section>

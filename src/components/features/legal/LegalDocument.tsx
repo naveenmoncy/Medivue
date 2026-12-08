@@ -31,7 +31,7 @@ export function LegalDocument({ idPrefix, draftNotice, sections }: LegalDocument
                   href={`#${sectionId(idPrefix, section.title)}`}
                   className="flex items-baseline gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                 >
-                  <span aria-hidden="true" className="font-heading text-xs font-bold text-brand-primary/60">
+                  <span aria-hidden="true" className="mv-num text-xs">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {section.title}
@@ -49,7 +49,7 @@ export function LegalDocument({ idPrefix, draftNotice, sections }: LegalDocument
               const id = sectionId(idPrefix, section.title);
               return (
                 <section key={section.title} id={id} aria-labelledby={`${id}-title`} className="grid scroll-mt-32 gap-3 sm:grid-cols-[3.5rem_1fr]">
-                  <span aria-hidden="true" className="font-heading text-2xl font-bold text-brand-primary/50">
+                  <span aria-hidden="true" className="mv-num text-2xl">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div>

@@ -71,31 +71,32 @@ export function HeroSection() {
           <div className="relative mx-auto aspect-[4/3] w-full max-w-[28rem] lg:aspect-square lg:max-w-none">
             <div style={enterDelay(160)} className="mv-enter mv-slant absolute left-0 top-[7%] hidden h-[80%] w-[56%] overflow-hidden sm:block">
               <Image
-                src={siteImages.brandWellnessStretch.src}
-                alt={siteImages.brandWellnessStretch.alt}
+                src={siteImages.guidedStrengthExercise.src}
+                alt={siteImages.guidedStrengthExercise.alt}
                 fill
                 preload
                 sizes="(max-width: 1024px) 60vw, 30vw"
-                className="object-cover object-[38%_center]"
+                className="object-cover"
               />
             </div>
             <div style={enterDelay(300)} className="mv-enter mv-slant absolute inset-y-0 right-0 w-[75%] overflow-hidden sm:w-[55%] lg:w-[60%]">
               <Image
-                src={siteImages.brandHealthyAgeing.src}
-                alt={siteImages.brandHealthyAgeing.alt}
+                src={siteImages.physioAssistedStretch.src}
+                alt={siteImages.physioAssistedStretch.alt}
                 fill
                 preload
                 sizes="(max-width: 1024px) 60vw, 30vw"
-                className="object-cover object-[62%_center]"
+                className="object-cover"
+                style={{ objectPosition: siteImages.physioAssistedStretch.objectPosition }}
               />
             </div>
             <span aria-hidden="true" style={enterDelay(440)} className="mv-stroke mv-enter left-[30%] top-[10%] h-[50%] sm:left-[6%] sm:top-[14%] sm:h-[42%] lg:left-[10%] lg:h-[46%]" />
-            <p className="absolute -bottom-7 right-0 text-xs text-brand-muted">Illustrative brand visuals</p>
+            <p className="absolute -bottom-7 right-0 text-xs text-brand-muted">Illustrative stock photos</p>
           </div>
         </Container>
 
         <div className="mv-band lg:absolute lg:inset-x-0 lg:bottom-0">
-          <div className="mv-band-diagonal bg-brand-primary pt-16 text-brand-white lg:pt-24">
+          <div className="mv-band-diagonal mv-gradient-cta pt-16 text-brand-white lg:pt-24">
             <Container className="flex flex-col gap-4 pb-6 sm:flex-row sm:items-center sm:justify-between">
               <ul className="flex flex-wrap gap-x-7 gap-y-2" aria-label="Ways to receive care">
                 {careModes.map(({ label, Icon }) => (

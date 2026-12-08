@@ -116,7 +116,7 @@ export function ConsultationWizard() {
       <section className="booking-page relative isolate overflow-hidden bg-brand-soft py-12 sm:py-16" aria-labelledby="consultation-confirmation-title">
         <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="booking-print-document rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border brand-shadow sm:p-10">
+          <div className="booking-print-document mv-card p-6 brand-shadow sm:p-10">
             <header className="flex flex-col gap-6 border-b border-brand-border pb-6 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <MedivueLogo className="w-24" />
@@ -170,7 +170,7 @@ export function ConsultationWizard() {
           <p className="mx-auto mt-4 max-w-2xl text-brand-muted">Tell us what you would like to discuss and when suits you. The Medivue team confirms suitability and a time with you by phone.</p>
           <Notice surface="white" className="mx-auto mt-6 max-w-3xl text-left">{previewNotice}</Notice>
         </div>
-        <div className="rounded-3xl bg-brand-white p-5 ring-1 ring-brand-border brand-shadow sm:p-8 lg:p-10">
+        <div className="mv-card p-5 brand-shadow sm:p-8 lg:p-10">
           <Stepper steps={consultationSteps} current={step} label="Consultation request progress" />
           <div className="mt-8 border-t border-brand-border pt-8">
             {step === 1 ? (

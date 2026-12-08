@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 
-type SectionTone = "white" | "soft" | "primary";
+type SectionTone = "white" | "soft" | "tint" | "primary";
 type SectionPadding = "default" | "compact" | "none";
 
 interface SectionProps extends HTMLAttributes<HTMLElement> {
@@ -14,11 +14,12 @@ interface SectionProps extends HTMLAttributes<HTMLElement> {
 const toneClassName: Record<SectionTone, string> = {
   white: "bg-brand-white",
   soft: "bg-brand-soft",
+  tint: "mv-tint",
   primary: "bg-brand-primary text-brand-white",
 };
 
 const paddingClassName: Record<SectionPadding, string> = {
-  default: "py-16 sm:py-20 lg:py-24",
+  default: "py-16 sm:py-20 lg:py-28",
   compact: "py-10 sm:py-14",
   none: "",
 };

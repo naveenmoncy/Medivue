@@ -35,7 +35,7 @@ export function HomecareAvailabilityChecker() {
     <section id="homecare-availability" className="relative isolate scroll-mt-28 overflow-hidden bg-brand-soft py-16 sm:py-20 lg:py-24">
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
       <Container>
-        <div className="mx-auto max-w-3xl rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border brand-shadow sm:p-8 lg:p-10">
+        <div className="mx-auto max-w-3xl mv-card p-6 brand-shadow sm:p-8 lg:p-10">
           <div className="flex items-start gap-4">
             <IconTile Icon={House} tone="primary" size="lg" />
             <div>

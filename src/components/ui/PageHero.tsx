@@ -1,8 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Building2, ChevronRight, House, MonitorSmartphone, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
+import { MarkedText } from "@/components/ui/MarkedText";
+import { SlantedMedia, type SlantedMediaImage } from "@/components/ui/SlantedMedia";
 import { siteConfig } from "@/config/site";
 import { enterDelay } from "@/lib/motion";
 
@@ -13,7 +14,11 @@ interface PageHeroProps {
   /** Breadcrumb label for the current page; defaults to the eyebrow. */
   crumb?: string;
   parent?: { label: string; href: string };
-  image?: { src: string; alt: string; caption?: string; objectPosition?: string };
+  image?: SlantedMediaImage & { caption?: string };
+  /** Second photo, set as the smaller left panel beside the main one, as in the homepage banner. */
+  secondaryImage?: SlantedMediaImage;
+  /** Custom content for the right-hand column, used instead of `image` (e.g. a profile portrait). */
+  aside?: ReactNode;
   children?: ReactNode;
 }
 
@@ -23,16 +28,16 @@ const careModes = [
   { label: "Online consultation", Icon: MonitorSmartphone },
 ];
 
-// Inner-page banner after the invitation: white-smoke field with faint diagonal strokes,
-// green rule, spaced-caps eyebrow, a slanted photo with a parallel green stroke, and the
-// green-edged diagonal blue band along the bottom.
-export function PageHero({ eyebrow, title, description, crumb, parent, image, children }: PageHeroProps) {
+// Inner-page banner built on the homepage template: white field with faint diagonal strokes,
+// green rule, spaced-caps eyebrow, a bold blue title with the green marker on its last word,
+// slanted photo panels with a parallel green stroke, and the green-edged diagonal blue band below.
+export function PageHero({ eyebrow, title, description, crumb, parent, image, secondaryImage, aside, children }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-brand-soft">
+    <section className="relative isolate overflow-hidden bg-brand-white">
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
-      <Container className={`grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:pb-16 lg:pt-16 ${image ? "lg:grid-cols-[1.1fr_0.9fr] lg:gap-16" : ""}`}>
-        <div className="mv-enter max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-7">
+      <Container className={`grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:pb-20 lg:pt-16 ${image || aside ? "lg:grid-cols-[1.1fr_0.9fr] lg:gap-14" : ""}`}>
+        <div className="max-w-3xl">
+          <nav aria-label="Breadcrumb" className="mv-enter mb-8">
             <ol className="mv-eyebrow flex flex-wrap items-center gap-1.5 text-[0.62rem] text-brand-muted">
               <li>
                 <Link href="/" className="transition-colors hover:text-brand-primary">
@@ -53,35 +58,36 @@ export function PageHero({ eyebrow, title, description, crumb, parent, image, ch
               </li>
             </ol>
           </nav>
-          <span aria-hidden="true" className="mv-rule mb-5" />
-          <p className="mv-eyebrow mb-3 text-brand-primary">{eyebrow}</p>
-          <h1 className="text-[2.25rem] font-bold leading-[1.08] text-brand-primary sm:text-5xl lg:text-[3.25rem]">{title}</h1>
+          <span aria-hidden="true" style={enterDelay(40)} className="mv-rule mv-enter mb-5" />
+          <p style={enterDelay(80)} className="mv-eyebrow mv-enter mb-4 text-brand-primary">{eyebrow}</p>
+          <h1 style={enterDelay(120)} className="mv-enter text-[2.25rem] font-bold leading-[1.08] text-brand-primary sm:text-5xl lg:text-[3.35rem]">
+            <MarkedText text={title} />
+          </h1>
           {description ? (
-            <p className="mt-6 max-w-2xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">{description}</p>
+            <p style={enterDelay(200)} className="mv-enter mt-6 max-w-2xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">{description}</p>
           ) : null}
-          {children ? <div className="mt-8">{children}</div> : null}
+          {children ? <div style={enterDelay(280)} className="mv-enter mt-8">{children}</div> : null}
         </div>
         {image ? (
-          <div style={enterDelay(180)} className="mv-enter relative lg:pl-6">
-            <div className="relative aspect-[4/3] overflow-hidden mv-slant">
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                preload
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
-                style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
-              />
-            </div>
-            <span aria-hidden="true" className="mv-stroke -top-4 left-[calc(16%-1.1rem)] h-[52%]" />
-            {image.caption ? <p className="mt-3 text-right text-xs text-brand-muted">{image.caption}</p> : null}
+          <div style={enterDelay(180)} className="mv-enter lg:pl-4">
+            <SlantedMedia
+              image={image}
+              secondary={secondaryImage}
+              caption={image.caption}
+              aspect={secondaryImage ? "aspect-[5/4]" : "aspect-[4/3]"}
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              preload
+            />
+          </div>
+        ) : aside ? (
+          <div style={enterDelay(180)} className="mv-enter lg:pl-4">
+            {aside}
           </div>
         ) : null}
       </Container>
 
       <div className="mv-band">
-        <div className="mv-band-diagonal bg-brand-primary pt-14 text-brand-white lg:pt-20">
+        <div className="mv-band-diagonal mv-gradient-cta pt-14 text-brand-white lg:pt-20">
           <Container className="flex flex-col gap-3 pb-5 sm:flex-row sm:items-center sm:justify-between">
             <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Ways to receive care">
               {careModes.map(({ label, Icon }) => (

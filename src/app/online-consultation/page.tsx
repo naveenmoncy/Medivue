@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowRight, CheckCircle2, Clock3, Globe2, MessageCircle, ShieldCheck } from "lucide-react";
 import { ConsultationWizard } from "@/components/features/consultation/ConsultationWizard";
 import { Button } from "@/components/ui/Button";
@@ -11,6 +10,7 @@ import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlantedMedia } from "@/components/ui/SlantedMedia";
 import { servicePillars } from "@/data/brand";
 import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
@@ -51,7 +51,7 @@ export default function OnlineConsultationPage() {
         eyebrow="Online consultation"
         title="Healthcare Guidance, Wherever You Are."
         description="Explore Medivue’s healthcare services and enquire about online consultation options from the convenience of your location."
-        image={{ src: siteImages.onlineConsultation.src, alt: siteImages.onlineConsultation.alt, caption: "Illustrative healthcare image" }}
+        image={{ ...siteImages.onlineVideoConsultation, caption: "Illustrative healthcare image" }}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="#request-form">
@@ -80,12 +80,11 @@ export default function OnlineConsultationPage() {
               It does not replace a necessary physical examination or in-person care. The Medivue team advises the right next step after reviewing your enquiry. This page does not provide clinical advice.
             </p>
           </div>
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden mv-slant-edge">
-              <Image src={siteImages.about.src} alt={siteImages.about.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-[center_35%]" />
-            </div>
-            <span aria-hidden="true" className="mv-stroke -top-4 left-[6%] h-24" />
-            <p className="mt-2 text-right text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue staff or patients.</p>
+          <div {...reveal("right")}>
+            <SlantedMedia
+              image={siteImages.telehealthCall}
+              caption="Illustrative stock photo; pictured people are not identified as Medivue staff or patients."
+            />
           </div>
         </Container>
       </Section>
@@ -100,7 +99,7 @@ export default function OnlineConsultationPage() {
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {servicePillars.map((pillar, index) => (
-              <article key={pillar.slug} {...reveal("up", index % 3)} className="rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border">
+              <article key={pillar.slug} {...reveal("up", index % 3)} className="mv-card mv-card-hover p-6 pt-8">
                 <IconTile Icon={CheckCircle2} tone="primary" />
                 <h3 className="mt-4 text-lg font-bold text-brand-primary">{pillar.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-muted">
@@ -109,7 +108,7 @@ export default function OnlineConsultationPage() {
               </article>
             ))}
             {services.map((service, index) => (
-              <article key={service.slug} {...reveal("up", index % 3)} className="rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border">
+              <article key={service.slug} {...reveal("up", index % 3)} className="mv-card mv-card-hover p-6 pt-8">
                 <IconTile Icon={service.Icon} />
                 <h3 className="mt-4 text-lg font-bold text-brand-primary">{service.name}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-muted">{service.description}</p>
@@ -131,11 +130,11 @@ export default function OnlineConsultationPage() {
             description="A simple four-step journey, confirmed with you by phone."
           />
           <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-            <span aria-hidden="true" className="absolute left-[12%] right-[12%] top-8 hidden h-0.5 bg-brand-border xl:block" />
+            <span aria-hidden="true" className="mv-line absolute left-[12%] right-[12%] top-8 hidden xl:block" />
             {journeySteps.map((item, index) => (
               <li key={item.title} {...reveal("up", index)} className="relative text-center">
-                <span className="relative mx-auto grid size-16 place-items-center rounded-full bg-brand-primary font-heading text-xl font-bold text-brand-white ring-8 ring-brand-white">
-                  {String(index + 1).padStart(2, "0")}
+                <span className={`mv-icon mx-auto h-16 w-[4.5rem] font-heading text-xl font-bold ring-8 ring-brand-white ${index % 2 === 0 ? "mv-icon-primary" : "bg-brand-secondary text-brand-primary"}`}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                 </span>
                 <h3 className="mt-6 text-lg font-bold text-brand-primary">{item.title}</h3>
                 <p className="mx-auto mt-2 max-w-64 text-sm leading-6 text-brand-muted">{item.description}</p>
@@ -155,7 +154,7 @@ export default function OnlineConsultationPage() {
           />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map(({ Icon, title, description }, index) => (
-              <li key={title} {...reveal("up", index)} className="rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border">
+              <li key={title} {...reveal("up", index)} className="mv-card mv-card-hover p-6 pt-8">
                 <IconTile Icon={Icon} />
                 <h3 className="mt-4 font-heading text-lg font-bold text-brand-primary">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-brand-muted">{description}</p>
@@ -172,8 +171,8 @@ export default function OnlineConsultationPage() {
 
       <Section tone="white">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden mv-slant-edge">
-            <Image src={siteImages.womensHealth.src} alt={siteImages.womensHealth.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+          <div {...reveal("left")}>
+            <SlantedMedia image={{ ...siteImages.about, objectPosition: "center 35%" }} secondary={siteImages.brandScrubsRehab} aspect="aspect-[5/4]" sizes="(max-width: 1024px) 100vw, 40vw" />
           </div>
           <div>
             <SectionHeading
@@ -186,7 +185,7 @@ export default function OnlineConsultationPage() {
             <Button href="/professionals" variant="outline" className="mt-8">
               Meet our professionals <ArrowRight aria-hidden="true" size={16} />
             </Button>
-            <p className="mt-6 text-xs text-brand-muted">Illustrative stock photo.</p>
+            <p className="mt-6 text-xs text-brand-muted">Illustrative stock photos.</p>
           </div>
         </Container>
       </Section>
@@ -203,7 +202,7 @@ export default function OnlineConsultationPage() {
         title="Start your consultation enquiry"
         description="Tell Medivue what kind of healthcare guidance you are looking for."
       >
-        <Button href="#request-form" variant="white">
+        <Button href="#request-form" variant="secondary">
           Request an Online Consultation
         </Button>
         <Button href="/contact" variant="light">

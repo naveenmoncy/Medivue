@@ -1,49 +1,82 @@
+// Every photo is matched to a frame shape. Portrait photos (2:3) go only in the tall slanted panels;
+// landscape photos (3:2 or wider) go only in the wide frames: cards, 4:3 slanted frames and strips.
+// All are illustrative stock or brand images, never Medivue staff, patients or clinics.
 export const siteImages = {
-  // Illustrative visuals taken from the Medivue inauguration sheet and brand guide (not real staff or patients).
-  brandWellnessStretch: {
-    src: "/images/brand/womens-wellness-stretch-illustrative.jpg",
-    alt: "A woman stretching in a bright wellness studio beside healthy food and light weights",
-  },
-  brandHealthyAgeing: {
-    src: "/images/brand/healthy-ageing-wellness-illustrative.jpg",
-    alt: "A smiling woman resting after exercise in a bright room",
-  },
-  brandPregnancyCare: {
-    src: "/images/brand/pregnancy-postnatal-care-illustrative.jpg",
-    alt: "A pregnant woman sitting calmly on an exercise mat, with an inset of a mother holding her baby",
-  },
-  brandResistanceRehab: {
-    src: "/images/brand/resistance-band-rehab-illustrative.jpg",
-    alt: "A therapist in blue scrubs guiding a resistance band exercise",
-  },
-  brandSportsRehab: {
-    src: "/images/brand/sports-knee-rehab-illustrative.jpg",
-    alt: "A therapist in blue scrubs assessing an athlete's knee",
-  },
+  // Supplied brand visual, cropped from the brochure; nearly square, so only in the wider tall panels.
   brandScrubsRehab: {
     src: "/images/brand/physiotherapy-rehab-scrubs-illustrative.jpg",
     alt: "A physiotherapist in blue scrubs guiding a man through a seated dumbbell exercise",
   },
-  homepageHero: {
-    src: "/images/homepage/guided-rehabilitation.jpg",
-    alt: "Two women practising a guided mobility stretch in a bright room",
-    objectPosition: "center 46%",
+
+  // Portrait, for tall slanted panels.
+  physioAssistedStretch: {
+    src: "/images/homepage/physiotherapy-assisted-stretch.jpg",
+    alt: "A physiotherapist guiding a seated man through an assisted arm stretch in a bright clinic",
+    objectPosition: "center 25%",
+  },
+  guidedStrengthExercise: {
+    src: "/images/homepage/guided-strength-exercise.jpg",
+    alt: "A clinician guiding a woman through a light dumbbell exercise",
+  },
+  tableExerciseGuidance: {
+    src: "/images/rehabilitation/table-exercise-guidance.jpg",
+    alt: "A therapist guiding a woman through an arm exercise on a treatment table",
+  },
+  clinicLegTreatment: {
+    src: "/images/clinics/clinic-leg-treatment.jpg",
+    alt: "A physiotherapist treating a patient's leg on a treatment table in a bright clinic room",
+  },
+  neckShoulderAssessment: {
+    src: "/images/rehabilitation/neck-shoulder-assessment.jpg",
+    alt: "A physiotherapist assessing a seated man's neck and shoulder",
+  },
+  seatedArmStretch: {
+    src: "/images/rehabilitation/seated-arm-stretch.jpg",
+    alt: "A physiotherapist helping a seated man stretch his arm and shoulder",
+  },
+  guidedMobilityStretch: {
+    src: "/images/about/guided-mobility-stretch.jpg",
+    alt: "A therapist guiding a woman through a standing mobility stretch beside a bright window",
   },
   about: {
     src: "/images/about/patient-centred-consultation.jpg",
     alt: "A healthcare professional speaking with a woman during a consultation",
   },
-  womensHealth: {
-    src: "/images/womens-health/health-consultation.jpg",
-    alt: "A woman speaking with a healthcare professional during a consultation",
+  orthopaedicRehabilitation: {
+    src: "/images/rehabilitation/orthopaedic-mobility.jpg",
+    alt: "A therapist applying kinesiology tape to a person's knee",
   },
-  pregnancyMovement: {
-    src: "/images/womens-health/pregnancy-movement.jpg",
-    alt: "A pregnant woman practising a gentle seated movement exercise",
+  onlineConsultation: {
+    src: "/images/consultation/online-healthcare-consultation.jpg",
+    alt: "A healthcare professional speaking to a patient during an online consultation",
   },
   nutrition: {
     src: "/images/weight-management/nutrition-consultation.jpg",
     alt: "A nutrition professional discussing food choices with a client in a bright kitchen",
+  },
+  // Women's health photos appear only in women's health sections.
+  womensHealth: {
+    src: "/images/womens-health/health-consultation.jpg",
+    alt: "A woman speaking with a healthcare professional during a consultation",
+  },
+  prenatalExercise: {
+    src: "/images/womens-health/prenatal-exercise-ball.jpg",
+    alt: "A pregnant woman sitting on an exercise ball with her hands resting on her bump",
+  },
+
+  // Landscape, for cards, 4:3 slanted frames and wide strips.
+  homepageHero: {
+    src: "/images/homepage/guided-rehabilitation.jpg",
+    alt: "Two women practising a guided mobility stretch in a bright room",
+    objectPosition: "center 46%",
+  },
+  prenatalExerciseWide: {
+    src: "/images/womens-health/prenatal-exercise-ball-wide.jpg",
+    alt: "A smiling pregnant woman sitting on an exercise ball in a bright living room",
+  },
+  nutritionist: {
+    src: "/images/weight-management/nutritionist-office.jpg",
+    alt: "A nutrition professional holding broccoli at a desk with fresh fruit",
   },
   fitness: {
     src: "/images/weight-management/guided-functional-fitness.jpg",
@@ -52,39 +85,48 @@ export const siteImages = {
   sportsRehabilitation: {
     src: "/images/rehabilitation/sports-physiotherapy.jpg",
     alt: "A sports therapist assisting an athlete on a football field",
+    objectPosition: "center 80%",
   },
-  orthopaedicRehabilitation: {
-    src: "/images/rehabilitation/orthopaedic-mobility.jpg",
-    alt: "A therapist applying kinesiology tape to a person's knee",
+  legRehabilitation: {
+    src: "/images/rehabilitation/leg-rehabilitation.jpg",
+    alt: "A physiotherapist guiding a woman's leg exercise on a treatment table",
+    objectPosition: "center 8%",
   },
   activeRehabilitation: {
     src: "/images/lifestyle/active-rehabilitation.jpg",
     alt: "A woman practising a movement exercise in a bright room",
   },
   occupationalTherapy: {
-    src: "/images/services/occupational-therapy.jpg",
-    alt: "Hands squeezing therapy putty during a hand exercise",
+    src: "/images/services/hand-therapy.jpg",
+    alt: "A therapist working on a person's hand and wrist during a hand-therapy session",
   },
   speechTherapy: {
     src: "/images/services/speech-language-communication.jpg",
     alt: "A teacher using picture flashcards during a learning activity",
   },
   homeNursing: {
-    src: "/images/services/home-nursing-support.jpg",
-    alt: "A healthcare worker checking an older man's blood pressure in a bright home setting",
-    objectPosition: "center 28%",
+    src: "/images/services/home-blood-pressure-check.jpg",
+    alt: "A healthcare worker checking an older woman's blood pressure on a sofa at home",
   },
   elderCare: {
-    src: "/images/services/elder-care.jpg",
-    alt: "A caregiver supporting an older woman with movement at home",
+    src: "/images/services/elder-care-arm-exercise.jpg",
+    alt: "A caregiver helping an older man with an arm exercise at home",
   },
   clinic: {
     src: "/images/clinics/illustrative-physiotherapy-clinic.jpg",
     alt: "An illustrative physiotherapy treatment room with an examination table",
   },
-  onlineConsultation: {
-    src: "/images/consultation/online-healthcare-consultation.jpg",
-    alt: "A healthcare professional speaking to a patient during an online consultation",
+  onlineVideoConsultation: {
+    src: "/images/consultation/online-video-consultation.jpg",
+    alt: "A doctor speaking with a patient on a laptop video call",
+  },
+  telehealthCall: {
+    src: "/images/consultation/telehealth-video-call.jpg",
+    alt: "A healthcare professional wearing a headset during a video call with a patient shown on a laptop",
+  },
+  clinicConsultation: {
+    src: "/images/consultation/clinic-consultation.jpg",
+    alt: "A doctor talking with a patient across a desk in a bright clinic",
   },
 } as const;
 
@@ -102,8 +144,8 @@ export const serviceImages = {
     alt: siteImages.speechTherapy.alt,
   },
   "Nutrition and Dietetics": {
-    src: siteImages.nutrition.src,
-    alt: siteImages.nutrition.alt,
+    src: siteImages.nutritionist.src,
+    alt: siteImages.nutritionist.alt,
   },
   "Elder Care": {
     src: siteImages.elderCare.src,
@@ -112,6 +154,5 @@ export const serviceImages = {
   "Home Nursing": {
     src: siteImages.homeNursing.src,
     alt: siteImages.homeNursing.alt,
-    objectPosition: siteImages.homeNursing.objectPosition,
   },
 } as const;

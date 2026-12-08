@@ -3,6 +3,7 @@ import { Building2 } from "lucide-react";
 import { ClinicDirectory } from "@/components/features/clinics/ClinicDirectory";
 import { HomecareAvailabilityChecker } from "@/components/features/clinics/HomecareAvailabilityChecker";
 import { Button } from "@/components/ui/Button";
+import { IconTile } from "@/components/ui/IconTile";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { clinics } from "@/data/clinics";
@@ -22,10 +23,12 @@ export default function ClinicsPage() {
         eyebrow="Our Clinics"
         title="Find a Medivue Clinic"
         description="Medivue Physiotherapy clinics in Trivandrum, Varkala and Pallikkal. Contact the clinic nearest you to confirm services and timings."
-        image={{ src: siteImages.clinic.src, alt: siteImages.clinic.alt, caption: "Illustrative stock photo; not a photograph of a Medivue clinic." }}
+        image={{ ...siteImages.clinicLegTreatment, caption: "Illustrative stock photos; not photographs of a Medivue clinic." }}
+        secondaryImage={siteImages.orthopaedicRehabilitation}
       />
 
-      <section id="clinic-directory" className="scroll-mt-24 bg-brand-white py-14 sm:py-16 lg:py-20">
+      <section id="clinic-directory" className="relative isolate scroll-mt-24 overflow-hidden bg-brand-white py-16 sm:py-20 lg:py-24">
+      <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10 opacity-60" />
         <Container>
           <SectionHeading
             level="h2"
@@ -38,10 +41,8 @@ export default function ClinicsPage() {
               <ClinicDirectory clinics={clinics} />
             </div>
           ) : (
-            <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-dashed border-brand-border bg-brand-soft px-6 py-10 text-center sm:py-12">
-              <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-brand-white text-brand-primary">
-                <Building2 aria-hidden="true" size={26} />
-              </span>
+            <div className="mx-auto mt-10 max-w-3xl mv-card mv-card-soft px-6 py-10 text-center sm:py-12">
+              <IconTile Icon={Building2} tone="primary" size="lg" className="mx-auto" />
               <h3 className="mt-4 text-xl font-bold text-brand-primary">Clinic locations will be available here soon.</h3>
               <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-brand-muted sm:text-base">
                 Medivue clinic information will be added when verified location and service details are available.

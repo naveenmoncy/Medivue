@@ -29,14 +29,11 @@ export default function NotFound() {
             </Button>
           </div>
         </div>
-        <p aria-hidden="true" className="select-none font-heading text-[7rem] font-bold leading-none text-brand-primary/10 sm:text-[10rem] lg:text-[12rem]">
+        <p aria-hidden="true" className="mv-num select-none text-[7rem] leading-none opacity-20 sm:text-[10rem] lg:text-[12rem]">
           404
         </p>
       </Container>
-      <div aria-hidden="true" className="flex h-1.5">
-        <span className="w-2/3 bg-brand-primary" />
-        <span className="w-1/3 bg-brand-secondary" />
-      </div>
+      <div aria-hidden="true" className="mv-gradient-brand h-1.5" />
     </section>
   );
 }

@@ -14,6 +14,25 @@
   --color-primary-soft: color-mix(in srgb, var(--color-primary) 8%, var(--color-white));
   --color-secondary-soft: color-mix(in srgb, var(--color-secondary) 22%, var(--color-white));
   --color-primary-deep: color-mix(in srgb, var(--color-primary) 82%, #000);
+  /* The blend of Medivue Blue and Citrus Green, mixed in OKLCH so it lands on a clean teal rather
+     than the olive an sRGB mix gives. It joins the two brand colours in every gradient. */
+  --color-bridge: color-mix(in oklch, var(--color-primary) 55%, var(--color-secondary));
+  --color-bridge-soft: color-mix(in srgb, var(--color-bridge) 10%, var(--color-white));
+  --mv-gradient-brand: linear-gradient(
+    100deg,
+    var(--color-primary) 0%,
+    color-mix(in oklch, var(--color-primary) 75%, var(--color-secondary)) 30%,
+    var(--color-bridge) 62%,
+    var(--color-secondary) 100%
+  );
+  /* Blue into teal only: keeps white text and icons readable across the whole fill. */
+  --mv-gradient-deep: linear-gradient(
+    125deg,
+    var(--color-primary) 0%,
+    var(--color-primary) 35%,
+    color-mix(in oklch, var(--color-primary) 72%, var(--color-secondary)) 100%
+  );
+  --mv-radius: 0.375rem;
   /* Functional error colour for form validation only; not part of the brand palette. */
   --color-error: #b42318;
   /* One slant angle for every diagonal motif, so photo edges and green strokes stay parallel. */
@@ -37,6 +56,8 @@
   --color-brand-primary-soft: var(--color-primary-soft);
   --color-brand-secondary-soft: var(--color-secondary-soft);
   --color-brand-primary-deep: var(--color-primary-deep);
+  --color-brand-bridge: var(--color-bridge);
+  --color-brand-bridge-soft: var(--color-bridge-soft);
   --color-brand-error: var(--color-error);
   --font-sans: var(--font-body-brand);
   --font-heading: var(--font-heading-brand);
@@ -142,12 +163,221 @@
     color: var(--color-primary);
   }
 
-  /* Citrus Green list numerals, as "01 02 03" on the services sheet. */
+  /* List numerals, as "01 02 03" on the services sheet, filled with the blue-to-green sweep. */
   .mv-num {
     font-family: var(--font-heading-brand);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    color: var(--color-bridge);
+    background-image: var(--mv-gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* On blue fills the numerals turn plain Citrus Green. */
+  .mv-num-light {
+    background-image: none;
     color: var(--color-secondary);
+    -webkit-text-fill-color: currentColor;
+  }
+
+  /* The slanted green marker under a key word, as "independence." in the homepage banner. */
+  .mv-mark {
+    position: relative;
+    isolation: isolate;
+    white-space: nowrap;
+  }
+
+  .mv-mark::after {
+    content: "";
+    position: absolute;
+    left: -0.06em;
+    right: -0.06em;
+    bottom: 0.08em;
+    z-index: -1;
+    height: 0.4em;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-secondary) 45%, transparent);
+    transform: skewX(calc(-1 * var(--mv-slant)));
+  }
+
+  /* On blue the marker becomes a thin green underline, so white text keeps its contrast. */
+  .mv-mark-light::after {
+    bottom: -0.02em;
+    height: 0.14em;
+    background: var(--color-secondary);
+  }
+
+  /* Blue-to-green sweep for thin accents: rules, strokes, card tabs. */
+  .mv-gradient-brand {
+    background-image: var(--mv-gradient-brand);
+  }
+
+  /* Cards: crisp white panels with a short slanted blue-to-green tab on the top edge, which
+     stretches across the card on hover. */
+  .mv-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--mv-radius);
+    background-color: var(--color-white);
+  }
+
+  .mv-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    z-index: 2;
+    width: 3rem;
+    height: 4px;
+    background-image: var(--mv-gradient-brand);
+    transform: skewX(calc(-1 * var(--mv-slant)));
+    transition: width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .mv-card-soft {
+    border-color: transparent;
+    background-color: var(--color-white-smoke);
+  }
+
+  .mv-card-hover {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .mv-card-hover:hover,
+  .mv-card-hover:focus-within {
+    border-color: color-mix(in srgb, var(--color-bridge) 30%, var(--color-white));
+    box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--color-primary) 55%, transparent);
+    transform: translateY(-4px);
+  }
+
+  .mv-card-hover:hover::before,
+  .mv-card-hover:focus-within::before {
+    width: calc(100% - 2.5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mv-card-hover:hover,
+    .mv-card-hover:focus-within {
+      transform: none;
+    }
+  }
+
+  /* Blue feature panel: deep blue into teal, the top-left corner cut at the shared slant, the
+     business-card chevrons on top and a green-to-teal edge along the foot. */
+  .mv-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--mv-radius);
+    background-color: var(--color-primary);
+    background-image: var(--mv-gradient-deep);
+    color: var(--color-white);
+    clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 0 100%, 0 calc(1.5rem / var(--mv-slant-tan)));
+  }
+
+  .mv-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(135deg, color-mix(in srgb, var(--color-white) 4%, transparent) 25%, transparent 25%),
+      linear-gradient(225deg, color-mix(in srgb, var(--color-white) 4%, transparent) 25%, transparent 25%);
+    background-size: 96px 96px;
+    background-position: 0 0, 48px 0;
+  }
+
+  .mv-panel::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 5px;
+    background-image: linear-gradient(90deg, var(--color-bridge), var(--color-secondary));
+  }
+
+  /* Icon tiles lean at the shared slant, like the photo frames; the icon itself stays upright. */
+  .mv-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.3rem;
+    transform: skewX(calc(-1 * var(--mv-slant)));
+  }
+
+  .mv-icon > * {
+    transform: skewX(var(--mv-slant));
+  }
+
+  .mv-icon-primary {
+    background-image: var(--mv-gradient-deep);
+    color: var(--color-white);
+    box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--color-primary) 80%, transparent);
+  }
+
+  .mv-icon-soft {
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-primary) 9%, var(--color-white)),
+      color-mix(in srgb, var(--color-secondary) 20%, var(--color-white))
+    );
+    color: var(--color-primary);
+  }
+
+  /* Cuts the top-left corner along the shared slant, as on the photo frames. */
+  .mv-cut {
+    clip-path: polygon(1.75rem 0, 100% 0, 100% 100%, 0 100%, 0 calc(1.75rem / var(--mv-slant-tan)));
+  }
+
+  /* A band whose foot runs on the diagonal, mirroring the banner band's top edge. */
+  .mv-band-foot {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), 0 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .mv-band-foot {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4rem), 0 100%);
+    }
+  }
+
+  /* A pale blue-to-green wash, for the offset panel behind single photos and quiet fills. */
+  .mv-tint {
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-primary) 10%, var(--color-white)),
+      color-mix(in srgb, var(--color-bridge) 12%, var(--color-white)) 55%,
+      color-mix(in srgb, var(--color-secondary) 24%, var(--color-white))
+    );
+  }
+
+  /* Pulls a diagonal band up over the section before it, so the cut corner shows that section's
+     background instead of the page's. */
+  .mv-band-pull {
+    position: relative;
+    z-index: 1;
+    margin-top: -3.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .mv-band-pull {
+      margin-top: -5.5rem;
+    }
+  }
+
+  /* A thin rule that runs from blue into green, for section dividers and timelines. */
+  .mv-line {
+    height: 2px;
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-primary) 25%, transparent),
+      color-mix(in srgb, var(--color-bridge) 45%, transparent),
+      color-mix(in srgb, var(--color-secondary) 60%, transparent)
+    );
   }
 
   /* The short green rule that sits above headlines in the brand pieces. */
@@ -238,6 +468,12 @@
         transparent 0 62%,
         color-mix(in srgb, var(--color-primary) 4%, transparent) 62% 70%,
         transparent 70% 100%
+      ),
+      linear-gradient(
+        58deg,
+        transparent 0 73%,
+        color-mix(in srgb, var(--color-secondary) 9%, transparent) 73% 74.2%,
+        transparent 74.2% 100%
       );
   }
 
@@ -270,25 +506,18 @@
 
   /* Softer sweep for bands that carry white text across their full width. */
   .mv-gradient-cta {
-    background-image: linear-gradient(
-      118deg,
-      var(--color-primary) 0%,
-      var(--color-primary) 58%,
-      color-mix(in srgb, var(--color-primary) 72%, var(--color-secondary)) 84%,
-      color-mix(in srgb, var(--color-primary) 52%, var(--color-secondary)) 100%
-    );
+    background-image: var(--mv-gradient-deep);
   }
 
   /* Blue-to-green sweep from the brochure cover. */
   .mv-gradient {
-    background-image:
-      linear-gradient(
-        118deg,
-        var(--color-primary) 0%,
-        var(--color-primary) 42%,
-        color-mix(in srgb, var(--color-primary) 55%, var(--color-secondary)) 74%,
-        var(--color-secondary) 100%
-      );
+    background-image: linear-gradient(
+      110deg,
+      var(--color-primary) 0%,
+      var(--color-primary) 38%,
+      color-mix(in oklch, var(--color-primary) 70%, var(--color-secondary)) 70%,
+      var(--color-bridge) 100%
+    );
   }
 
   .brand-hero-overlay {

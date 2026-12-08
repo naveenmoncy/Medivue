@@ -25,7 +25,7 @@ export function BookingConfirmation({ details, referenceId, onStartAgain }: Book
     <section className="booking-page relative isolate overflow-hidden bg-brand-soft py-12 sm:py-16">
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="booking-print-document rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border brand-shadow sm:p-10">
+        <div className="booking-print-document mv-card p-6 brand-shadow sm:p-10">
           <header className="flex flex-col gap-6 border-b border-brand-border pb-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <MedivueLogo className="w-24" />

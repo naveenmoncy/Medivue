@@ -1,14 +1,15 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SlantedMedia } from "@/components/ui/SlantedMedia";
 import { siteImages } from "@/data/images";
 import { reveal } from "@/lib/motion";
 
 export function ProfessionalsSection() {
   return (
-    <section className="bg-brand-soft py-20 sm:py-24">
-      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <section className="mv-tint relative isolate overflow-hidden py-20 sm:py-24 lg:py-28">
+      <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
+      <Container className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <SectionHeading
             level="h2"
@@ -22,10 +23,12 @@ export function ProfessionalsSection() {
           </Button>
         </div>
         <div {...reveal("right")}>
-          <div className="relative aspect-[3/2] overflow-hidden mv-slant-edge">
-            <Image src={siteImages.fitness.src} alt={siteImages.fitness.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
-          </div>
-          <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue professionals.</p>
+          <SlantedMedia
+            image={siteImages.neckShoulderAssessment}
+            secondary={siteImages.brandScrubsRehab}
+            aspect="aspect-[5/4]"
+            caption="Illustrative photos; pictured people are not identified as Medivue professionals."
+          />
         </div>
       </Container>
     </section>

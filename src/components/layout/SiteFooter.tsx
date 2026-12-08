@@ -33,13 +33,13 @@ function FooterLinkGroup({ title, links }: { title: string; links: readonly { la
 
 export function SiteFooter() {
   return (
-    <footer className="no-print relative isolate overflow-hidden bg-brand-primary text-brand-white">
+    <footer className="no-print relative isolate overflow-hidden bg-brand-primary-deep text-brand-white">
       <div aria-hidden="true" className="mv-watermark-light absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="h-1.5 w-full bg-brand-secondary" />
+      <div aria-hidden="true" className="h-1.5 w-full bg-[linear-gradient(90deg,var(--color-secondary),var(--color-bridge)_55%,var(--color-primary))]" />
       <Container className="py-14 sm:py-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <Link href="/" aria-label="Medivue home" className="inline-flex rounded-xl bg-brand-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary">
+            <Link href="/" aria-label="Medivue home" className="inline-flex rounded-md bg-brand-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary">
               <MedivueLogo className="w-24 sm:w-28" />
             </Link>
             <p className="mt-5 max-w-xs font-heading text-lg font-semibold leading-snug text-brand-white">{siteConfig.description}</p>

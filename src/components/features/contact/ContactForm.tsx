@@ -51,7 +51,7 @@ export function ContactForm() {
   }
 
   return (
-    <section id="enquiry-form" aria-labelledby="enquiry-form-title" className="scroll-mt-28 rounded-3xl bg-brand-white p-5 ring-1 ring-brand-border brand-shadow sm:p-8">
+    <section id="enquiry-form" aria-labelledby="enquiry-form-title" className="scroll-mt-28 mv-card p-5 brand-shadow sm:p-8">
       <span aria-hidden="true" className="mv-rule mb-4" />
       <p className="mv-eyebrow text-brand-primary">Enquiries</p>
       <h2 id="enquiry-form-title" className="mt-2 text-3xl font-bold text-brand-primary">Send us an enquiry</h2>
@@ -60,7 +60,7 @@ export function ContactForm() {
       </Notice>
 
       {previewShown ? (
-        <div className="mt-6 rounded-2xl bg-brand-soft p-6 ring-1 ring-brand-border" role="status" aria-live="polite">
+        <div className="mt-6 mv-card mv-card-soft p-6" role="status" aria-live="polite">
           <IconTile Icon={CheckCircle2} tone="primary" />
           <h3 className="mt-4 text-xl font-bold text-brand-primary">Thank you for your enquiry</h3>
           <p className="mt-2 text-sm leading-6 text-brand-muted">

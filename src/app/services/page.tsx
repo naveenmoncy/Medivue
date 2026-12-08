@@ -35,7 +35,8 @@ export default function ServicesPage() {
         crumb="Services"
         title="Our Healthcare Services"
         description={brandMessaging.positioning}
-        image={{ src: siteImages.brandWellnessStretch.src, alt: siteImages.brandWellnessStretch.alt, caption: "Illustrative brand visual" }}
+        image={{ ...siteImages.seatedArmStretch, caption: "Illustrative stock photos" }}
+        secondaryImage={siteImages.guidedStrengthExercise}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="/book-appointment">Book an Appointment</Button>
@@ -55,7 +56,7 @@ export default function ServicesPage() {
           />
           <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
             {servicePillars.map((pillar, index) => (
-              <article key={pillar.slug} id={pillar.slug} {...reveal("up", index % 2)} className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-brand-white ring-1 ring-brand-border">
+              <article key={pillar.slug} id={pillar.slug} {...reveal("up", index % 2)} className="mv-card mv-card-hover flex h-full scroll-mt-28 flex-col">
                 <div className="relative aspect-[16/8] overflow-hidden mv-slant-edge">
                   <Image src={pillar.image} alt={pillar.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
                 </div>
@@ -67,7 +68,7 @@ export default function ServicesPage() {
                     <ol className="mt-5 space-y-2.5">
                       {pillar.programs.map((program, programIndex) => (
                         <li key={program} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-2 border-t border-brand-border pt-2.5 first:border-t-0 first:pt-0">
-                          <span aria-hidden="true" className="font-heading text-sm font-bold text-brand-primary/60">
+                          <span aria-hidden="true" className="mv-num text-sm">
                             {String(programIndex + 1).padStart(2, "0")}
                           </span>
                           <span className="text-base text-brand-text">{program}</span>
@@ -112,7 +113,7 @@ export default function ServicesPage() {
         </Container>
       </Section>
 
-      <Section tone="white">
+      <Section tone="white" watermark>
         <Container>
           <SectionHeading
             level="h2"
@@ -122,7 +123,7 @@ export default function ServicesPage() {
           />
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {careSettings.map(({ title, text, href, linkLabel, Icon }, index) => (
-              <li key={title} {...reveal("up", index)} className="flex flex-col rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border sm:p-7">
+              <li key={title} {...reveal("up", index)} className="mv-card mv-card-hover flex flex-col p-6 pt-8 sm:p-7 sm:pt-9">
                 <IconTile Icon={Icon} tone="primary" />
                 <h3 className="mt-5 text-xl font-bold text-brand-primary">{title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6 text-brand-muted">{text}</p>

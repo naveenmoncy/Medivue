@@ -3,17 +3,18 @@ import type { LucideIcon } from "lucide-react";
 type IconTileTone = "primary" | "soft" | "secondary" | "white";
 type IconTileSize = "sm" | "md" | "lg";
 
+// Tiles lean at the shared brand slant (see .mv-icon in globals.css); the icon stays upright.
 const tones: Record<IconTileTone, string> = {
-  primary: "bg-brand-primary text-brand-white",
-  soft: "bg-brand-primary-soft text-brand-primary",
-  secondary: "bg-brand-secondary text-brand-text",
+  primary: "mv-icon-primary",
+  soft: "mv-icon-soft",
+  secondary: "bg-brand-secondary text-brand-primary",
   white: "bg-brand-white text-brand-primary ring-1 ring-brand-border",
 };
 
 const sizes: Record<IconTileSize, { box: string; icon: number }> = {
-  sm: { box: "size-10 rounded-xl", icon: 18 },
-  md: { box: "size-12 rounded-2xl", icon: 22 },
-  lg: { box: "size-14 rounded-2xl", icon: 26 },
+  sm: { box: "h-10 w-11", icon: 18 },
+  md: { box: "h-12 w-[3.25rem]", icon: 22 },
+  lg: { box: "h-14 w-[3.75rem]", icon: 26 },
 };
 
 interface IconTileProps {
@@ -25,7 +26,7 @@ interface IconTileProps {
 
 export function IconTile({ Icon, tone = "soft", size = "md", className = "" }: IconTileProps) {
   return (
-    <span className={`grid shrink-0 place-items-center ${sizes[size].box} ${tones[tone]} ${className}`}>
+    <span className={`mv-icon ${sizes[size].box} ${tones[tone]} ${className}`}>
       <Icon aria-hidden="true" size={sizes[size].icon} strokeWidth={1.8} />
     </span>
   );

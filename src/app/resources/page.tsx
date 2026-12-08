@@ -9,6 +9,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { resourceCategories } from "@/data/resources";
 import { reveal } from "@/lib/motion";
+import { siteImages } from "@/data/images";
 
 export const metadata: Metadata = {
   title: "Health and Wellness Resources | Medivue",
@@ -23,6 +24,8 @@ export default function ResourcesPage() {
         crumb="Resources"
         title="Health and Wellness Resources"
         description="Clear, trustworthy guidance on movement, recovery and healthy living from the Medivue team."
+        image={{ ...siteImages.tableExerciseGuidance, caption: "Illustrative stock photos." }}
+        secondaryImage={siteImages.nutrition}
       >
         <Notice surface="white" className="max-w-2xl">
           Articles are being prepared and will be published after review by qualified Medivue professionals. This page does not provide individual medical advice.
@@ -33,7 +36,7 @@ export default function ResourcesPage() {
         <Container>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {resourceCategories.map((category, index) => (
-              <article key={category.title} {...reveal("up", index % 3)} className="flex h-full flex-col overflow-hidden rounded-3xl bg-brand-white ring-1 ring-brand-border">
+              <article key={category.title} {...reveal("up", index % 3)} className="mv-card mv-card-hover flex h-full flex-col">
                 <div className="relative aspect-[16/10] overflow-hidden mv-slant-edge">
                   <Image src={category.image.src} alt={category.image.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" />
                 </div>
@@ -58,7 +61,7 @@ export default function ResourcesPage() {
         title="Explore Medivue services"
         description="Browse the service categories or contact Medivue for more information about care options."
       >
-        <Button href="/services" variant="white">
+        <Button href="/services" variant="secondary">
           Explore Services
         </Button>
         <Button href="/contact" variant="light">

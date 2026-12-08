@@ -18,7 +18,7 @@ export function Notice({ tone = "preview", title, surface = "soft", className = 
   const fill = surface === "white" ? "bg-brand-white ring-1 ring-brand-border" : "bg-brand-soft";
 
   return (
-    <div className={`flex gap-3 rounded-2xl border-l-4 p-4 text-sm leading-6 text-brand-muted ${edge} ${fill} ${className}`}>
+    <div className={`flex gap-3 rounded-r-md border-l-4 p-4 text-sm leading-6 text-brand-muted ${edge} ${fill} ${className}`}>
       <Icon aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-brand-primary" />
       <div className="min-w-0">
         {title ? <p className="font-semibold text-brand-text">{title}</p> : null}

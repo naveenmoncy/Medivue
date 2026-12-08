@@ -130,7 +130,7 @@ function AppointmentTypeSelector({ value, onChange }: { value: AppointmentType; 
           return (
             <label
               key={option}
-              className={`relative flex cursor-pointer gap-4 rounded-2xl p-5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-primary ${selected ? "bg-brand-primary-soft ring-2 ring-brand-primary" : "bg-brand-white ring-1 ring-brand-border hover:ring-brand-primary/50"}`}
+              className={`relative flex cursor-pointer gap-4 rounded-md p-5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-primary ${selected ? "bg-brand-primary-soft ring-2 ring-brand-primary" : "bg-brand-white ring-1 ring-brand-border hover:ring-brand-primary/50"}`}
             >
               <input type="radio" name="appointment-type" value={option} checked={selected} onChange={() => onChange(option)} className="sr-only" />
               <IconTile Icon={Icon} tone={selected ? "primary" : "soft"} />
@@ -138,7 +138,7 @@ function AppointmentTypeSelector({ value, onChange }: { value: AppointmentType; 
                 <span className="block font-heading text-base font-bold text-brand-primary">{title}</span>
                 <span className="mt-1 block text-sm leading-5 text-brand-muted">{description}</span>
               </span>
-              {selected ? <Check aria-hidden="true" className="absolute right-4 top-4 text-brand-primary" size={18} /> : null}
+              {selected ? <Check aria-hidden="true" className="absolute right-4 top-4 text-brand-bridge" size={18} /> : null}
             </label>
           );
         })}
@@ -232,7 +232,7 @@ export function BookingWizard() {
     <section className="booking-page relative isolate overflow-hidden bg-brand-soft py-12 sm:py-16">
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-brand-white p-5 ring-1 ring-brand-border brand-shadow sm:p-8 lg:p-10">
+        <div className="mv-card p-5 brand-shadow sm:p-8 lg:p-10">
           <Stepper steps={steps} current={step} label="Booking progress" />
           <div className="mt-8 border-t border-brand-border pt-8">
             {step === 1 ? (
@@ -280,7 +280,7 @@ export function BookingWizard() {
                       </select>
                     </FormField>
                     {selectedClinic ? (
-                      <div className="rounded-2xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted ring-1 ring-brand-border">
+                      <div className="mv-card mv-card-soft p-4 text-sm leading-6 text-brand-muted">
                         <p className="font-heading font-bold text-brand-primary">{selectedClinic.name}</p>
                         <p>{[selectedClinic.area, selectedClinic.city].filter(Boolean).join(", ")}</p>
                         {selectedClinic.address ? <p>{selectedClinic.address}</p> : null}

@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Award, GraduationCap, Languages, Stethoscope, UserRound, type LucideIcon } from "lucide-react";
+import { Suspense } from "react";
+import { ArrowRight, Award, GraduationCap, Languages, Stethoscope, type LucideIcon } from "lucide-react";
+import { ProfessionalDirectory } from "@/components/features/professionals/ProfessionalDirectory";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { IconTile } from "@/components/ui/IconTile";
+import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { professionals } from "@/data/professionals";
+import { siteConfig } from "@/config/site";
 import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
+import { getProfessionals } from "@/lib/professionals/api";
 import { reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
@@ -32,84 +35,16 @@ export default function ProfessionalsPage() {
       <PageHero
         eyebrow="Our Professionals"
         title="Our Healthcare Professionals"
-        description="Physiotherapists, rehabilitation specialists, dietitians and nurses who work as one team around your recovery. Individual profiles are being prepared."
-        image={{ src: siteImages.womensHealth.src, alt: siteImages.womensHealth.alt, caption: "Illustrative stock photo; pictured people are not identified as Medivue professionals." }}
+        description="Physiotherapists, rehabilitation specialists, dietitians and nurses who work as one team around your recovery."
+        image={{ ...siteImages.neckShoulderAssessment, caption: "Illustrative photos; pictured people are not identified as Medivue professionals." }}
+        secondaryImage={siteImages.brandScrubsRehab}
       />
 
       <Section tone="white" aria-label="Professional directory">
         <Container>
-          {professionals.length > 0 ? (
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {professionals.map((professional) => (
-                <li key={professional.slug} className="flex h-full flex-col overflow-hidden rounded-3xl bg-brand-white ring-1 ring-brand-border">
-                  {professional.photograph ? (
-                    <div className="relative aspect-[4/3] overflow-hidden mv-slant-edge">
-                      <Image
-                        src={professional.photograph}
-                        alt={`Photograph of ${professional.name}`}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div className="mv-chevrons grid aspect-[4/3] place-items-center text-brand-white">
-                      <UserRound aria-hidden="true" size={40} strokeWidth={1.5} />
-                    </div>
-                  )}
-                  <div className="flex flex-1 flex-col p-6">
-                    {professional.specialisation ? <p className="mv-eyebrow text-[0.68rem] text-brand-primary">{professional.specialisation}</p> : null}
-                    <h2 className="mt-2 text-xl font-bold text-brand-primary">{professional.name}</h2>
-                    {professional.qualifications?.length ? (
-                      <p className="mt-2 text-sm font-semibold text-brand-text">{professional.qualifications.join(" · ")}</p>
-                    ) : null}
-                    {professional.experience ? <p className="mt-2 text-sm text-brand-muted">{professional.experience}</p> : null}
-                    {professional.profileDetails ? <p className="mt-3 text-sm leading-6 text-brand-muted">{professional.profileDetails}</p> : null}
-                    {professional.languages?.length ? (
-                      <ul className="mt-4 flex flex-wrap gap-2" aria-label="Languages">
-                        {professional.languages.map((language) => (
-                          <li key={language} className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-primary">
-                            {language}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <div {...reveal("left")} className="mv-chevrons relative isolate flex flex-col justify-end overflow-hidden rounded-[2rem] p-8 text-brand-white sm:p-10">
-                <span aria-hidden="true" className="mv-rule mb-5" />
-                <p className="mv-eyebrow text-brand-secondary">Profiles coming soon</p>
-                <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">Professional profiles will be shared here.</h2>
-                <p className="mt-4 max-w-md text-base leading-7 text-brand-white/85">
-                  Medivue’s directory will be updated when verified professional information is available.
-                </p>
-              </div>
-              <div>
-                <SectionHeading
-                  level="h2"
-                  align="left"
-                  subtitle="What to expect"
-                  title="Care led by qualified professionals"
-                  description="Each published profile will carry approved details, so you know who you are speaking with."
-                />
-                <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-                  {profileFields.map(({ title, text, Icon }, index) => (
-                    <li key={title} {...reveal("up", index + 1)} className="flex items-start gap-4 rounded-2xl bg-brand-white p-5 ring-1 ring-brand-border">
-                      <IconTile Icon={Icon} size="sm" />
-                      <div>
-                        <h3 className="font-heading text-base font-bold text-brand-primary">{title}</h3>
-                        <p className="mt-1 text-sm leading-6 text-brand-muted">{text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          )}
+          <Suspense fallback={<DirectorySkeleton />}>
+            <DirectoryContent />
+          </Suspense>
         </Container>
       </Section>
 
@@ -126,7 +61,7 @@ export default function ProfessionalsPage() {
               <li key={service.slug} {...reveal("up", index % 3)}>
                 <Link
                   href={service.href}
-                  className="group flex h-full items-center gap-4 rounded-2xl bg-brand-white p-4 ring-1 ring-brand-border transition-all hover:-translate-y-0.5 hover-brand-shadow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                  className="mv-card mv-card-hover group flex h-full items-center gap-4 p-4 pt-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
                 >
                   <IconTile Icon={service.Icon} size="sm" />
                   <span className="flex-1">
@@ -147,5 +82,100 @@ export default function ProfessionalsPage() {
         description="Call Medivue to ask which professional and service may suit your needs, or request an appointment online."
       />
     </>
+  );
+}
+
+// The directory comes from the Medivue API (see src/lib/professionals/api.ts). Until profiles are
+// published, the page explains what each profile will hold.
+async function DirectoryContent() {
+  const { professionals, source } = await getProfessionals();
+
+  if (!professionals.length) return <DirectoryEmptyState unavailable={source === "error"} />;
+
+  return (
+    <>
+      <SectionHeading
+        level="h2"
+        align="left"
+        subtitle="Find a professional"
+        title="Meet our healthcare professionals"
+        description="Search by name, specialisation or condition, or narrow the list by discipline, clinic and type of visit."
+      />
+      {source === "sample" ? (
+        <Notice surface="white" className="mt-8 max-w-3xl" title="Sample profiles: development server only">
+          These placeholder profiles show how the directory will look. They appear only while running the site locally without
+          MEDIVUE_API_URL, and are never shown on the live website.
+        </Notice>
+      ) : null}
+      <div className="mt-10">
+        <ProfessionalDirectory professionals={professionals} />
+      </div>
+    </>
+  );
+}
+
+function DirectoryEmptyState({ unavailable }: { unavailable: boolean }) {
+  return (
+    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div {...reveal("left")} className="mv-panel flex min-h-[22rem] flex-col justify-end p-8 pl-10 sm:p-10 sm:pl-12">
+        <span aria-hidden="true" className="mv-rule mb-5" />
+        {unavailable ? (
+          <>
+            <p className="mv-eyebrow text-brand-secondary">Profiles unavailable</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">Professional profiles could not be loaded just now.</h2>
+            <p className="mt-4 max-w-md text-base leading-7 text-brand-white/85">
+              Please try again shortly, or call Medivue at{" "}
+              <a href={siteConfig.phoneHref} className="font-semibold text-brand-white underline underline-offset-4">
+                {siteConfig.phone}
+              </a>{" "}
+              to find the right professional.
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="mv-eyebrow text-brand-secondary">Profiles coming soon</p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">Professional profiles will be shared here.</h2>
+            <p className="mt-4 max-w-md text-base leading-7 text-brand-white/85">
+              Medivue’s directory will be updated when verified professional information is available.
+            </p>
+          </>
+        )}
+      </div>
+      <div>
+        <SectionHeading
+          level="h2"
+          align="left"
+          subtitle="What to expect"
+          title="Care led by qualified professionals"
+          description="Each published profile will carry approved details, so you know who you are speaking with."
+        />
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          {profileFields.map(({ title, text, Icon }, index) => (
+            <li key={title} {...reveal("up", index + 1)} className="mv-card mv-card-hover flex items-start gap-4 p-5 pt-7">
+              <IconTile Icon={Icon} size="sm" />
+              <div>
+                <h3 className="font-heading text-base font-bold text-brand-primary">{title}</h3>
+                <p className="mt-1 text-sm leading-6 text-brand-muted">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function DirectorySkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading professionals" className="animate-pulse">
+      <div className="h-3 w-40 rounded bg-brand-border/60" />
+      <div className="mt-4 h-9 w-2/3 max-w-lg rounded bg-brand-border/60" />
+      <div className="mt-10 h-36 rounded-md bg-brand-border/40" />
+      <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {[0, 1, 2].map((item) => (
+          <div key={item} className="h-96 rounded-md bg-brand-border/40" />
+        ))}
+      </div>
+    </div>
   );
 }

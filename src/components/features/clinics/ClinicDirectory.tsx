@@ -29,7 +29,7 @@ export function ClinicDirectory({ clinics }: ClinicDirectoryProps) {
 
   return (
     <>
-      <div className="rounded-3xl bg-brand-white p-5 ring-1 ring-brand-border sm:p-6">
+      <div className="mv-card p-5 sm:p-6">
         <p className="mv-eyebrow text-[0.68rem] text-brand-primary">Find a clinic</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <FormField label="Search clinics" htmlFor="clinic-search">
