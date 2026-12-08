@@ -5,6 +5,7 @@ import { MarkedText } from "@/components/ui/MarkedText";
 import { siteConfig } from "@/config/site";
 import { programmeGroups } from "@/data/brand";
 import { reveal } from "@/lib/motion";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 const moreLinks = [
   { label: "Frequently Asked Questions", href: "/faqs" },
@@ -27,9 +28,9 @@ export function FinalCTASection() {
             </h2>
             <p className="mt-6 max-w-xl text-lg italic text-brand-white/90">{programmeGroups.closingLine}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/book-appointment" variant="secondary">
+              <BookingTrigger variant="secondary">
                 Book an Appointment
-              </Button>
+              </BookingTrigger>
               <Button href="/contact" variant="light">
                 Contact Us
               </Button>

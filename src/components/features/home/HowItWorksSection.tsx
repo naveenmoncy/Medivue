@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { careSteps } from "@/data/homepage";
 import { reveal } from "@/lib/motion";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 export function HowItWorksSection() {
   return (
@@ -33,7 +33,7 @@ export function HowItWorksSection() {
           ))}
         </ol>
         <div className="mt-14 flex justify-center">
-          <Button href="/book-appointment">Book an Appointment</Button>
+          <BookingTrigger>Book an Appointment</BookingTrigger>
         </div>
       </Container>
     </section>

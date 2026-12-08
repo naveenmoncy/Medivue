@@ -46,6 +46,25 @@ Notes:
 - Where this section and the "Website use" column below differ, this section is current.
 - All new subjects still need Medivue approval before launch.
 
+## Areas of Care and clinic focus update (December 2026)
+
+The homepage "Our Areas of Care" section has four landscape cards, one per focus area, and the Pallikkal clinic page has a women's health feature. These five Pexels photos were added for them. They are landscape 3:2, stored locally, not recoloured and captioned as illustrative stock photos. None depicts Medivue staff, patients or clinics.
+
+| Local file | Frame | Website use | Original Pexels page | Photographer |
+| --- | --- | --- | --- | --- |
+| `public/images/areas-of-care/orthopaedic-guided-exercise.jpg` | Landscape | Homepage Areas of Care: Orthopaedic & Musculoskeletal card | [Physiotherapist exercising with a patient](https://www.pexels.com/photo/physiotherapist-exercising-with-a-patient-20860617/) | Funkcinės Terapijos Centras |
+| `public/images/areas-of-care/neurological-balance-practice.jpg` | Landscape | Homepage Areas of Care: Neurological card | [A fitness coach supervising an older woman's workout](https://www.pexels.com/photo/a-fitness-coach-supervising-an-elderly-woman-workout-4587382/) | Anna Shvets |
+| `public/images/areas-of-care/womens-health-pregnancy-exercise.jpg` | Landscape | Homepage Areas of Care: Women's Health card | [A pregnant woman exercising with her trainer](https://www.pexels.com/photo/a-pregnant-woman-exercising-at-home-with-her-personal-trainer-7055680/) | Pavel Danilyuk |
+| `public/images/areas-of-care/fitness-strength-training.jpg` | Landscape | Homepage Areas of Care: Fitness, Strength & Conditioning card | [Man and woman with dumbbells](https://www.pexels.com/photo/man-and-woman-with-dumbbells-6496085/) | Gustavo Fring |
+| `public/images/areas-of-care/womens-wellness-posture-guidance.jpg` | Landscape | Pallikkal clinic page, women's health feature (desktop only) | [Therapist helping a client with her exercises](https://www.pexels.com/photo/therapist-helping-a-client-in-her-exercises-5992858/) | Kampus Production |
+
+Notes:
+
+- **Visible sportswear logos (needs Medivue's decision).** Two of these photos show small logos on clothing: the orthopaedic photo (a Puma logo on the shorts, a Nike mark on a sock and a small mark on the t-shirt) and the neurological photo (a small Reebok logo on the coach's top). This departs from the earlier rule below that no image with an unrelated visible logo was selected. Alternatives if Medivue prefers no logos: [Pexels 20860623](https://www.pexels.com/photo/20860623/) for orthopaedic (the same people as the homepage banner) and [Pexels 7551631](https://www.pexels.com/photo/7551631/) for neurological (the same man as the Elder Care photo).
+- The neurological photo shows supervised balance exercise with an older adult. It is used to illustrate balance and movement practice, not a neurological condition or a specific treatment.
+- The pregnancy photo appears only on the Women's Health card, in line with the rule that women's health photos stay in women's health sections.
+- **No longer displayed on the homepage:** `womens-health/prenatal-exercise-ball.jpg`, `womens-health/health-consultation.jpg` and `rehabilitation/leg-rehabilitation.jpg`. They were used by the earlier programme lists that the Areas of Care cards replace. The files stay on disk.
+
 ## Selected files
 
 | Local file | Website use | Original Pexels page | Photographer / contributor | Why selected and palette fit | Approval |

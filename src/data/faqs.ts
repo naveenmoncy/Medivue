@@ -16,7 +16,7 @@ export const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "What is Medivue?",
-        answer: "Medivue International Rehab Centre Pvt. Ltd. is a Kerala-based physiotherapy and rehabilitation group. Medivue Physiotherapy brings together physiotherapy, rehabilitation, women’s health and fitness programmes under one personalised, multidisciplinary approach.",
+        answer: "Medivue International Rehab Centre Pvt. Ltd. is a physiotherapy and rehabilitation group. Medivue Physiotherapy brings together physiotherapy, rehabilitation, women’s health and fitness programmes under one personalised, multidisciplinary approach.",
       },
       {
         question: "How do I know which service is right for me?",

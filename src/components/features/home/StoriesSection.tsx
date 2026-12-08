@@ -5,6 +5,7 @@ import { IconTile } from "@/components/ui/IconTile";
 import { MarkedText } from "@/components/ui/MarkedText";
 import { brochureStories } from "@/data/brand";
 import { reveal } from "@/lib/motion";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 const storyIcons: LucideIcon[] = [Sunrise, CookingPot, Shirt, MoonStar];
 
@@ -67,7 +68,7 @@ export function StoriesSection() {
               <p className="font-heading text-xl font-bold leading-snug text-brand-primary">{brochureStories.cta}</p>
               <p className="mt-2 text-sm text-brand-muted">{brochureStories.footerLine}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <Button href="/book-appointment">Book an Appointment</Button>
+                <BookingTrigger>Book an Appointment</BookingTrigger>
                 <Button href="/contact" variant="outline">
                   Contact Us
                 </Button>

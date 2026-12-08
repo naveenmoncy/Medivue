@@ -11,6 +11,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { reveal } from "@/lib/motion";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 interface ServicePageTemplateProps {
   service: HealthcareService;
@@ -34,7 +35,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
         image={image ? { src: image.src, alt: image.alt, objectPosition: image.objectPosition, caption: "Illustrative stock photo; pictured people are not Medivue staff or patients." } : undefined}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button href="/book-appointment">Book an Appointment</Button>
+          <BookingTrigger>Book an Appointment</BookingTrigger>
           <Button href="/contact" variant="outline">
             Contact Medivue
           </Button>

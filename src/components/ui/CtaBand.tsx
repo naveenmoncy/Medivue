@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MarkedText } from "@/components/ui/MarkedText";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 interface CtaBandProps {
   eyebrow?: string;
@@ -40,9 +41,9 @@ export function CtaBand({
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:flex-nowrap">
               {children ?? (
                 <>
-                  <Button href="/book-appointment" variant="secondary">
+                  <BookingTrigger variant="secondary">
                     Book an Appointment
-                  </Button>
+                  </BookingTrigger>
                   <Button href="/contact" variant="light">
                     Contact Us
                   </Button>

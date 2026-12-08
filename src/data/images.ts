@@ -128,6 +128,33 @@ export const siteImages = {
     src: "/images/consultation/clinic-consultation.jpg",
     alt: "A doctor talking with a patient across a desk in a bright clinic",
   },
+
+  // Landscape, one per homepage Areas of Care card. The women's health photos stay in women's health sections.
+  areaOrthopaedic: {
+    src: "/images/areas-of-care/orthopaedic-guided-exercise.jpg",
+    alt: "A physiotherapist guiding a man through a kneeling exercise on a mat",
+    objectPosition: "center 55%",
+  },
+  areaNeurological: {
+    src: "/images/areas-of-care/neurological-balance-practice.jpg",
+    alt: "A coach supporting an older woman as she practises a balance exercise",
+    objectPosition: "center 40%",
+  },
+  areaWomensHealth: {
+    src: "/images/areas-of-care/womens-health-pregnancy-exercise.jpg",
+    alt: "A trainer guiding a pregnant woman through a gentle lunge stretch on an exercise mat",
+    objectPosition: "center 50%",
+  },
+  areaFitness: {
+    src: "/images/areas-of-care/fitness-strength-training.jpg",
+    alt: "A trainer checking a woman's technique as she lifts light dumbbells beside a bright window",
+    objectPosition: "center 35%",
+  },
+  womensWellnessPosture: {
+    src: "/images/areas-of-care/womens-wellness-posture-guidance.jpg",
+    alt: "A therapist guiding a woman's posture during an exercise session in a bright studio",
+    objectPosition: "center 35%",
+  },
 } as const;
 
 export const serviceImages = {

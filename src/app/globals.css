@@ -270,6 +270,19 @@
     }
   }
 
+  /* A card reached from an in-page link (the homepage area links) gets a Citrus Green outline that
+     fades after the scroll settles. With reduced motion the outline simply stays. */
+  .mv-target:target {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mv-target:target {
+      animation: mv-target-fade 0.9s ease-out 1.1s forwards;
+    }
+  }
+
   /* Blue feature panel: deep blue into teal, the top-left corner cut at the shared slant, the
      business-card chevrons on top and a green-to-teal edge along the foot. */
   .mv-panel {
@@ -574,6 +587,12 @@
   }
 }
 
+@keyframes mv-target-fade {
+  to {
+    outline-color: transparent;
+  }
+}
+
 @keyframes mv-reveal-safety {
   to {
     opacity: 1;
@@ -656,58 +675,76 @@
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Booking dialog ----------
+   A native <dialog>: the browser traps focus, makes the page inert and closes it on Escape. It fades
+   and rises in, and leaves the same way where the browser supports transitions on the top layer. */
+.mv-dialog {
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  transition:
+    opacity 0.22s ease-out,
+    transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1),
+    overlay 0.26s allow-discrete,
+    display 0.26s allow-discrete;
+}
+
+.mv-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.mv-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-primary) 50%, transparent);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition:
+    opacity 0.22s ease-out,
+    overlay 0.22s allow-discrete,
+    display 0.22s allow-discrete;
+}
+
+.mv-dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .mv-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  .mv-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .mv-dialog {
+    transform: translateY(32px);
+  }
+
+  @starting-style {
+    .mv-dialog[open] {
+      transform: translateY(32px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-dialog,
+  .mv-dialog::backdrop {
+    transform: none;
+    transition: none;
+  }
+}
+
 @media print {
   @page {
     margin: 16mm;
   }
 
-  body:has(.booking-print-document) {
-    min-height: 0 !important;
-    background: var(--color-white) !important;
-  }
-
-  body:has(.booking-print-document) > div {
-    display: block !important;
-    min-height: 0 !important;
-  }
-
-  body:has(.booking-print-document) header,
-  body:has(.booking-print-document) footer,
-  body:has(.booking-print-document) main > section:not(.booking-page) {
-    display: none !important;
-  }
-
-  body:has(.booking-print-document) main {
-    display: block !important;
-  }
-
-  body:has(.booking-print-document) * {
-    visibility: hidden;
-  }
-
-  .booking-print-document,
-  .booking-print-document * {
-    visibility: visible !important;
-  }
-
-  .booking-print-document {
-    position: absolute !important;
-    top: 0;
-    left: 0;
-    width: 100% !important;
-    max-width: none !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-
-  .booking-print-document .no-print,
   .no-print {
     display: none !important;
-  }
-
-  .booking-print-document section {
-    break-inside: avoid;
   }
 }

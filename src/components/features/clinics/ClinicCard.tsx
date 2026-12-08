@@ -1,24 +1,32 @@
 import Image from "next/image";
-import { Building2 } from "lucide-react";
-import type { Clinic } from "@/data/clinics";
-import { services } from "@/data/services";
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { ArrowRight, Building2 } from "lucide-react";
+import { getFocusArea } from "@/data/brand";
+import { isConfirmed, type Clinic } from "@/data/clinics";
+import { consultationModeLabels } from "@/lib/professionals/types";
+import { FocusTag } from "@/components/features/clinics/FocusTag";
 
 interface ClinicCardProps {
   clinic: Clinic;
 }
 
+// Directory card: what the clinic focuses on and a single link to its page. Location, phone and
+// opening hours stay on the clinic's own page, and booking starts there or from the header.
 export function ClinicCard({ clinic }: ClinicCardProps) {
-  const serviceNames = new Set(services.map((service) => service.name));
-  const availableServices = clinic.availableServices.filter((name) => serviceNames.has(name));
+  const focus = clinic.primaryFocus ? getFocusArea(clinic.primaryFocus) : undefined;
+  const careOptions = (clinic.careOptions ?? []).filter(isConfirmed);
+  const titleId = `clinic-${clinic.id}-title`;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden mv-card mv-card-hover">
+    <article
+      aria-labelledby={titleId}
+      className="mv-card mv-card-hover group flex h-full flex-col has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand-primary"
+    >
       <div className="relative aspect-[16/9] overflow-hidden mv-slant-edge">
         {clinic.image ? (
           <Image
             src={clinic.image}
-            alt={clinic.name}
+            alt={clinic.displayName}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover"
@@ -34,26 +42,27 @@ export function ClinicCard({ clinic }: ClinicCardProps) {
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="mv-eyebrow text-[0.68rem] text-brand-primary">Medivue clinic</p>
-        <h2 className="mt-2 text-2xl font-bold text-brand-primary">{clinic.name}</h2>
-        {clinic.description ? <p className="mt-3 text-sm leading-6 text-brand-muted">{clinic.description}</p> : null}
-        {availableServices.length ? (
-          <div className="mt-4">
-            <h3 className="mv-eyebrow text-[0.62rem] text-brand-muted">Available services</h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {availableServices.map((service) => (
-                <li key={service} className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-primary">
-                  {service}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <h2 id={titleId} className="mt-2 text-2xl font-bold text-brand-primary">
+          {clinic.displayName}
+        </h2>
+        {focus ? <FocusTag name={focus.name} className="mt-4 self-start" /> : null}
+        {clinic.cardSummary ? <p className="mt-4 text-sm leading-6 text-brand-muted">{clinic.cardSummary}</p> : null}
+        {careOptions.length ? (
+          <p className="mt-3 text-sm leading-6 text-brand-text">
+            {careOptions.map((option) => consultationModeLabels[option.mode]).join(" · ")}
+          </p>
         ) : null}
-        <p className="mt-5 border-t border-brand-border pt-4 text-sm text-brand-muted">Location, contact details and opening hours are on the clinic’s page.</p>
-        <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
-          <Button href={`/clinics/${clinic.slug}`}>View Details</Button>
-          <Button href="/book-appointment" variant="outline">
-            Book Appointment
-          </Button>
+        <div className="mt-auto pt-6">
+          {/* The link's ::after covers the card, so the whole card opens the clinic page. It has no
+              hover lift: a transform on the link would shrink that covering area to the button. */}
+          <Link
+            href={`/clinics/${clinic.slug}`}
+            aria-label={`Explore ${clinic.displayName}`}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary bg-brand-primary px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.16em] text-brand-white transition-colors duration-200 after:absolute after:inset-0 after:z-10 group-hover:border-brand-primary-deep group-hover:bg-brand-primary-deep focus-visible:outline-none"
+          >
+            Explore Clinic
+            <ArrowRight aria-hidden="true" size={16} className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
+          </Link>
         </div>
       </div>
     </article>

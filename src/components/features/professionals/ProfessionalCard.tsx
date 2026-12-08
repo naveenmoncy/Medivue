@@ -3,6 +3,7 @@ import { BriefcaseMedical, Building2, Languages } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { consultationModeIcons, ProfessionalAvatar } from "@/components/features/professionals/ProfessionalAvatar";
 import type { ConsultationMode, Professional } from "@/lib/professionals/types";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 const MAX_SPECIALISATIONS = 3;
 
@@ -145,9 +146,9 @@ export function ProfessionalCard({ professional, headingLevel: Heading = "h3" }:
             View profile
           </Button>
           {acceptingAppointments ? (
-            <Button href="/book-appointment" variant="outline" className="flex-1 px-5" aria-label={`Book an appointment with ${name}`}>
+            <BookingTrigger variant="outline" className="flex-1 px-5" aria-label={`Book an appointment with ${name}`}>
               Book
-            </Button>
+            </BookingTrigger>
           ) : (
             <p className="flex min-h-12 flex-1 items-center justify-center rounded-full bg-brand-soft px-4 text-center text-xs font-semibold text-brand-muted">
               Not taking new bookings

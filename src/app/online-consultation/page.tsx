@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Clock3, Globe2, MessageCircle, ShieldCheck } from "lucide-react";
-import { ConsultationWizard } from "@/components/features/consultation/ConsultationWizard";
+import { BookingFormCard } from "@/components/features/booking/BookingPageForm";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 const journeySteps = [
   { title: "Select your consultation area", description: "Choose the healthcare area you would like to discuss." },
-  { title: "Submit your request", description: "Share your preferred date, contact details and a short enquiry." },
+  { title: "Submit your request", description: "Share the patient’s name, a phone number and anything the team should know." },
   { title: "Receive confirmation", description: "The Medivue team confirms suitability, availability and the consultation time with you." },
   { title: "Attend your consultation", description: "Join your consultation through the platform agreed with the team." },
 ];
@@ -31,14 +31,14 @@ const journeySteps = [
 const benefits = [
   { Icon: Globe2, title: "Convenience", description: "Explore whether a remote conversation could fit your circumstances." },
   { Icon: MessageCircle, title: "Professional guidance", description: "Discuss your questions with a healthcare professional if an online consultation is suitable." },
-  { Icon: Clock3, title: "Flexible preferences", description: "Share a date and time range that you would prefer Medivue to consider." },
+  { Icon: Clock3, title: "Flexible arrangements", description: "No calendar to work through: the team arranges a time with you when they call." },
   { Icon: ShieldCheck, title: "A considered first step", description: "Ask about care options without an initial journey, where remote guidance is appropriate." },
 ];
 
 const faqs = [
   { question: "What is an online consultation?", answer: "A remote conversation with a Medivue professional over a platform agreed in advance. It suits many first consultations and follow-ups; some assessments need an in-person visit." },
-  { question: "How do I request an online consultation?", answer: "Use the form on this page to tell us what you would like to discuss and when suits you, then call Medivue to confirm. Online requests are not yet connected to our scheduling desk." },
-  { question: "Can I choose my preferred time?", answer: "Yes. Share a preferred date and time range, and the team confirms the final slot with you." },
+  { question: "How do I request an online consultation?", answer: "Use the form on this page to tell us what you would like to discuss and how to reach you. The team contacts you to arrange a time. Online requests are not yet connected to our scheduling desk, so please call Medivue to confirm." },
+  { question: "Can I choose my preferred time?", answer: "Yes. When the team contacts you, they discuss the times that suit you and confirm the consultation." },
   { question: "Are all Medivue services available online?", answer: "Not every service suits a remote consultation. The team advises whether an online consultation is right for your needs or whether a clinic or home visit is better." },
   { question: "Is my request confirmed automatically?", answer: "No. Every consultation is confirmed by the Medivue team by phone." },
   { question: "Do I need to pay to request a consultation?", answer: "No payment is taken on this website. Any consultation charges are explained by the team when your appointment is confirmed." },
@@ -167,7 +167,12 @@ export default function OnlineConsultationPage() {
         </Container>
       </Section>
 
-      <ConsultationWizard />
+      <div id="request-form" className="relative isolate scroll-mt-28 overflow-hidden bg-brand-soft py-16 sm:py-20">
+        <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
+        <Container>
+          <BookingFormCard />
+        </Container>
+      </div>
 
       <Section tone="white">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">

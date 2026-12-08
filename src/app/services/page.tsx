@@ -15,6 +15,7 @@ import { clinicReference, clinicVisitText, hasMultipleClinics } from "@/data/cli
 import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
 import { reveal } from "@/lib/motion";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 export const metadata: Metadata = {
   title: "Our Healthcare Services | Medivue",
@@ -40,7 +41,7 @@ export default function ServicesPage() {
         secondaryImage={siteImages.guidedStrengthExercise}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button href="/book-appointment">Book an Appointment</Button>
+          <BookingTrigger>Book an Appointment</BookingTrigger>
           <Button href="/contact" variant="outline">
             Ask About a Programme
           </Button>

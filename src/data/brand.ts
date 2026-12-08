@@ -77,6 +77,109 @@ export const programmeGroups = {
   closingLine: "Recovery is not just about getting better. It is about getting back to life.",
 } as const;
 
+export type FocusAreaId = "orthopaedic" | "neurological" | "womens-health" | "fitness";
+
+interface FocusAreaImage {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
+export interface FocusArea {
+  id: FocusAreaId;
+  /** Official programme-family name: the card eyebrow and the clinic page heading. */
+  name: string;
+  /** Short label for the homepage banner links. */
+  shortLabel: string;
+  /** Storytelling heading on the homepage card; also the strapline on a clinic page. */
+  heading: string;
+  summary: string;
+  /** Plain labels, not links; they describe the area, not services confirmed at a clinic. */
+  labels: readonly string[];
+  /** Where "Explore this area" leads: the matching section of /services. */
+  href: string;
+  image: FocusAreaImage;
+  /** Used on a clinic page when this area is the clinic's primary focus. */
+  clinic: {
+    focusSentence: string;
+    /** Shown when the clinic has no confirmed programmes in this area yet. */
+    programmesFallback: string;
+    /** Optional wide photo for the clinic page; falls back to `image`. */
+    image?: FocusAreaImage;
+  };
+}
+
+// The four areas of care on the homepage. They summarise Medivue's programmes for visitors;
+// the six service categories on /services stay as they are.
+export const focusAreas: readonly FocusArea[] = [
+  {
+    id: "orthopaedic",
+    name: "Orthopaedic & Musculoskeletal Physiotherapy",
+    shortLabel: "Orthopaedic & MSK",
+    heading: "Move comfortably again.",
+    summary: "Support for joint, muscle and movement-related concerns, helping people work towards better mobility and everyday function.",
+    labels: ["Back & Neck", "Shoulder", "Knee & Leg", "Sports Rehabilitation"],
+    href: "/services#specialised-physiotherapy-rehabilitation",
+    image: siteImages.areaOrthopaedic,
+    clinic: {
+      focusSentence: "Orthopaedic and musculoskeletal care is this clinic’s main focus, alongside the other services available here.",
+      programmesFallback: "Ask the clinic which orthopaedic and musculoskeletal programmes are currently available.",
+    },
+  },
+  {
+    id: "neurological",
+    name: "Neurological Physiotherapy & Rehabilitation",
+    shortLabel: "Neurological Rehabilitation",
+    heading: "Every step towards independence.",
+    summary: "Rehabilitation focused on movement, balance, coordination and everyday functional independence.",
+    labels: ["Movement", "Balance", "Coordination", "Functional Independence"],
+    href: "/services#specialised-physiotherapy-rehabilitation",
+    image: siteImages.areaNeurological,
+    clinic: {
+      focusSentence: "Neurological rehabilitation is this clinic’s main focus, alongside the other services available here.",
+      programmesFallback: "Ask the clinic which neurological rehabilitation programmes are currently available.",
+    },
+  },
+  {
+    id: "womens-health",
+    name: "Women’s Health & Wellness",
+    shortLabel: "Women’s Health",
+    heading: "Every woman. Every stage. Every step.",
+    summary: "Personalised support across pelvic health, pregnancy, postnatal care and women’s wellbeing.",
+    labels: ["Pelvic Health", "Pregnancy & Postnatal", "PCOS & Metabolic Health", "Menopause & Healthy Ageing"],
+    href: "/services#womens-health-wellness",
+    image: siteImages.areaWomensHealth,
+    clinic: {
+      focusSentence: "Women’s health and wellbeing is this clinic’s main focus, alongside the other services available here.",
+      programmesFallback: "Ask the clinic which women’s health programmes are currently available.",
+      image: siteImages.womensWellnessPosture,
+    },
+  },
+  {
+    id: "fitness",
+    name: "Fitness, Strength & Conditioning",
+    shortLabel: "Fitness & Strength",
+    heading: "Build strength for everyday life.",
+    summary: "Develop strength, improve mobility and build sustainable fitness through guided programmes.",
+    labels: ["Strength & Conditioning", "Functional Fitness", "Mobility & Flexibility", "Weight Management"],
+    href: "/services#medical-weight-management-fitness",
+    image: siteImages.areaFitness,
+    clinic: {
+      focusSentence: "Fitness, strength and conditioning is this clinic’s main focus, alongside the other services available here.",
+      programmesFallback: "Ask the clinic which fitness and strength programmes are currently available.",
+    },
+  },
+];
+
+/** The anchor id of an area's homepage card, e.g. "area-womens-health". */
+export function focusAreaAnchor(id: FocusAreaId) {
+  return `area-${id}`;
+}
+
+export function getFocusArea(id: FocusAreaId) {
+  return focusAreas.find((area) => area.id === id);
+}
+
 // Patient-facing copy adapted from the Medivue Malayalam brochure (v4).
 export const brochureStories = {
   heading: "Pain is not something you have to live with.",

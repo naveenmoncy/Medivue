@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { MouseEventHandler, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "outline" | "accent" | "light" | "white";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "accent" | "light" | "white";
 
 interface ButtonCommonProps {
   children: ReactNode;
@@ -12,6 +12,7 @@ interface ButtonCommonProps {
 type ButtonLinkProps = ButtonCommonProps & {
   href: string;
   "aria-label"?: string;
+  "aria-haspopup"?: "dialog";
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 };
 
@@ -56,6 +57,7 @@ export function Button(props: ButtonProps) {
         href={props.href}
         className={className}
         aria-label={props["aria-label"]}
+        aria-haspopup={props["aria-haspopup"]}
         onClick={props.onClick}
       >
         {props.children}

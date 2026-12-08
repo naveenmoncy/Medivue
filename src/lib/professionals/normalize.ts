@@ -169,14 +169,15 @@ function readClinics(value: unknown): ProfessionalLink[] {
     const match = clinics.find((clinic) =>
       [clinic.slug, clinic.name, clinic.city, clinic.city.split(",")[0]].some((candidate) => candidate.trim().toLocaleLowerCase() === key),
     );
-    return match ? { name: match.name, slug: match.slug } : { name: humanize(name ?? key) };
+    return match ? { name: match.displayName, slug: match.slug } : { name: humanize(name ?? key) };
   });
   return dedupeLinks(links);
 }
 
+/** Drops repeats by slug where there is one, so two clinics sharing a display name both stay linked. */
 function dedupeLinks(links: (ProfessionalLink | undefined)[]): ProfessionalLink[] {
-  const names = unique(links.map((link) => link?.name));
-  return names.map((name) => links.find((link) => link?.name === name) as ProfessionalLink);
+  const keys = unique(links.map((link) => (link ? link.slug ?? link.name : undefined)));
+  return keys.map((key) => links.find((link) => link && (link.slug ?? link.name) === key) as ProfessionalLink);
 }
 
 function readModes(value: unknown): ConsultationMode[] {

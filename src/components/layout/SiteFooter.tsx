@@ -3,12 +3,16 @@ import { ArrowRight, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { MedivueLogo } from "@/components/layout/MedivueLogo";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 const socialLinks = [
   { label: "Instagram", href: siteConfig.social.instagram },
   { label: "Facebook", href: siteConfig.social.facebook },
   { label: "LinkedIn", href: siteConfig.social.linkedin },
 ].filter((link): link is { label: string; href: string } => Boolean(link.href));
+
+const footerLinkClassName =
+  "text-sm text-white/70 transition-colors hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary";
 
 function FooterLinkGroup({ title, links }: { title: string; links: readonly { label: string; href: string }[] }) {
   return (
@@ -17,12 +21,16 @@ function FooterLinkGroup({ title, links }: { title: string; links: readonly { la
       <ul className="space-y-2.5">
         {links.map((link, index) => (
           <li key={`${link.href}-${link.label}-${index}`}>
-            <Link
-              href={link.href}
-              className="text-sm text-white/70 transition-colors hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
-            >
-              {link.label}
-            </Link>
+            {/* The appointment link opens the same booking dialog as every other entry point. */}
+            {link.href === siteConfig.navigation.appointment.href ? (
+              <BookingTrigger appearance="link" className={footerLinkClassName}>
+                {link.label}
+              </BookingTrigger>
+            ) : (
+              <Link href={link.href} className={footerLinkClassName}>
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

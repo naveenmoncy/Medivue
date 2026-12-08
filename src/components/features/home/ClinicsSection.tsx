@@ -38,7 +38,7 @@ export function ClinicsSection() {
                 >
                   <IconTile Icon={Building2} size="sm" className="transition-colors group-hover:text-brand-bridge" />
                   <span className="flex-1">
-                    <span className="block font-heading text-base font-bold text-brand-primary transition-colors group-hover:text-brand-bridge">{clinic.name}</span>
+                    <span className="block font-heading text-base font-bold text-brand-primary transition-colors group-hover:text-brand-bridge">{clinic.displayName}</span>
                     <span className="block text-sm text-brand-muted">Location, contact details and services</span>
                   </span>
                   <ArrowRight aria-hidden="true" size={18} className="text-brand-secondary transition-transform group-hover:translate-x-1" />

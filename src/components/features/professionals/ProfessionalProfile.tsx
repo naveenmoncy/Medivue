@@ -27,6 +27,7 @@ import { Section } from "@/components/ui/Section";
 import { services } from "@/data/services";
 import { consultationModeLabels, type Professional } from "@/lib/professionals/types";
 import { reveal } from "@/lib/motion";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 interface ProfessionalProfileProps {
   professional: Professional;
@@ -111,7 +112,7 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
           </ul>
         ) : null}
         <div className="mt-7 flex flex-wrap gap-3">
-          {acceptingAppointments ? <Button href="/book-appointment">Book an appointment</Button> : null}
+          {acceptingAppointments ? <BookingTrigger>Book an appointment</BookingTrigger> : null}
           <Button href="/contact" variant="outline">
             Contact Medivue
           </Button>
@@ -257,7 +258,7 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
                     <Fact Icon={Building2} label={clinics.length === 1 ? "Clinic" : "Clinics"}>
                       <ul className="flex flex-wrap gap-x-3 gap-y-1">
                         {clinics.map((clinic) => (
-                          <li key={clinic.name}>
+                          <li key={clinic.slug ?? clinic.name}>
                             {clinic.slug ? (
                               <Link href={`/clinics/${clinic.slug}`} className="font-semibold text-brand-primary underline-offset-4 hover:underline">
                                 {clinic.name}
@@ -305,7 +306,7 @@ export function ProfessionalProfile({ professional }: ProfessionalProfileProps) 
                 </dl>
                 <div className="mt-5 flex flex-col gap-3 border-t border-brand-border pt-6">
                   {acceptingAppointments ? (
-                    <Button href="/book-appointment">Book an appointment</Button>
+                    <BookingTrigger>Book an appointment</BookingTrigger>
                   ) : (
                     <p className="rounded-md bg-brand-soft p-3 text-center text-sm font-semibold text-brand-muted">Not taking new bookings at present</p>
                   )}

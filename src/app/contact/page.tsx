@@ -11,6 +11,7 @@ import { siteConfig } from "@/config/site";
 import { clinicLocation, clinics, phoneHref } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
 import { siteImages } from "@/data/images";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 export const metadata: Metadata = {
   title: "Contact Us | Medivue",
@@ -123,9 +124,9 @@ export default function ContactPage() {
               <p className="mt-4 text-sm leading-6 text-brand-white/80">
                 Contact {siteConfig.managedBy} about service information, appointment requests or clinic visits.
               </p>
-              <Button href="/book-appointment" variant="secondary" className="mt-6">
+              <BookingTrigger variant="secondary" className="mt-6">
                 Request an Appointment
-              </Button>
+              </BookingTrigger>
             </aside>
             <ContactForm />
           </div>
@@ -137,9 +138,9 @@ export default function ContactPage() {
         title="Book an appointment"
         description="Request a clinic visit or a home visit, and Medivue will confirm the details with you directly."
       >
-        <Button href="/book-appointment" variant="secondary">
+        <BookingTrigger variant="secondary">
           Book an Appointment
-        </Button>
+        </BookingTrigger>
         <Button href="/clinics" variant="light">
           Our Clinics
         </Button>

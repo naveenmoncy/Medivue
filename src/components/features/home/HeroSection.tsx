@@ -1,14 +1,12 @@
-import { Building2, House, MonitorSmartphone } from "lucide-react";
+import { ArrowDown, Building2, House, MonitorSmartphone } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
-import { brandMessaging, brochureStories } from "@/data/brand";
+import { brandMessaging, focusAreaAnchor, focusAreas } from "@/data/brand";
 import { siteImages } from "@/data/images";
 import { enterDelay } from "@/lib/motion";
-
-const disciplineLines = ["Physiotherapy · Rehabilitation", "Women’s Health · Fitness"];
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 const careModes = [
   { label: "Clinic-based care", Icon: Building2 },
@@ -43,20 +41,29 @@ export function HeroSection() {
                 </span>
               </span>
             </h1>
-            <p style={enterDelay(180)} className="mv-enter mt-6 font-heading text-sm font-semibold leading-6 text-brand-text sm:text-base">
-              {disciplineLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </p>
+            {/* Plain in-page anchors (not next/link) so the browser updates :target for the card highlight. */}
+            <nav aria-label="Areas of care" style={enterDelay(180)} className="mv-enter mt-6">
+              <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                {focusAreas.map((area) => (
+                  <li key={area.id}>
+                    <a
+                      href={`#${focusAreaAnchor(area.id)}`}
+                      className="group relative flex h-full min-h-[3.25rem] items-center justify-between gap-1.5 overflow-hidden rounded-[var(--mv-radius)] border border-brand-primary/30 bg-brand-white py-2 pl-3.5 pr-2 font-heading text-[0.78rem] font-semibold leading-tight text-brand-primary transition-colors before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-brand-secondary hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                    >
+                      <span>{area.shortLabel}</span>
+                      <ArrowDown aria-hidden="true" size={14} className="shrink-0 transition-transform group-hover:translate-y-0.5 motion-reduce:transform-none" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <p style={enterDelay(260)} className="mv-enter mt-5 max-w-xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">
               {brandMessaging.introduction}
             </p>
             <div style={enterDelay(340)} className="mv-enter mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <Button href="/book-appointment" className="w-full sm:w-auto">
+              <BookingTrigger className="w-full sm:w-auto">
                 Book an Appointment
-              </Button>
+              </BookingTrigger>
               <Button href="/online-consultation" variant="outline" className="w-full sm:w-auto">
                 Online Consultation
               </Button>
@@ -111,23 +118,6 @@ export function HeroSection() {
           </div>
         </div>
       </section>
-
-      <nav aria-label="Common reasons to visit Medivue" className="border-b border-brand-border bg-brand-white">
-        <Container>
-          <ul className="grid grid-cols-2 divide-brand-border md:grid-cols-4 md:divide-x">
-            {brochureStories.entryPoints.map((item) => (
-              <li key={item.label} className="border-b border-brand-border md:border-b-0">
-                <Link
-                  href={item.href}
-                  className="flex min-h-16 items-center justify-center px-3 py-3 text-center font-heading text-[0.72rem] font-bold uppercase tracking-[0.14em] text-brand-primary transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </nav>
     </>
   );
 }

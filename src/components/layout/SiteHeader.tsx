@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { brandMessaging } from "@/data/brand";
-import { Button } from "@/components/ui/Button";
+import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 import { MedivueLogo } from "@/components/layout/MedivueLogo";
 import { servicePillars } from "@/data/brand";
 import { services } from "@/data/services";
@@ -117,10 +117,12 @@ function MobileDrawer({
   pathname,
   onClose,
   closeButtonRef,
+  menuButtonRef,
 }: {
   pathname: string;
   onClose: () => void;
   closeButtonRef: RefObject<HTMLButtonElement | null>;
+  menuButtonRef: RefObject<HTMLButtonElement | null>;
 }) {
   return (
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
@@ -175,9 +177,10 @@ function MobileDrawer({
           </ul>
         </nav>
         <div className="space-y-3 border-t border-brand-border px-5 py-5">
-          <Button href={siteConfig.navigation.appointment.href} variant="secondary" className="w-full" onClick={onClose}>
+          {/* The drawer closes as the booking dialog opens; focus then returns to the menu button. */}
+          <BookingTrigger variant="secondary" className="w-full" onOpen={onClose} returnFocusRef={menuButtonRef}>
             {siteConfig.navigation.appointment.label}
-          </Button>
+          </BookingTrigger>
           <div className="pt-2 text-center">
             <span aria-hidden="true" className="mx-auto mb-2.5 block h-[3px] w-8 rounded-full bg-brand-secondary" />
             <p className="font-heading text-[0.62rem] font-semibold uppercase leading-5 tracking-[0.22em] text-brand-primary">
@@ -200,6 +203,7 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Only drives the header shadow, which never changes layout.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -229,23 +233,23 @@ export function SiteHeader() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  // From sm the header sticks at minus the tagline bar's height (h-9), so the bar scrolls away with the page
+  // and the navigation row pins to the top. The header's height never changes, so nothing below it moves.
   return (
     <header
-      className={`no-print sticky top-0 z-40 bg-brand-white/95 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-[0_16px_40px_-28px_color-mix(in_srgb,var(--color-primary)_55%,transparent)]" : "shadow-[0_1px_0_var(--color-border)]"}`}
+      className={`no-print sticky top-0 z-40 bg-brand-white/95 sm:-top-9 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-[0_16px_40px_-28px_color-mix(in_srgb,var(--color-primary)_55%,transparent)]" : "shadow-[0_1px_0_var(--color-border)]"}`}
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-white focus:px-4 focus:py-2 focus:text-brand-primary"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 sm:focus:top-13 focus:rounded-lg focus:bg-brand-white focus:px-4 focus:py-2 focus:text-brand-primary"
       >
         Skip to content
       </a>
 
       {/* Brand tagline bar: the tagline centred between hairlines that fade towards the edges, each closed
           by a short Citrus Green slant from the logo's diagonal. Too long for phones, so it starts at sm;
-          the mobile menu carries the tagline instead. */}
-      <div
-        className={`hidden overflow-hidden bg-[linear-gradient(90deg,var(--color-primary-deep),var(--color-primary)_22%,var(--color-primary)_78%,var(--color-primary-deep))] text-brand-white transition-[max-height,opacity] duration-300 sm:block ${scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"}`}
-      >
+          the mobile menu carries the tagline instead. Its h-9 must match the header's sm:-top-9. */}
+      <div className="hidden bg-[linear-gradient(90deg,var(--color-primary-deep),var(--color-primary)_22%,var(--color-primary)_78%,var(--color-primary-deep))] text-brand-white sm:block">
         <div className="mx-auto flex h-9 w-full max-w-7xl items-center gap-4 px-4 sm:px-6 lg:gap-5 lg:px-8">
           <span aria-hidden="true" className="h-px min-w-6 flex-1 bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--color-white)_32%,transparent))]" />
           <span aria-hidden="true" className="h-3.5 w-[3px] shrink-0 -skew-x-[18deg] bg-brand-secondary" />
@@ -278,16 +282,16 @@ export function SiteHeader() {
 
         <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-10">
           <WithPathname>{(pathname) => <DesktopNav pathname={pathname} />}</WithPathname>
-          <Button href={siteConfig.navigation.appointment.href} variant="secondary" className="lg:max-xl:px-4 lg:max-xl:tracking-[0.12em]">
+          <BookingTrigger variant="secondary" className="lg:max-xl:px-4 lg:max-xl:tracking-[0.12em]">
             {siteConfig.navigation.appointment.label}
-          </Button>
+          </BookingTrigger>
         </nav>
 
         {/* Below lg the links live in the menu; Book Appointment stays in view beside it from sm up. */}
         <div className="flex items-center gap-3 lg:hidden">
-          <Button href={siteConfig.navigation.appointment.href} variant="secondary" className="max-sm:hidden">
+          <BookingTrigger variant="secondary" className="max-sm:hidden">
             {siteConfig.navigation.appointment.label}
-          </Button>
+          </BookingTrigger>
           <button
             ref={menuButtonRef}
             type="button"
@@ -304,7 +308,7 @@ export function SiteHeader() {
 
       {menuOpen
         ? createPortal(
-            <WithPathname>{(pathname) => <MobileDrawer pathname={pathname} onClose={closeMenu} closeButtonRef={closeButtonRef} />}</WithPathname>,
+            <WithPathname>{(pathname) => <MobileDrawer pathname={pathname} onClose={closeMenu} closeButtonRef={closeButtonRef} menuButtonRef={menuButtonRef} />}</WithPathname>,
             document.body,
           )
         : null}
