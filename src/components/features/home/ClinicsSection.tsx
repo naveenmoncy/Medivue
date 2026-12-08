@@ -6,7 +6,7 @@ import { IconTile } from "@/components/ui/IconTile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SlantedMedia } from "@/components/ui/SlantedMedia";
 import { siteConfig } from "@/config/site";
-import { clinicCities, clinics } from "@/data/clinics";
+import { clinicCityList, clinics, hasMultipleClinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
 import { reveal } from "@/lib/motion";
 
@@ -23,8 +23,12 @@ export function ClinicsSection() {
             level="h2"
             align="left"
             subtitle="Our Clinics"
-            title="Find a Medivue clinic near you"
-            description={`Medivue Physiotherapy clinics in ${clinicCities.join(", ")}, with the same personalised, multidisciplinary care at each.`}
+            title={hasMultipleClinics ? "Find a Medivue clinic near you" : "Visit a Medivue clinic"}
+            description={
+              hasMultipleClinics
+                ? `Medivue Physiotherapy clinics in ${clinicCityList}, with the same personalised, multidisciplinary care at each.`
+                : `Personalised, multidisciplinary physiotherapy and rehabilitation at Medivue Physiotherapy in ${clinicCityList}.`
+            }
           />
           <ul className="mt-8 divide-y divide-brand-border border-y border-brand-border">
             {clinics.map((clinic, index) => (
@@ -45,7 +49,7 @@ export function ClinicsSection() {
           </ul>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Button href="/clinics" variant="outline">
-              All Clinics
+              {hasMultipleClinics ? "All Clinics" : "Clinic Information"}
             </Button>
             <Button href="/clinics#homecare-availability" variant="accent">
               Check Home Visit Availability

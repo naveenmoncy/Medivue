@@ -10,7 +10,7 @@ import { brandMessaging } from "@/data/brand";
 import { Button } from "@/components/ui/Button";
 import { MedivueLogo } from "@/components/layout/MedivueLogo";
 import { servicePillars } from "@/data/brand";
-import { clinicCities } from "@/data/clinics";
+import { clinicLocationLine } from "@/data/clinics";
 import { services } from "@/data/services";
 
 const navLinks = siteConfig.navigation.links;
@@ -185,7 +185,7 @@ function MobileDrawer({
           </a>
           <Link href="/clinics" onClick={onClose} className="flex items-center justify-center gap-1.5 text-xs text-brand-muted transition-colors hover:text-brand-primary">
             <MapPin aria-hidden="true" size={13} className="text-brand-secondary" />
-            Clinics in {clinicCities.join(" · ")}
+            {clinicLocationLine}
           </Link>
         </div>
       </div>
@@ -248,7 +248,7 @@ export function SiteHeader() {
               className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
             >
               <MapPin aria-hidden="true" size={14} className="text-brand-secondary" />
-              Clinics in {clinicCities.join(" · ")}
+              {clinicLocationLine}
             </Link>
             <a
               href={siteConfig.phoneHref}

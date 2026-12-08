@@ -8,7 +8,7 @@ import { IconTile } from "@/components/ui/IconTile";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
-import { clinicCities } from "@/data/clinics";
+import { clinicLocationLine, clinicReference, hasMultipleClinics } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
 import { siteImages } from "@/data/images";
 
@@ -89,14 +89,14 @@ export default function ContactPage() {
             ))}
             <li {...reveal("up", channels.length)} className="mv-card mv-card-soft mv-card-hover flex flex-col p-6 pt-8">
               <IconTile Icon={Building2} tone="primary" />
-              <h2 className="mt-5 text-xl font-bold text-brand-primary">Visit a clinic</h2>
+              <h2 className="mt-5 text-xl font-bold text-brand-primary">{hasMultipleClinics ? "Visit a clinic" : "Visit the clinic"}</h2>
               <p className="mt-2 font-semibold text-brand-text">{siteConfig.company}</p>
               <p className="mt-1 flex items-start gap-2 text-sm text-brand-muted">
                 <MapPin aria-hidden="true" className="mt-0.5 shrink-0 text-brand-secondary" size={17} />
-                Clinics in {clinicCities.join(", ")}
+                {clinicLocationLine}
               </p>
               <p className="mt-3 flex-1 text-sm leading-6 text-brand-muted">
-                Call ahead to confirm opening hours and the services available at the clinic nearest you.
+                Call ahead to confirm opening hours and the services available at {clinicReference}.
               </p>
               <Button href="/clinics" variant="outline" className="mt-5 self-start">
                 Clinic Information
@@ -110,7 +110,7 @@ export default function ContactPage() {
               <p className="mv-eyebrow text-brand-secondary">Company information</p>
               <h2 className="mt-3 text-2xl font-bold leading-snug text-brand-white">We’re ready to help you find the right next step.</h2>
               <p className="mt-4 text-sm leading-6 text-brand-white/80">
-                Contact {siteConfig.managedBy} about service information, appointment requests, or any of our clinics.
+                Contact {siteConfig.managedBy} about service information, appointment requests or clinic visits.
               </p>
               <Button href="/book-appointment" variant="secondary" className="mt-6">
                 Request an Appointment

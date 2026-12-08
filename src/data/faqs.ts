@@ -1,3 +1,5 @@
+import { clinicCityList, clinicReference, clinics, hasMultipleClinics } from "@/data/clinics";
+
 export interface FAQItem {
   question: string;
   answer: string;
@@ -14,7 +16,7 @@ export const faqCategories: FAQCategory[] = [
     questions: [
       {
         question: "What is Medivue?",
-        answer: "Medivue International Rehab Centre Pvt. Ltd. is a Kerala-based physiotherapy and rehabilitation group. Its Medivue Physiotherapy clinics bring together physiotherapy, rehabilitation, women’s health and fitness programmes under one personalised, multidisciplinary approach.",
+        answer: "Medivue International Rehab Centre Pvt. Ltd. is a Kerala-based physiotherapy and rehabilitation group. Medivue Physiotherapy brings together physiotherapy, rehabilitation, women’s health and fitness programmes under one personalised, multidisciplinary approach.",
       },
       {
         question: "How do I know which service is right for me?",
@@ -30,8 +32,8 @@ export const faqCategories: FAQCategory[] = [
         answer: "Physiotherapy, occupational therapy, speech and language therapy, nutrition and dietetics, home nursing and elder care, alongside programmes in women’s health and wellness, medical weight management and fitness, specialised rehabilitation and lifestyle rehabilitation.",
       },
       {
-        question: "Are all services available at every clinic?",
-        answer: "Programmes vary by clinic. Contact the clinic nearest you to confirm which services are offered there.",
+        question: hasMultipleClinics ? "Are all services available at every clinic?" : "Are all services available at the clinic?",
+        answer: `${hasMultipleClinics ? "Programmes vary by clinic. " : ""}Contact ${clinicReference} to confirm which services are offered there.`,
       },
     ],
   },
@@ -39,8 +41,10 @@ export const faqCategories: FAQCategory[] = [
     title: "Homecare and Clinics",
     questions: [
       {
-        question: "Where are the Medivue clinics?",
-        answer: "Medivue Physiotherapy clinics are in Trivandrum, Varkala and Pallikkal, Kerala. See Our Clinics for each clinic’s details.",
+        question: hasMultipleClinics ? "Where are the Medivue clinics?" : "Where is the Medivue clinic?",
+        answer: hasMultipleClinics
+          ? `Medivue Physiotherapy clinics are in ${clinicCityList}. See Our Clinics for each clinic’s details.`
+          : `${clinics[0]?.name ?? "Medivue Physiotherapy"} is in ${clinics[0]?.city ?? clinicCityList}. See Our Clinics for its details.`,
       },
       {
         question: "Can I request a home visit?",

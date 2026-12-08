@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MarkedText } from "@/components/ui/MarkedText";
 import { siteConfig } from "@/config/site";
-import { clinicCities } from "@/data/clinics";
+import { clinicLocationLine } from "@/data/clinics";
 
 interface CtaBandProps {
   eyebrow?: string;
@@ -65,7 +65,7 @@ export function CtaBand({
                   {siteConfig.phone}
                 </a>
                 <p className="mv-eyebrow mt-3 text-brand-white/90">{siteConfig.company}</p>
-                <p className="mt-2 text-xs leading-5 text-brand-white/70">Clinics in {clinicCities.join(" · ")}</p>
+                <p className="mt-2 text-xs leading-5 text-brand-white/70">{clinicLocationLine}</p>
               </div>
             </div>
           ) : null}

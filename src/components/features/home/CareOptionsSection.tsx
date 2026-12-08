@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { IconTile } from "@/components/ui/IconTile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { clinicVisitText, hasMultipleClinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
 import { reveal } from "@/lib/motion";
 
@@ -19,10 +20,9 @@ const careOptions = [
   },
   {
     title: "Clinic-Based Care",
-    description:
-      "Visit a Medivue Physiotherapy clinic in Trivandrum, Varkala or Pallikkal.",
+    description: clinicVisitText,
     href: "/clinics",
-    linkLabel: "Find Our Clinics",
+    linkLabel: hasMultipleClinics ? "Find Our Clinics" : "Visit Our Clinic",
     Icon: Building2,
     image: siteImages.clinic,
   },

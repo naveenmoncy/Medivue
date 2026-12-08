@@ -16,7 +16,7 @@ export const sampleProfessionalRecords: Record<string, unknown>[] = [
     specialisations: ["Back and neck pain", "Post-surgical rehabilitation", "Sports injuries", "Joint replacement rehabilitation", "Posture correction"],
     conditionsTreated: ["Low back pain", "Frozen shoulder", "Knee osteoarthritis", "Ligament injuries", "Recovery after fracture"],
     services: ["physiotherapy"],
-    clinics: ["trivandrum", "varkala"],
+    clinics: ["pallikkal"],
     consultationModes: ["clinic", "home", "online"],
     languages: ["English", "Malayalam", "Hindi"],
     availability: "Monday to Saturday, 9 am to 5 pm",

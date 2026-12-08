@@ -13,7 +13,7 @@ import { SlantedMedia } from "@/components/ui/SlantedMedia";
 import { siteConfig } from "@/config/site";
 import { programmeGroups } from "@/data/brand";
 import { siteImages } from "@/data/images";
-import { clinicCities } from "@/data/clinics";
+import { clinicCities, clinicReference, clinicVisitText, hasMultipleClinics } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
@@ -27,14 +27,14 @@ const positioningLines = aboutContent.positioning
   .filter(Boolean);
 
 const careSettings: { title: string; text: string; href: string; Icon: LucideIcon }[] = [
-  { title: "Clinic-based care", text: `Visit a Medivue Physiotherapy clinic in ${clinicCities.join(", ")}.`, href: "/clinics", Icon: Building2 },
+  { title: "Clinic-based care", text: clinicVisitText, href: "/clinics", Icon: Building2 },
   { title: "Home-based care", text: "Selected services at home, where available.", href: "/clinics#homecare-availability", Icon: House },
   { title: "Online consultation", text: "Remote guidance, where it is suitable.", href: "/online-consultation", Icon: MonitorSmartphone },
 ];
 
 const facts: { label: string; value: string; href?: string; Icon: LucideIcon }[] = [
   { label: "Company", value: siteConfig.company, Icon: Building2 },
-  { label: "Clinics", value: clinicCities.join(" · "), href: "/clinics", Icon: MapPin },
+  { label: hasMultipleClinics ? "Clinics" : "Clinic", value: clinicCities.join(" · "), href: "/clinics", Icon: MapPin },
   { label: "Phone", value: siteConfig.phone, href: siteConfig.phoneHref, Icon: Phone },
   { label: "Managed by", value: siteConfig.managedBy, Icon: ShieldCheck },
 ];
@@ -147,8 +147,8 @@ export default function AboutPage() {
               level="h2"
               align="left"
               subtitle="Medivue at a glance"
-              title="One group, three clinics"
-              description="Medivue Physiotherapy clinics share one approach and one team behind them. Contact the clinic nearest you to confirm the services available."
+              title="One group, one approach"
+              description={`${hasMultipleClinics ? "Medivue Physiotherapy clinics share" : "Medivue Physiotherapy shares"} one approach and one team behind every programme. Contact ${clinicReference} to confirm the services available.`}
             />
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {facts.map(({ label, value, href, Icon }, index) => (

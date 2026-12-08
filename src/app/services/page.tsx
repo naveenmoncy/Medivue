@@ -11,6 +11,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brandMessaging, programmeGroups, servicePillars } from "@/data/brand";
+import { clinicReference, clinicVisitText, hasMultipleClinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
 import { reveal } from "@/lib/motion";
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const careSettings: { title: string; text: string; href: string; linkLabel: string; Icon: LucideIcon }[] = [
-  { title: "Clinic-based care", text: "Visit a Medivue Physiotherapy clinic in Trivandrum, Varkala or Pallikkal.", href: "/clinics", linkLabel: "Our clinics", Icon: Building2 },
+  { title: "Clinic-based care", text: clinicVisitText, href: "/clinics", linkLabel: hasMultipleClinics ? "Our clinics" : "Our clinic", Icon: Building2 },
   { title: "Home-based care", text: "Selected services may be available at home. Availability varies by service and area.", href: "/clinics#homecare-availability", linkLabel: "Check homecare availability", Icon: House },
   { title: "Online consultation", text: "Remote guidance for enquiries where a first conversation can happen online.", href: "/online-consultation", linkLabel: "Online consultation", Icon: MonitorSmartphone },
 ];
@@ -52,7 +53,7 @@ export default function ServicesPage() {
             level="h2"
             subtitle="Our Programmes"
             title="Four pillars of care"
-            description="Four programme areas, one personalised approach. Contact Medivue to discuss programme details and availability at your nearest clinic."
+            description={`Four programme areas, one personalised approach. Contact Medivue to discuss programme details and availability at ${clinicReference}.`}
           />
           <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
             {servicePillars.map((pillar, index) => (

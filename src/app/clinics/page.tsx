@@ -6,9 +6,12 @@ import { Button } from "@/components/ui/Button";
 import { IconTile } from "@/components/ui/IconTile";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { clinics } from "@/data/clinics";
+import { clinicCityList, clinicReference, clinics, hasMultipleClinics } from "@/data/clinics";
 import { siteImages } from "@/data/images";
 import { PageHero } from "@/components/ui/PageHero";
+
+/** Search and service filters only help once there are several clinics to choose between. */
+const MIN_CLINICS_FOR_FILTERS = 4;
 
 export const metadata: Metadata = {
   title: "Our Clinics | Medivue Healthcare & Wellness",
@@ -22,7 +25,7 @@ export default function ClinicsPage() {
       <PageHero
         eyebrow="Our Clinics"
         title="Find a Medivue Clinic"
-        description="Medivue Physiotherapy clinics in Trivandrum, Varkala and Pallikkal. Contact the clinic nearest you to confirm services and timings."
+        description={`${hasMultipleClinics ? `Medivue Physiotherapy clinics in ${clinicCityList}` : `Medivue Physiotherapy in ${clinics[0]?.city ?? clinicCityList}`}. Contact ${clinicReference} to confirm services and timings.`}
         image={{ ...siteImages.clinicLegTreatment, caption: "Illustrative stock photos; not photographs of a Medivue clinic." }}
         secondaryImage={siteImages.orthopaedicRehabilitation}
       />
@@ -33,12 +36,12 @@ export default function ClinicsPage() {
           <SectionHeading
             level="h2"
             subtitle="Clinic Directory"
-            title="Explore our locations"
-            description="Choose the clinic nearest you. Call ahead to confirm services and opening hours."
+            title={hasMultipleClinics ? "Explore our locations" : "Visit our clinic"}
+            description={`${hasMultipleClinics ? "Choose the clinic nearest you. " : ""}Call ahead to confirm services and opening hours.`}
           />
           {clinics.length ? (
             <div className="mt-10">
-              <ClinicDirectory clinics={clinics} />
+              <ClinicDirectory clinics={clinics} filters={clinics.length >= MIN_CLINICS_FOR_FILTERS} />
             </div>
           ) : (
             <div className="mx-auto mt-10 max-w-3xl mv-card mv-card-soft px-6 py-10 text-center sm:py-12">
