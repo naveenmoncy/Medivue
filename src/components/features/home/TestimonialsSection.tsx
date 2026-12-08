@@ -2,6 +2,7 @@ import { MessageSquareQuote } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { testimonials } from "@/data/homepage";
+import { reveal } from "@/lib/motion";
 
 export function TestimonialsSection() {
   return (
@@ -24,7 +25,7 @@ export function TestimonialsSection() {
             ))}
           </div>
         ) : (
-          <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border-2 border-dashed border-brand-border bg-brand-soft px-6 py-10 text-center">
+          <div {...reveal("up", 1)} className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-4 rounded-3xl border-2 border-dashed border-brand-border bg-brand-soft px-6 py-10 text-center">
             <span className="grid size-12 place-items-center rounded-full bg-brand-primary text-brand-white">
               <MessageSquareQuote aria-hidden="true" size={23} />
             </span>

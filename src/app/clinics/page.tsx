@@ -21,8 +21,8 @@ export default function ClinicsPage() {
       <PageHero
         eyebrow="Our Clinics"
         title="Find a Medivue Clinic"
-        description="Visit Medivue Physiotherapy in Pallikkal, Kerala. Contact Medivue to confirm service availability."
-        image={{ src: siteImages.clinic.src, alt: siteImages.clinic.alt, caption: "Illustrative stock photo; not a photograph of Medivue’s Pallikkal clinic." }}
+        description="Medivue Physiotherapy clinics in Trivandrum, Varkala and Pallikkal. Contact the clinic nearest you to confirm services and timings."
+        image={{ src: siteImages.clinic.src, alt: siteImages.clinic.alt, caption: "Illustrative stock photo; not a photograph of a Medivue clinic." }}
       />
 
       <section id="clinic-directory" className="scroll-mt-24 bg-brand-white py-14 sm:py-16 lg:py-20">
@@ -31,7 +31,7 @@ export default function ClinicsPage() {
             level="h2"
             subtitle="Clinic Directory"
             title="Explore our locations"
-            description="Our verified clinic location and contact details are listed below."
+            description="Choose the clinic nearest you. Call ahead to confirm services and opening hours."
           />
           {clinics.length ? (
             <div className="mt-10">

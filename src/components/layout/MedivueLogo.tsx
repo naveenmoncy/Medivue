@@ -8,7 +8,7 @@ export function MedivueLogo({ className = "" }: { className?: string }) {
       alt="Medivue Physiotherapy"
       width={974}
       height={680}
-      priority
+      preload
       className={`h-auto w-20 object-contain sm:w-24 ${className}`}
     />
   );

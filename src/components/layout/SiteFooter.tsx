@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { MedivueLogo } from "@/components/layout/MedivueLogo";
+import { clinicCities } from "@/data/clinics";
 
 const socialLinks = [
   { label: "Instagram", href: siteConfig.social.instagram },
@@ -69,7 +70,7 @@ export function SiteFooter() {
           <section aria-label="Contact information">
             <h2 className="mv-eyebrow mb-5 text-[0.72rem] text-brand-secondary">Contact</h2>
             <ul className="space-y-3">
-              <li><Link href="/clinics" className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><MapPin aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.clinicName}<br />{siteConfig.location}</span></Link></li>
+              <li><Link href="/clinics" className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><MapPin aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.company}<br />Clinics in {clinicCities.join(", ")}</span></Link></li>
               <li><a href={siteConfig.phoneHref} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Phone aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span>{siteConfig.phone}</span></a></li>
               {siteConfig.contact.email ? <li><a href={`mailto:${siteConfig.contact.email}`} className="flex items-start gap-2.5 text-sm text-white/70 transition-colors hover:text-brand-white"><Mail aria-hidden="true" className="mt-0.5 shrink-0" size={16} /><span className="break-all">{siteConfig.contact.email}</span></a></li> : null}
               {siteConfig.contact.whatsappUrl ? <li><a href={siteConfig.contact.whatsappUrl} target="_blank" rel="noreferrer" className="text-sm text-white/70 transition-colors hover:text-brand-white">WhatsApp</a></li> : null}

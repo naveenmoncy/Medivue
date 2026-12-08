@@ -22,7 +22,7 @@ export const servicePillars = [
     title: "Women’s Health & Wellness",
     image: siteImages.womensHealth.src,
     alt: siteImages.womensHealth.alt,
-    description: "",
+    description: "Every woman, every stage, every step: specialist programmes for metabolic health, pelvic health, pregnancy, postnatal recovery and healthy ageing.",
     programs: ["PCOS & Metabolic Health", "Pelvic Health & Rehabilitation", "Pregnancy & Postnatal Care", "Menopause & Healthy Ageing"],
   },
   {
@@ -30,7 +30,7 @@ export const servicePillars = [
     title: "Medical Weight Management & Fitness",
     image: siteImages.nutrition.src,
     alt: siteImages.nutrition.alt,
-    description: "",
+    description: "Structured, medically guided programmes for sustainable weight loss, strength, mobility and lifelong fitness.",
     programs: ["Medical Weight Management & Fitness", "Sustainable Weight Loss & Management", "Personalised Fitness Programmes", "Strength & Conditioning", "Functional Fitness", "Mobility & Flexibility"],
   },
   {
@@ -38,7 +38,7 @@ export const servicePillars = [
     title: "Specialised Physiotherapy & Rehabilitation",
     image: siteImages.sportsRehabilitation.src,
     alt: siteImages.sportsRehabilitation.alt,
-    description: "",
+    description: "Neurological, orthopaedic and sports physiotherapy that restores movement, confidence and performance.",
     programs: ["Neurological Physiotherapy & Rehabilitation", "Sports Physiotherapy & Performance Rehabilitation", "Orthopaedic & Musculoskeletal Physiotherapy"],
   },
   {
@@ -75,4 +75,44 @@ export const programmeGroups = {
     ],
   },
   closingLine: "Recovery is not just about getting better. It is about getting back to life.",
+} as const;
+
+// Patient-facing copy adapted from the Medivue Malayalam brochure (v4).
+export const brochureStories = {
+  heading: "Pain is not something you have to live with.",
+  coverLine: "A day without pain.",
+  question: "Is this your story?",
+  intro:
+    "Work, home, children, everyone else’s needs, and somewhere in between a pain you have learned to ignore. Back pain, leg cramps, a stiff shoulder: none of it is simply “age”, and none of it has to stay.",
+  stories: [
+    { title: "First thing in the morning", description: "A sharp heel pain the moment your foot touches the floor, and a back that takes time to straighten." },
+    { title: "After a long day in the kitchen", description: "Legs that ache from standing, and a lower back that feels as if it might give way." },
+    { title: "Reaching, lifting, combing your hair", description: "An arm that will not lift fully, and a shoulder pain that creeps up into the neck." },
+    { title: "Lying down at night", description: "Legs that ache so much that sleep will not come, and still you tell yourself it will pass." },
+  ],
+  quote: "“It’s nothing, it will pass.” How long have you been saying that?",
+  closingTitle: "What we want you to know",
+  closing: "You do not have to keep enduring it. There is help, and Medivue is with you every step of the way.",
+  cta: "Don’t put it off any longer.",
+  concernsTitle: "Whatever the pain, there is a way forward.",
+  concernsStrapline: "For women, for men, for every age.",
+  concernsLead: "Do any of these sound familiar?",
+  concerns: [
+    "Neck pain, headaches",
+    "Back pain, pain radiating into the leg",
+    "Knee pain, difficulty climbing stairs",
+    "Heel pain",
+    "Shoulder pain, difficulty lifting the arm",
+    "Leg cramps, leg pain",
+    "Numbness in the hands or legs",
+    "Weight gain, tiredness",
+  ],
+  footerLine: "Because your health matters that much.",
+  oneCall: "Just one phone call:",
+  entryPoints: [
+    { label: "Women’s Health", href: "/services#womens-health-wellness" },
+    { label: "Neck, Back & Shoulder Pain", href: "/services#specialised-physiotherapy-rehabilitation" },
+    { label: "Knee & Leg Pain", href: "/services#specialised-physiotherapy-rehabilitation" },
+    { label: "Weight Loss & Fitness", href: "/services#medical-weight-management-fitness" },
+  ],
 } as const;

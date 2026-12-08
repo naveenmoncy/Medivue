@@ -29,62 +29,62 @@ type ServiceDetails = Omit<HealthcareService, "slug" | "name" | "href">;
 // Customer-facing clinical copy is an editable draft and needs Medivue review before publication.
 const serviceDetails: Record<(typeof serviceLinks)[number]["label"], ServiceDetails> = {
   Physiotherapy: {
-    description: "Movement-focused care and support for everyday mobility.",
+    description: "Hands-on, movement-led care to relieve pain, restore mobility and rebuild everyday strength.",
     overview:
-      "Physiotherapy is a healthcare service focused on movement, mobility, and physical function.",
+      "Physiotherapy at Medivue begins with a thorough assessment of how you move and what is holding you back. Your physiotherapist then builds a personalised programme of manual therapy, guided exercise and education, reviewed as you progress, so that recovery leads to lasting independence rather than temporary relief.",
     whoMayBenefit:
-      "People who want to explore movement-focused support for everyday activities may wish to discuss this service with a healthcare professional.",
-    careTopics: ["Movement and mobility", "Physical activity in daily life"],
+      "Anyone living with pain, stiffness or reduced mobility: after an injury or surgery, with a long-term condition, or simply because everyday movement has become harder than it should be.",
+    careTopics: ["Back, neck and shoulder pain", "Knee, hip and heel pain", "Recovery after injury or surgery", "Posture, balance and mobility"],
     Icon: Activity,
     clinicalReviewRequired: true,
   },
   "Occupational Therapy": {
-    description: "Support for daily activities, routines, and participation.",
+    description: "Practical support to regain the daily activities that matter to you, at home, at work and in the community.",
     overview:
-      "Occupational therapy focuses on participation in everyday activities, routines, and roles.",
+      "Occupational therapy focuses on participation: dressing, cooking, working, caring for others and enjoying life. Your therapist works with you to rebuild skills, adapt tasks and surroundings, and restore confidence in the routines that make up your day.",
     whoMayBenefit:
-      "People exploring support with everyday activities and routines may wish to learn more about occupational therapy.",
-    careTopics: ["Daily activities and routines", "Participation at home and in the community"],
+      "People recovering from illness, injury or neurological conditions, older adults who want to stay independent at home, and anyone finding everyday tasks difficult.",
+    careTopics: ["Daily living skills and routines", "Hand and upper-limb function", "Home safety and adaptations", "Returning to work and community life"],
     Icon: Accessibility,
     clinicalReviewRequired: true,
   },
   "Speech and Language Therapy": {
-    description: "Care focused on communication and speech needs.",
+    description: "Specialist care for speech, language, communication and swallowing.",
     overview:
-      "Speech and language therapy focuses on speech, language, and communication needs.",
+      "Speech and language therapy helps children and adults communicate with confidence and eat and drink safely. Following assessment, your therapist designs individual sessions and home practice around your goals, working closely with families and carers.",
     whoMayBenefit:
-      "People who want to explore support with speech, language, or communication may wish to discuss this service.",
-    careTopics: ["Speech and language", "Everyday communication"],
+      "Children with speech or language delays, adults recovering from stroke or neurological conditions, and anyone experiencing voice, fluency or swallowing difficulties.",
+    careTopics: ["Speech clarity and language development", "Communication after stroke or injury", "Voice and fluency", "Swallowing difficulties"],
     Icon: MessageCircle,
     clinicalReviewRequired: true,
   },
   "Nutrition and Dietetics": {
-    description: "Nutrition guidance and dietetic support for individual needs.",
+    description: "Evidence-based nutrition guidance that supports recovery, fitness and long-term health.",
     overview:
-      "Nutrition and dietetics is a service focused on food, nutrition, and dietary support.",
+      "Nutrition is part of every Medivue programme, from medical weight management to recovery after injury. Our dietetic guidance turns goals into realistic eating plans that fit your routine, your culture and your tastes, reviewed alongside your physical progress.",
     whoMayBenefit:
-      "People with questions about food, nutrition, or dietary support may wish to learn more about this service.",
-    careTopics: ["Food and nutrition", "Dietary questions and guidance"],
+      "People managing weight, metabolic health or PCOS, athletes and active adults, and anyone whose recovery would benefit from better nutrition.",
+    careTopics: ["Medical weight management", "Metabolic health and PCOS", "Nutrition for recovery and performance", "Healthy ageing and bone health"],
     Icon: Apple,
     clinicalReviewRequired: true,
   },
   "Home Nursing": {
-    description: "Nursing support in the home, where this service is available.",
+    description: "Professional nursing support in the comfort of your home, where available.",
     overview:
-      "Home nursing refers to nursing support provided in a home setting, where the service is available.",
+      "Home nursing brings skilled, compassionate care to people who are more comfortable, or safer, at home. Visits are planned around your needs and coordinated with your physiotherapy or rehabilitation programme, so care continues seamlessly between clinic and home.",
     whoMayBenefit:
-      "People exploring nursing support at home may contact Medivue to discuss their needs and confirm availability.",
-    careTopics: ["Nursing support at home", "Care needs in a home setting"],
+      "People recovering after hospital discharge or surgery, older adults who need regular support, and families caring for a loved one at home.",
+    careTopics: ["Post-operative and post-hospital care", "Medication and wound-care support", "Mobility and daily care at home", "Support for family carers"],
     Icon: House,
     clinicalReviewRequired: true,
   },
   "Elder Care": {
-    description: "Care and support options for older adults and their families.",
+    description: "Compassionate care and rehabilitation that keeps older adults active, safe and independent.",
     overview:
-      "Elder care describes care and support options for older adults and the people involved in their care.",
+      "Elder care at Medivue combines physiotherapy, healthy-ageing programmes and practical support to help older adults keep doing what they love. We focus on strength, balance, mobility and confidence, and involve families in every step of the plan.",
     whoMayBenefit:
-      "Older adults and their families may wish to explore what support options are available through Medivue.",
-    careTopics: ["Support needs of older adults", "Care considerations for families"],
+      "Older adults who want to stay mobile and independent, those recovering from falls, surgery or illness, and families looking for trusted support.",
+    careTopics: ["Strength, balance and fall prevention", "Mobility and pain management", "Recovery after illness or surgery", "Support for families and carers"],
     Icon: HeartHandshake,
     clinicalReviewRequired: true,
   },

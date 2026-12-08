@@ -15,22 +15,22 @@ export interface CareStep {
 export const careSteps: CareStep[] = [
   {
     title: "Explore services",
-    description: "Review the service categories and learn what each includes.",
+    description: "Browse our programmes and services to see what each includes.",
     Icon: Search,
   },
   {
     title: "Choose your care",
-    description: "Explore home-based and clinic-based options, where available.",
+    description: "Choose a clinic visit, a home visit or an online consultation.",
     Icon: HeartPulse,
   },
   {
-    title: "Make an appointment request",
-    description: "Visit the appointment page to learn about the next steps.",
+    title: "Request an appointment",
+    description: "Call us or send a request with your preferred date and time.",
     Icon: CalendarDays,
   },
   {
     title: "Receive care",
-    description: "Connect with Medivue about the service and care option you selected.",
+    description: "The Medivue team confirms by phone, and your care begins.",
     Icon: ArrowRight,
   },
 ];

@@ -9,6 +9,7 @@ import { ProgrammesSection } from "@/components/features/home/ProgrammesSection"
 import { OnlineConsultationSection } from "@/components/features/home/OnlineConsultationSection";
 import { ProfessionalsSection } from "@/components/features/home/ProfessionalsSection";
 import { ServicesSection } from "@/components/features/home/ServicesSection";
+import { StoriesSection } from "@/components/features/home/StoriesSection";
 import { TestimonialsSection } from "@/components/features/home/TestimonialsSection";
 
 export default function HomePage() {
@@ -16,6 +17,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <AboutSection />
+      <StoriesSection />
       <ProgrammesSection />
       <BrandApproachSection />
       <ServicesSection />

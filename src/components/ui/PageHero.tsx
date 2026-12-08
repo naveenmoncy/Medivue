@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { Building2, ChevronRight, House, MonitorSmartphone, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
+import { siteConfig } from "@/config/site";
+import { enterDelay } from "@/lib/motion";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -15,51 +17,89 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-// Shared light banner for inner pages: white-smoke field, faint diagonal strokes,
-// green rule, spaced-caps eyebrow and a slanted photo frame.
+const careModes = [
+  { label: "Clinic-based care", Icon: Building2 },
+  { label: "Home-based care", Icon: House },
+  { label: "Online consultation", Icon: MonitorSmartphone },
+];
+
+// Inner-page banner after the invitation: white-smoke field with faint diagonal strokes,
+// green rule, spaced-caps eyebrow, a slanted photo with a parallel green stroke, and the
+// green-edged diagonal blue band along the bottom.
 export function PageHero({ eyebrow, title, description, crumb, parent, image, children }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-brand-soft">
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="absolute -right-24 -top-24 -z-10 size-[28rem] rounded-full bg-brand-secondary/10 blur-3xl" />
-      <Container className={`grid items-center gap-10 py-12 sm:py-16 ${image ? "lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-20" : "lg:py-20"}`}>
-        <div className="max-w-3xl">
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-brand-muted">
-              <li><Link href="/" className="hover:text-brand-primary">Home</Link></li>
+      <Container className={`grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:pb-16 lg:pt-16 ${image ? "lg:grid-cols-[1.1fr_0.9fr] lg:gap-16" : ""}`}>
+        <div className="mv-enter max-w-3xl">
+          <nav aria-label="Breadcrumb" className="mb-7">
+            <ol className="mv-eyebrow flex flex-wrap items-center gap-1.5 text-[0.62rem] text-brand-muted">
+              <li>
+                <Link href="/" className="transition-colors hover:text-brand-primary">
+                  Home
+                </Link>
+              </li>
               {parent ? (
                 <li className="inline-flex items-center gap-1.5">
-                  <ChevronRight aria-hidden="true" size={13} />
-                  <Link href={parent.href} className="hover:text-brand-primary">{parent.label}</Link>
+                  <ChevronRight aria-hidden="true" size={12} />
+                  <Link href={parent.href} className="transition-colors hover:text-brand-primary">
+                    {parent.label}
+                  </Link>
                 </li>
               ) : null}
               <li className="inline-flex items-center gap-1.5 text-brand-primary" aria-current="page">
-                <ChevronRight aria-hidden="true" size={13} className="text-brand-muted" />
+                <ChevronRight aria-hidden="true" size={12} className="text-brand-muted" />
                 {crumb ?? eyebrow}
               </li>
             </ol>
           </nav>
           <span aria-hidden="true" className="mv-rule mb-5" />
           <p className="mv-eyebrow mb-3 text-brand-primary">{eyebrow}</p>
-          <h1 className="text-4xl font-bold leading-[1.1] text-brand-primary sm:text-5xl">{title}</h1>
+          <h1 className="text-[2.25rem] font-bold leading-[1.08] text-brand-primary sm:text-5xl lg:text-[3.25rem]">{title}</h1>
           {description ? (
-            <p className="mt-5 max-w-2xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">{description}</p>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">{description}</p>
           ) : null}
           {children ? <div className="mt-8">{children}</div> : null}
         </div>
         {image ? (
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] mv-slant-edge">
-              <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover" style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined} />
+          <div style={enterDelay(180)} className="mv-enter relative lg:pl-6">
+            <div className="relative aspect-[4/3] overflow-hidden mv-slant">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                preload
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+                style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
+              />
             </div>
-            <span aria-hidden="true" className="mv-stroke -bottom-5 left-[8%] h-24" />
-            {image.caption ? <p className="mt-2 text-right text-xs text-brand-muted">{image.caption}</p> : null}
+            <span aria-hidden="true" className="mv-stroke -top-4 left-[calc(16%-1.1rem)] h-[52%]" />
+            {image.caption ? <p className="mt-3 text-right text-xs text-brand-muted">{image.caption}</p> : null}
           </div>
         ) : null}
       </Container>
-      <div aria-hidden="true" className="flex h-1.5">
-        <span className="w-2/3 bg-brand-primary" />
-        <span className="w-1/3 bg-brand-secondary" />
+
+      <div className="mv-band">
+        <div className="mv-band-diagonal bg-brand-primary pt-14 text-brand-white lg:pt-20">
+          <Container className="flex flex-col gap-3 pb-5 sm:flex-row sm:items-center sm:justify-between">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Ways to receive care">
+              {careModes.map(({ label, Icon }) => (
+                <li key={label} className="inline-flex items-center gap-2 text-sm text-brand-white/90">
+                  <Icon aria-hidden="true" size={16} className="text-brand-secondary" />
+                  {label}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={siteConfig.phoneHref}
+              className="inline-flex items-center gap-2 font-heading text-base font-bold tracking-[0.06em] text-brand-white transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+            >
+              <Phone aria-hidden="true" size={16} className="text-brand-secondary" />
+              {siteConfig.phone}
+            </a>
+          </Container>
+        </div>
       </div>
     </section>
   );

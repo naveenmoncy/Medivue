@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { careSteps } from "@/data/homepage";
+import { reveal } from "@/lib/motion";
 
 export function HowItWorksSection() {
   return (
@@ -11,15 +12,15 @@ export function HowItWorksSection() {
           level="h2"
           subtitle="Getting Started"
           title="Getting Started Is Simple"
-          description="A few clear steps can help you explore your options and learn what comes next."
+          description="Four simple steps from your first call to your first session."
         />
         <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
           <span aria-hidden="true" className="absolute left-[12%] right-[12%] top-8 hidden h-0.5 bg-brand-border xl:block" />
           {careSteps.map(({ title, description, Icon }, index) => (
-            <li key={title} className="relative text-center">
+            <li key={title} {...reveal("up", index)} className="relative text-center">
               <span className="relative mx-auto grid size-16 place-items-center rounded-full bg-brand-primary text-brand-white ring-8 ring-brand-white">
                 <Icon aria-hidden="true" size={24} strokeWidth={1.7} />
-                <span className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-brand-secondary pt-0.5 font-heading text-xs font-bold text-brand-text">
+                <span className="absolute -right-2 -top-2 grid size-7 place-items-center rounded-full bg-brand-secondary font-heading text-xs font-bold text-brand-text">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </span>

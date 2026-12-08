@@ -1,11 +1,11 @@
 const links = {
   home: { label: "Home", href: "/" },
-  about: { label: "About Us", href: "/about" },
+  about: { label: "About", href: "/about" },
   services: { label: "Services", href: "/services" },
-  clinics: { label: "Our Clinics", href: "/clinics" },
-  professionals: { label: "Our Professionals", href: "/professionals" },
+  clinics: { label: "Clinics", href: "/clinics" },
+  professionals: { label: "Professionals", href: "/professionals" },
   consultation: { label: "Online Consultation", href: "/online-consultation" },
-  contact: { label: "Contact Us", href: "/contact" },
+  contact: { label: "Contact", href: "/contact" },
   resources: { label: "Health and Wellness Resources", href: "/resources" },
   appointment: { label: "Book Appointment", href: "/book-appointment" },
   faqs: { label: "FAQs", href: "/faqs" },
@@ -22,19 +22,14 @@ export const serviceLinks = [
   { label: "Elder Care", href: "/services/elder-care" },
 ] as const;
 
+// The website speaks for the company; individual clinics live in src/data/clinics.ts.
 export const siteConfig = {
   name: "Medivue",
+  company: "Medivue International Rehab Centre",
   description: "Your Partner in Recovery. Your Partner in Life.",
   phone: "+91 77365 00313",
   phoneHref: "tel:+917736500313",
-  location: "Pallikkal, Kerala, India",
-  clinicName: "Medivue Physiotherapy – Pallikkal",
   managedBy: "Medivue International Rehab Centre Pvt. Ltd., India",
-  // Inauguration notice from the printed invitation. Set to null after the event.
-  announcement: {
-    label: "Grand opening",
-    text: "Inauguration of Medivue Physiotherapy · Thursday 10 December 2026, 10:30 AM · Pallickal, Kerala · All are welcome",
-  } as { label: string; text: string } | null,
   contact: {
     email: null as string | null,
     whatsappUrl: null as string | null,

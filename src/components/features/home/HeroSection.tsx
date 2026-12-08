@@ -1,144 +1,138 @@
-import { ArrowRight, Building2, CalendarDays, Dumbbell, HeartPulse, House, MonitorSmartphone, Sparkles } from "lucide-react";
+import { Building2, House, MonitorSmartphone, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/config/site";
-import { brandMessaging } from "@/data/brand";
+import { brandMessaging, brochureStories } from "@/data/brand";
 import { siteImages } from "@/data/images";
+import { enterDelay } from "@/lib/motion";
 
-const quickLinks = [
-  { title: "Physiotherapy & Rehabilitation", text: "Neuro, orthopaedic and sports care", href: "/services", Icon: HeartPulse },
-  { title: "Women’s Health & Wellness", text: "Every woman. Every stage. Every step.", href: "/services", Icon: Sparkles },
-  { title: "Weight Management & Fitness", text: "Strength, mobility and lifestyle", href: "/services", Icon: Dumbbell },
-  { title: "Book an Appointment", text: "Clinic or home visit request", href: "/book-appointment", Icon: CalendarDays, accent: true },
-];
+const disciplineLines = ["Physiotherapy · Rehabilitation", "Women’s Health · Fitness"];
 
 const careModes = [
-  { label: "Clinic", Icon: Building2 },
-  { label: "Home", Icon: House },
-  { label: "Online", Icon: MonitorSmartphone },
+  { label: "Clinic-based care", Icon: Building2 },
+  { label: "Home-based care", Icon: House },
+  { label: "Online consultation", Icon: MonitorSmartphone },
 ];
 
+// Homepage banner after the printed collateral: headline and sub-lines on the left, two slanted
+// photo panels with a parallel green stroke on the right, and the green-edged blue band below.
 export function HeroSection() {
-  const announcement = siteConfig.announcement;
-
   return (
-    <section className="relative isolate overflow-hidden bg-brand-white">
-      <div aria-hidden="true" className="absolute inset-0 -z-20 bg-gradient-to-br from-brand-white via-brand-white to-brand-soft" />
-      <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="absolute -right-40 top-10 -z-10 size-[36rem] rounded-full bg-brand-secondary/12 blur-3xl" />
+    <>
+      <section className="relative isolate overflow-hidden bg-brand-white">
+        <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
 
-      {announcement ? (
-        <div className="border-b border-brand-border bg-brand-secondary-soft/60">
-          <Container className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2.5 text-center text-sm text-brand-text">
-            <span className="rounded-full bg-brand-secondary px-3 pb-0.5 pt-1 font-heading text-[0.68rem] font-bold uppercase tracking-[0.18em]">
-              {announcement.label}
-            </span>
-            <span>{announcement.text}</span>
-          </Container>
-        </div>
-      ) : null}
-
-      <Container className="grid items-center gap-14 pb-36 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-40 lg:pt-16">
-        <div className="relative z-10">
-          <p className="mv-eyebrow mb-5 flex items-center gap-3 text-brand-primary">
-            <span aria-hidden="true" className="mv-rule w-10" />
-            Physiotherapy · Rehabilitation
-          </p>
-          <h1 className="text-[2.4rem] font-bold leading-[1.1] text-brand-primary sm:text-[3.2rem] lg:text-[2.75rem] xl:text-[3.15rem]">
-            <span className="block">Restoring movement.</span>
-            <span className="block">Rebuilding strength.</span>
-            <span className="block">
-              Empowering{" "}
-              <span className="bg-[linear-gradient(transparent_62%,color-mix(in_srgb,var(--color-secondary)_45%,transparent)_62%)] [box-decoration-break:clone]">
-                independence.
-              </span>
-            </span>
-          </h1>
-          <p className="mt-7 max-w-xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">
-            {brandMessaging.introduction}
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Button href="/book-appointment" className="w-full sm:w-auto">
-              Book an Appointment
-            </Button>
-            <a
-              href={siteConfig.phoneHref}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 font-heading text-base font-bold tracking-[0.06em] text-brand-primary transition-colors hover:text-brand-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+        <Container className="grid items-center gap-14 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-40 lg:pt-16">
+          <div className="relative z-10">
+            <span aria-hidden="true" className="mv-rule mv-enter mb-5" />
+            <p style={enterDelay(40)} className="mv-eyebrow mv-enter mb-4 text-[0.62rem] text-brand-primary sm:text-xs">
+              {siteConfig.company}
+            </p>
+            <h1
+              style={enterDelay(100)}
+              className="mv-enter text-[1.8rem] font-bold leading-[1.1] text-brand-primary sm:text-[2.9rem] lg:text-[2.6rem] xl:text-[3.4rem]"
             >
-              <span className="grid size-9 place-items-center rounded-full bg-brand-secondary-soft text-brand-primary">
-                <ArrowRight aria-hidden="true" size={16} className="-rotate-45" />
+              <span className="block">Restoring movement.</span>
+              <span className="block">Rebuilding strength.</span>
+              <span className="block">
+                Empowering{" "}
+                <span className="relative isolate whitespace-nowrap after:absolute after:inset-x-[-0.06em] after:bottom-[0.08em] after:-z-10 after:h-[0.4em] after:-skew-x-12 after:rounded-sm after:bg-brand-secondary/45">
+                  independence.
+                </span>
               </span>
-              Call {siteConfig.phone}
-            </a>
+            </h1>
+            <p style={enterDelay(180)} className="mv-enter mt-6 font-heading text-sm font-semibold leading-6 text-brand-text sm:text-base">
+              {disciplineLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
+            <p style={enterDelay(260)} className="mv-enter mt-5 max-w-xl text-base leading-7 text-brand-muted sm:text-lg sm:leading-8">
+              {brandMessaging.introduction}
+            </p>
+            <div style={enterDelay(340)} className="mv-enter mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button href="/book-appointment" className="w-full sm:w-auto">
+                Book an Appointment
+              </Button>
+              <Button href="/online-consultation" variant="outline" className="w-full sm:w-auto">
+                Online Consultation
+              </Button>
+            </div>
+            <p style={enterDelay(420)} className="mv-enter mt-8">
+              <span className="mv-pill">{brandMessaging.secondaryTagline}</span>
+            </p>
           </div>
-          <ul className="mt-9 flex flex-wrap items-center gap-2" aria-label="Ways to receive care">
-            <li className="mr-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-muted">Care at</li>
-            {careModes.map(({ label, Icon }) => (
-              <li key={label} className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-white px-3 py-1.5 text-sm font-semibold text-brand-primary">
-                <Icon aria-hidden="true" size={15} className="text-brand-secondary" />
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
 
-        <div className="relative mx-auto aspect-[1/1] w-full max-w-[36rem] lg:aspect-[11/10]">
-          <div className="absolute inset-y-[4%] right-0 w-[82%] overflow-hidden rounded-[2.5rem] mv-slant-edge">
-            <Image
-              src={siteImages.brandScrubsRehab.src}
-              alt={siteImages.brandScrubsRehab.alt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 82vw, 40vw"
-              className="object-cover object-[62%_center]"
-            />
-          </div>
-          <div className="absolute bottom-0 left-0 w-[42%] overflow-hidden rounded-3xl border-[6px] border-brand-white shadow-xl">
-            <div className="relative aspect-[4/5]">
+          {/* Panels and stroke lean at the shared slant, so their edges stay parallel. Phones get one wide
+              panel in a 4:3 field; from sm the second panel joins; from lg the field is square beside the text. */}
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-[28rem] lg:aspect-square lg:max-w-none">
+            <div style={enterDelay(160)} className="mv-enter mv-slant absolute left-0 top-[7%] hidden h-[80%] w-[56%] overflow-hidden sm:block">
               <Image
                 src={siteImages.brandWellnessStretch.src}
                 alt={siteImages.brandWellnessStretch.alt}
                 fill
-                sizes="(max-width: 1024px) 40vw, 18vw"
-                className="object-cover object-[30%_center]"
+                preload
+                sizes="(max-width: 1024px) 60vw, 30vw"
+                className="object-cover object-[38%_center]"
               />
             </div>
+            <div style={enterDelay(300)} className="mv-enter mv-slant absolute inset-y-0 right-0 w-[75%] overflow-hidden sm:w-[55%] lg:w-[60%]">
+              <Image
+                src={siteImages.brandHealthyAgeing.src}
+                alt={siteImages.brandHealthyAgeing.alt}
+                fill
+                preload
+                sizes="(max-width: 1024px) 60vw, 30vw"
+                className="object-cover object-[62%_center]"
+              />
+            </div>
+            <span aria-hidden="true" style={enterDelay(440)} className="mv-stroke mv-enter left-[30%] top-[10%] h-[50%] sm:left-[6%] sm:top-[14%] sm:h-[42%] lg:left-[10%] lg:h-[46%]" />
+            <p className="absolute -bottom-7 right-0 text-xs text-brand-muted">Illustrative brand visuals</p>
           </div>
-          <span aria-hidden="true" className="mv-stroke -top-2 left-[22%] h-28" />
-          <div className="absolute right-3 top-[9%] rounded-2xl bg-brand-white/95 px-4 py-3 shadow-lg backdrop-blur sm:right-6">
-            <p className="mv-eyebrow text-[0.62rem] text-brand-muted">Our promise</p>
-            <p className="mt-1 max-w-[13rem] font-heading text-sm font-bold leading-snug text-brand-primary">
-              {brandMessaging.secondaryTagline}
-            </p>
-          </div>
-          <p className="absolute -bottom-7 right-0 text-xs text-brand-muted">Illustrative brand visuals</p>
-        </div>
-      </Container>
+        </Container>
 
-      <div className="relative z-10 -mt-24 pb-14 lg:-mt-28">
+        <div className="mv-band lg:absolute lg:inset-x-0 lg:bottom-0">
+          <div className="mv-band-diagonal bg-brand-primary pt-16 text-brand-white lg:pt-24">
+            <Container className="flex flex-col gap-4 pb-6 sm:flex-row sm:items-center sm:justify-between">
+              <ul className="flex flex-wrap gap-x-7 gap-y-2" aria-label="Ways to receive care">
+                {careModes.map(({ label, Icon }) => (
+                  <li key={label} className="inline-flex items-center gap-2 text-sm text-brand-white/90">
+                    <Icon aria-hidden="true" size={17} className="text-brand-secondary" />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={siteConfig.phoneHref}
+                className="inline-flex items-center gap-2 font-heading text-lg font-bold tracking-[0.08em] text-brand-white transition-colors hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+              >
+                <Phone aria-hidden="true" size={18} className="text-brand-secondary" />
+                {siteConfig.phone}
+              </a>
+            </Container>
+          </div>
+        </div>
+      </section>
+
+      <nav aria-label="Common reasons to visit Medivue" className="border-b border-brand-border bg-brand-white">
         <Container>
-          <ul className="grid gap-3 rounded-[1.75rem] bg-brand-white p-3 shadow-[0_18px_50px_-20px_color-mix(in_srgb,var(--color-primary)_35%,transparent)] ring-1 ring-brand-border sm:grid-cols-2 lg:grid-cols-4">
-            {quickLinks.map(({ title, text, href, Icon, accent }) => (
-              <li key={title}>
+          <ul className="grid grid-cols-2 divide-brand-border md:grid-cols-4 md:divide-x">
+            {brochureStories.entryPoints.map((item) => (
+              <li key={item.label} className="border-b border-brand-border md:border-b-0">
                 <Link
-                  href={href}
-                  className={`group flex h-full items-start gap-4 rounded-2xl p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${accent ? "bg-brand-primary text-brand-white hover:bg-brand-primary-deep" : "hover:bg-brand-soft"}`}
+                  href={item.href}
+                  className="flex min-h-16 items-center justify-center px-3 py-3 text-center font-heading text-[0.72rem] font-bold uppercase tracking-[0.14em] text-brand-primary transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary"
                 >
-                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${accent ? "bg-brand-secondary text-brand-text" : "bg-brand-primary-soft text-brand-primary"}`}>
-                    <Icon aria-hidden="true" size={21} strokeWidth={1.8} />
-                  </span>
-                  <span>
-                    <span className={`block font-heading text-base font-bold leading-snug ${accent ? "text-brand-white" : "text-brand-primary"}`}>{title}</span>
-                    <span className={`mt-1 block text-sm ${accent ? "text-brand-white/80" : "text-brand-muted"}`}>{text}</span>
-                  </span>
+                  {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </Container>
-      </div>
-    </section>
+      </nav>
+    </>
   );
 }

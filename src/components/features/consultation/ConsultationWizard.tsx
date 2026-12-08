@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Check, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { MedivueLogo } from "@/components/layout/MedivueLogo";
+import { CheckboxField, fieldClassName, FormField } from "@/components/ui/Field";
+import { Notice } from "@/components/ui/Notice";
+import { Stepper } from "@/components/ui/Stepper";
+import { SummaryList, SummaryRow } from "@/components/ui/SummaryList";
+import { siteConfig } from "@/config/site";
 import { consultationAreaGroups, consultationSteps } from "@/data/consultation";
 
 interface ConsultationDetails {
@@ -33,44 +39,23 @@ const initialDetails: ConsultationDetails = {
   patientMobile: "",
 };
 
+const previewNotice = "Share only the contact details we need to call you back. Please do not include medical history or sensitive health information here.";
+
 function localDateString() {
   const now = new Date();
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
-function FormField({ label, children, htmlFor }: { label: string; children: ReactNode; htmlFor: string }) {
+function StepHeader({ step, title, children }: { step: number; title: string; children?: ReactNode }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-2 block text-sm font-semibold text-brand-text">{label}</label>
+      <p className="mv-eyebrow text-[0.68rem] text-brand-primary">
+        Step {step} of {consultationSteps.length}
+      </p>
+      <h3 className="mt-2 text-2xl font-bold text-brand-primary">{title}</h3>
       {children}
     </div>
   );
-}
-
-const inputClassName = "min-h-12 w-full rounded-xl border border-brand-border bg-brand-white px-4 text-brand-text outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20";
-
-function ConsultationProgress({ step }: { step: number }) {
-  return (
-    <ol className="grid grid-cols-4 gap-2" aria-label="Consultation request progress">
-      {consultationSteps.map((label, index) => {
-        const number = index + 1;
-        const current = step === number;
-        const complete = step > number;
-        return (
-          <li key={label} aria-current={current ? "step" : undefined} className="min-w-0 text-center">
-            <span className={`mx-auto grid size-8 place-items-center rounded-full text-xs font-bold ${current || complete ? "bg-brand-primary text-brand-white" : "bg-brand-border text-brand-muted"}`}>
-              {complete ? <Check aria-hidden="true" size={16} /> : number}
-            </span>
-            <span className={`mt-2 hidden text-xs sm:block ${current ? "font-semibold text-brand-primary" : "text-brand-muted"}`}>{label}</span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-function SummaryRow({ label, value }: { label: string; value: string }) {
-  return <div className="grid gap-1 border-b border-brand-border py-3 sm:grid-cols-[10rem_1fr]"><dt className="text-sm text-brand-muted">{label}</dt><dd className="break-words text-sm font-medium text-brand-text">{value || "Not provided"}</dd></div>;
 }
 
 export function ConsultationWizard() {
@@ -107,46 +92,66 @@ export function ConsultationWizard() {
   const area = consultationAreaGroups.flatMap((group) => group.areas).find((item) => item.id === details.areaId);
   const patientName = details.bookingForSomeoneElse ? details.patientName : details.contactName;
 
+  const requestRows = (
+    <>
+      <SummaryRow label="Consultation area" value={area?.name} />
+      <SummaryRow label="Enquiry message" value={details.message} />
+      <SummaryRow label="Preferred date" value={details.date} />
+      <SummaryRow label="Preferred time" value={details.timeRange} />
+    </>
+  );
+
+  const contactRows = (
+    <>
+      <SummaryRow label="Patient name" value={patientName} />
+      {details.bookingForSomeoneElse ? <><SummaryRow label="Booking person" value={details.contactName} /><SummaryRow label="Relationship" value={details.relationship} /></> : null}
+      <SummaryRow label="Mobile number" value={details.contactMobile} />
+      <SummaryRow label="Email address" value={details.contactEmail} />
+      {details.bookingForSomeoneElse && details.patientMobile ? <SummaryRow label="Patient contact" value={details.patientMobile} /> : null}
+    </>
+  );
+
   if (referenceId) {
     return (
-      <section className="booking-page bg-brand-soft py-10 sm:py-14" aria-labelledby="consultation-confirmation-title">
+      <section className="booking-page relative isolate overflow-hidden bg-brand-soft py-12 sm:py-16" aria-labelledby="consultation-confirmation-title">
+        <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="booking-print-document rounded-3xl border border-brand-border bg-brand-white p-6 brand-shadow sm:p-10">
-            <header className="border-b border-brand-border pb-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand-primary">Online Consultation Request Preview</p>
-              <h2 id="consultation-confirmation-title" className="mt-2 text-3xl font-bold text-brand-primary">Demonstration request created</h2>
-              <p className="mt-5 inline-flex rounded-full bg-brand-secondary/30 px-4 py-2 text-xs font-bold tracking-wide text-brand-text">DEMONSTRATION ONLY — NOT SUBMITTED</p>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-brand-muted">Demonstration reference ID</p>
-              <p className="mt-1 break-all font-mono text-base font-semibold text-brand-text sm:text-lg">{referenceId}</p>
+          <div className="booking-print-document rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border brand-shadow sm:p-10">
+            <header className="flex flex-col gap-6 border-b border-brand-border pb-6 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <MedivueLogo className="w-24" />
+                <p className="mv-eyebrow mt-5 text-brand-primary">Online consultation request</p>
+                <h2 id="consultation-confirmation-title" className="mt-2 text-3xl font-bold text-brand-primary">Your request summary</h2>
+              </div>
+              <div className="sm:text-right">
+                <span className="mv-pill">Not sent yet · Call to confirm</span>
+                <p className="mv-eyebrow mt-4 text-[0.62rem] text-brand-muted">Request reference</p>
+                <p className="mt-1 break-all font-mono text-lg font-semibold text-brand-text">{referenceId}</p>
+              </div>
             </header>
-            <div className="mt-6 grid gap-x-10 sm:grid-cols-2">
+            <div className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
               <section aria-labelledby="consultation-summary-heading">
-                <h3 id="consultation-summary-heading" className="text-lg font-bold text-brand-primary">Request details</h3>
-                <dl className="mt-2">
-                  <SummaryRow label="Consultation area" value={area?.name ?? ""} />
-                  <SummaryRow label="Enquiry message" value={details.message} />
-                  <SummaryRow label="Preferred date" value={details.date} />
-                  <SummaryRow label="Preferred time" value={details.timeRange} />
-                </dl>
+                <h3 id="consultation-summary-heading" className="font-heading text-base font-bold text-brand-primary">Request details</h3>
+                <SummaryList className="mt-2">{requestRows}</SummaryList>
               </section>
-              <section aria-labelledby="consultation-contact-heading" className="mt-6 sm:mt-0">
-                <h3 id="consultation-contact-heading" className="text-lg font-bold text-brand-primary">People and contact</h3>
-                <dl className="mt-2">
-                  <SummaryRow label="Patient name" value={patientName} />
-                  {details.bookingForSomeoneElse ? <><SummaryRow label="Booking person" value={details.contactName} /><SummaryRow label="Relationship" value={details.relationship} /></> : null}
-                  <SummaryRow label="Mobile number" value={details.contactMobile} />
-                  <SummaryRow label="Email address" value={details.contactEmail} />
-                  {details.bookingForSomeoneElse && details.patientMobile ? <SummaryRow label="Patient contact" value={details.patientMobile} /> : null}
-                </dl>
+              <section aria-labelledby="consultation-contact-heading">
+                <h3 id="consultation-contact-heading" className="font-heading text-base font-bold text-brand-primary">People and contact</h3>
+                <SummaryList className="mt-2">{contactRows}</SummaryList>
               </section>
             </div>
-            <p className="mt-7 rounded-2xl border border-brand-secondary bg-brand-soft p-5 text-sm leading-6 text-brand-text">
-              This is a demonstration request generated by the website preview. Your details have not been submitted to Medivue, and no consultation has been scheduled or confirmed.
-            </p>
+            <Notice className="mt-7">
+              This summary has not been sent to Medivue yet. To arrange your consultation, call {siteConfig.phone} and quote the reference above. The team confirms suitability and a time with you.
+            </Notice>
             <div className="no-print mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button onClick={() => window.print()}><Printer aria-hidden="true" className="mr-2" size={17} />Print / Save as PDF</Button>
-              <Button variant="outline" onClick={startAgain}>Start another preview</Button>
+              <Button onClick={() => window.print()}>
+                <Printer aria-hidden="true" size={17} />
+                Print / Save as PDF
+              </Button>
+              <Button variant="outline" onClick={startAgain}>Start a new request</Button>
             </div>
+            <p className="mt-7 border-t border-brand-border pt-4 text-xs leading-5 text-brand-muted">
+              {siteConfig.name} · {siteConfig.phone} · Managed by {siteConfig.managedBy}
+            </p>
           </div>
           <p className="no-print mt-5 text-center text-xs text-brand-muted">Use your browser’s print dialog to print or choose Save as PDF. No PDF file is generated automatically.</p>
         </div>
@@ -155,25 +160,26 @@ export function ConsultationWizard() {
   }
 
   return (
-    <section id="request-form" className="scroll-mt-28 bg-brand-soft py-12 sm:py-16" aria-labelledby="consultation-request-title">
+    <section id="request-form" className="relative isolate scroll-mt-28 overflow-hidden bg-brand-soft py-16 sm:py-20" aria-labelledby="consultation-request-title">
+      <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-brand-primary">Consultation enquiry</p>
-          <h2 id="consultation-request-title" className="mt-2 text-3xl font-bold text-brand-primary sm:text-4xl">Request an Online Consultation</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-brand-muted">Share a few details for a demonstration request. Medivue would need to confirm suitability and arrangements.</p>
-          <p className="mx-auto mt-5 max-w-3xl rounded-2xl border border-brand-secondary bg-brand-white p-4 text-left text-sm leading-6 text-brand-muted">This is a website preview. Do not enter real personal or medical information. Details entered here are not submitted to Medivue.</p>
+        <div className="mb-10 text-center">
+          <span aria-hidden="true" className="mv-rule mx-auto mb-5" />
+          <p className="mv-eyebrow text-brand-primary">Consultation enquiry</p>
+          <h2 id="consultation-request-title" className="mt-3 text-3xl font-bold text-brand-primary sm:text-4xl">Request an online consultation</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-brand-muted">Tell us what you would like to discuss and when suits you. The Medivue team confirms suitability and a time with you by phone.</p>
+          <Notice surface="white" className="mx-auto mt-6 max-w-3xl text-left">{previewNotice}</Notice>
         </div>
-        <div className="rounded-3xl border border-brand-border bg-brand-white p-5 brand-shadow sm:p-8 lg:p-10">
-          <ConsultationProgress step={step} />
-          <div className="mt-8 border-t border-brand-border pt-7">
+        <div className="rounded-3xl bg-brand-white p-5 ring-1 ring-brand-border brand-shadow sm:p-8 lg:p-10">
+          <Stepper steps={consultationSteps} current={step} label="Consultation request progress" />
+          <div className="mt-8 border-t border-brand-border pt-8">
             {step === 1 ? (
               <form onSubmit={submitStep} className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-brand-primary">What would you like to discuss?</h3>
-                  <p className="mt-2 text-sm text-brand-muted">Choose an enquiry topic. This does not confirm online service availability.</p>
-                </div>
+                <StepHeader step={1} title="What would you like to discuss?">
+                  <p className="mt-2 text-sm text-brand-muted">Choose the area you would like to discuss.</p>
+                </StepHeader>
                 <FormField label="Consultation area" htmlFor="consultation-area">
-                  <select id="consultation-area" required value={details.areaId} onChange={(event) => update("areaId", event.target.value)} className={inputClassName}>
+                  <select id="consultation-area" required value={details.areaId} onChange={(event) => update("areaId", event.target.value)} className={fieldClassName}>
                     <option value="">Select an area to discuss</option>
                     {consultationAreaGroups.map((group) => (
                       <optgroup key={group.label} label={group.label}>
@@ -182,9 +188,17 @@ export function ConsultationWizard() {
                     ))}
                   </select>
                 </FormField>
-                <FormField label="Short enquiry message (optional)" htmlFor="consultation-message">
-                  <textarea id="consultation-message" rows={4} maxLength={400} value={details.message} onChange={(event) => update("message", event.target.value)} placeholder="Briefly tell us what you would like to discuss. Do not include medical history or sensitive health information." className={`${inputClassName} py-3`} />
-                  <p className="mt-1 text-right text-xs text-brand-muted">{details.message.length}/400</p>
+                <FormField label="Short enquiry message" optional htmlFor="consultation-message" hint={`${details.message.length}/400 characters`}>
+                  <textarea
+                    id="consultation-message"
+                    rows={4}
+                    maxLength={400}
+                    value={details.message}
+                    onChange={(event) => update("message", event.target.value)}
+                    placeholder="Briefly tell us what you would like to discuss. Do not include medical history or sensitive health information."
+                    aria-describedby="consultation-message-hint"
+                    className={`${fieldClassName} py-3`}
+                  />
                 </FormField>
                 <div className="flex justify-end"><Button type="submit">Continue</Button></div>
               </form>
@@ -192,16 +206,15 @@ export function ConsultationWizard() {
 
             {step === 2 ? (
               <form onSubmit={submitStep} className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-brand-primary">When would you prefer to talk?</h3>
-                  <p className="mt-2 rounded-xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted">Your preferred date and time are requests and are subject to confirmation by Medivue. These are not available appointment slots.</p>
-                </div>
+                <StepHeader step={2} title="When would you prefer to talk?">
+                  <Notice className="mt-4">Your preferred date and time are a request. The team confirms the final slot with you.</Notice>
+                </StepHeader>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <FormField label="Preferred consultation date" htmlFor="consultation-date">
-                    <input ref={dateRef} id="consultation-date" name="consultation-date" type="date" required value={details.date} onChange={(event) => update("date", event.target.value)} className={inputClassName} />
+                    <input ref={dateRef} id="consultation-date" name="consultation-date" type="date" required value={details.date} onChange={(event) => update("date", event.target.value)} className={fieldClassName} />
                   </FormField>
                   <FormField label="Preferred time range" htmlFor="consultation-time">
-                    <select id="consultation-time" required value={details.timeRange} onChange={(event) => update("timeRange", event.target.value)} className={inputClassName}>
+                    <select id="consultation-time" required value={details.timeRange} onChange={(event) => update("timeRange", event.target.value)} className={fieldClassName}>
                       <option value="">Select a preferred range</option><option>Morning</option><option>Afternoon</option><option>Evening</option>
                     </select>
                   </FormField>
@@ -212,29 +225,25 @@ export function ConsultationWizard() {
 
             {step === 3 ? (
               <form onSubmit={submitStep} className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-brand-primary">Who is this request for?</h3>
-                  <p className="mt-2 text-sm text-brand-muted">Only share the contact details needed for this website preview.</p>
-                </div>
-                <div className="flex items-center gap-3 rounded-xl border border-brand-border p-4">
-                  <input id="consultation-for-someone-else" type="checkbox" checked={details.bookingForSomeoneElse} onChange={(event) => update("bookingForSomeoneElse", event.target.checked)} className="size-4 accent-brand-primary" />
-                  <label htmlFor="consultation-for-someone-else" className="text-sm font-medium text-brand-text">I am requesting this for someone else</label>
-                </div>
+                <StepHeader step={3} title="Who is this request for?">
+                  <p className="mt-2 text-sm text-brand-muted">Share only the contact details we need to reach you.</p>
+                </StepHeader>
+                <CheckboxField id="consultation-for-someone-else" label="I am requesting this for someone else" checked={details.bookingForSomeoneElse} onChange={(event) => update("bookingForSomeoneElse", event.target.checked)} />
                 <fieldset className="space-y-4">
-                  <legend className="mb-3 text-base font-semibold text-brand-text">{details.bookingForSomeoneElse ? "Booking person details" : "Your details (patient and booking person)"}</legend>
+                  <legend className="mb-3 font-heading text-base font-bold text-brand-primary">{details.bookingForSomeoneElse ? "Booking person details" : "Your details (patient and booking person)"}</legend>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <FormField label="Full name" htmlFor="consultation-contact-name"><input id="consultation-contact-name" autoComplete="name" required value={details.contactName} onChange={(event) => update("contactName", event.target.value)} className={inputClassName} /></FormField>
-                    <FormField label="Mobile number" htmlFor="consultation-contact-mobile"><input id="consultation-contact-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[6-9][0-9]{9}" title="Enter a valid ten-digit Indian mobile number." maxLength={10} value={details.contactMobile} onChange={(event) => update("contactMobile", event.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="10-digit Indian mobile" className={inputClassName} /></FormField>
-                    <FormField label="Email address (optional)" htmlFor="consultation-email"><input id="consultation-email" type="email" autoComplete="email" value={details.contactEmail} onChange={(event) => update("contactEmail", event.target.value)} className={inputClassName} /></FormField>
-                    {details.bookingForSomeoneElse ? <FormField label="Relationship to patient" htmlFor="consultation-relationship"><input id="consultation-relationship" required value={details.relationship} onChange={(event) => update("relationship", event.target.value)} className={inputClassName} /></FormField> : null}
+                    <FormField label="Full name" htmlFor="consultation-contact-name"><input id="consultation-contact-name" autoComplete="name" required value={details.contactName} onChange={(event) => update("contactName", event.target.value)} className={fieldClassName} /></FormField>
+                    <FormField label="Mobile number" htmlFor="consultation-contact-mobile"><input id="consultation-contact-mobile" type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[6-9][0-9]{9}" title="Enter a valid ten-digit Indian mobile number." maxLength={10} value={details.contactMobile} onChange={(event) => update("contactMobile", event.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="10-digit Indian mobile" className={fieldClassName} /></FormField>
+                    <FormField label="Email address" optional htmlFor="consultation-email"><input id="consultation-email" type="email" autoComplete="email" value={details.contactEmail} onChange={(event) => update("contactEmail", event.target.value)} className={fieldClassName} /></FormField>
+                    {details.bookingForSomeoneElse ? <FormField label="Relationship to patient" htmlFor="consultation-relationship"><input id="consultation-relationship" required value={details.relationship} onChange={(event) => update("relationship", event.target.value)} className={fieldClassName} /></FormField> : null}
                   </div>
                 </fieldset>
                 {details.bookingForSomeoneElse ? (
                   <fieldset className="space-y-4">
-                    <legend className="mb-3 text-base font-semibold text-brand-text">Patient details</legend>
+                    <legend className="mb-3 font-heading text-base font-bold text-brand-primary">Patient details</legend>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <FormField label="Patient full name" htmlFor="consultation-patient-name"><input id="consultation-patient-name" required value={details.patientName} onChange={(event) => update("patientName", event.target.value)} className={inputClassName} /></FormField>
-                      <FormField label="Patient contact number (optional)" htmlFor="consultation-patient-mobile"><input id="consultation-patient-mobile" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" title="Enter a valid ten-digit Indian mobile number." maxLength={10} value={details.patientMobile} onChange={(event) => update("patientMobile", event.target.value.replace(/\D/g, "").slice(0, 10))} className={inputClassName} /></FormField>
+                      <FormField label="Patient full name" htmlFor="consultation-patient-name"><input id="consultation-patient-name" required value={details.patientName} onChange={(event) => update("patientName", event.target.value)} className={fieldClassName} /></FormField>
+                      <FormField label="Patient contact number" optional htmlFor="consultation-patient-mobile"><input id="consultation-patient-mobile" type="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" title="Enter a valid ten-digit Indian mobile number." maxLength={10} value={details.patientMobile} onChange={(event) => update("patientMobile", event.target.value.replace(/\D/g, "").slice(0, 10))} className={fieldClassName} /></FormField>
                     </div>
                   </fieldset>
                 ) : null}
@@ -243,23 +252,23 @@ export function ConsultationWizard() {
             ) : null}
 
             {step === 4 ? (
-              <div>
-                <h3 className="text-xl font-bold text-brand-primary">Review your consultation request</h3>
-                <p className="mt-2 rounded-xl bg-brand-soft p-4 text-sm leading-6 text-brand-muted">This is a website preview. No consultation request will be submitted to Medivue.</p>
-                <div className="mt-6 grid gap-7 sm:grid-cols-2">
-                  <section><h4 className="font-semibold text-brand-text">Consultation preferences</h4><dl className="mt-2">
-                    <SummaryRow label="Consultation area" value={area?.name ?? ""} /><SummaryRow label="Enquiry message" value={details.message} /><SummaryRow label="Preferred date" value={details.date} /><SummaryRow label="Preferred time" value={details.timeRange} />
-                  </dl></section>
-                  <section><h4 className="font-semibold text-brand-text">People and contact</h4><dl className="mt-2">
-                    <SummaryRow label="Patient name" value={patientName} />
-                    {details.bookingForSomeoneElse ? <><SummaryRow label="Booking person" value={details.contactName} /><SummaryRow label="Relationship" value={details.relationship} /></> : null}
-                    <SummaryRow label="Mobile number" value={details.contactMobile} /><SummaryRow label="Email address" value={details.contactEmail} />
-                    {details.bookingForSomeoneElse && details.patientMobile ? <SummaryRow label="Patient contact" value={details.patientMobile} /> : null}
-                  </dl></section>
+              <div className="space-y-6">
+                <StepHeader step={4} title="Review your consultation request">
+                  <Notice className="mt-4">Online requests are not yet connected to our scheduling desk. Create your request summary, then call Medivue to confirm.</Notice>
+                </StepHeader>
+                <div className="grid gap-8 sm:grid-cols-2">
+                  <section>
+                    <h4 className="font-heading text-base font-bold text-brand-primary">Consultation preferences</h4>
+                    <SummaryList className="mt-2">{requestRows}</SummaryList>
+                  </section>
+                  <section>
+                    <h4 className="font-heading text-base font-bold text-brand-primary">People and contact</h4>
+                    <SummaryList className="mt-2">{contactRows}</SummaryList>
+                  </section>
                 </div>
-                <div className="mt-8 flex flex-col justify-between gap-3 border-t border-brand-border pt-6 sm:flex-row">
+                <div className="flex flex-col justify-between gap-3 border-t border-brand-border pt-6 sm:flex-row">
                   <Button variant="outline" onClick={() => setStep(3)}>Edit details</Button>
-                  <div className="flex flex-col gap-3 sm:flex-row"><Button variant="outline" onClick={() => setStep(1)}>Edit consultation preferences</Button><Button onClick={createDemonstrationRequest}>Create Demonstration Request</Button></div>
+                  <div className="flex flex-col gap-3 sm:flex-row"><Button variant="outline" onClick={() => setStep(1)}>Edit preferences</Button><Button onClick={createDemonstrationRequest}>Create Request Summary</Button></div>
                 </div>
               </div>
             ) : null}

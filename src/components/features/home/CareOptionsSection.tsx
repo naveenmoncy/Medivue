@@ -4,12 +4,13 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteImages } from "@/data/images";
+import { reveal } from "@/lib/motion";
 
 const careOptions = [
   {
     title: "Homecare",
     description:
-      "Selected healthcare services may be available in the comfort of your home. Availability can vary by service.",
+      "Selected services are available in the comfort of your home. Availability varies by service and area.",
     href: "/services",
     linkLabel: "Explore Homecare",
     Icon: House,
@@ -18,7 +19,7 @@ const careOptions = [
   {
     title: "Clinic-Based Care",
     description:
-      "Explore selected services offered through Medivue clinics. Service availability may vary by location.",
+      "Visit a Medivue Physiotherapy clinic in Trivandrum, Varkala or Pallikkal.",
     href: "/clinics",
     linkLabel: "Find Our Clinics",
     Icon: Building2,
@@ -34,15 +35,15 @@ export function CareOptionsSection() {
           level="h2"
           subtitle="Care Options"
           title="Care That Fits Your Lifestyle"
-          description="Explore the care setting that may work for you. Services and availability can vary."
+          description="At a clinic, at home or online: choose the setting that suits you, and we will confirm what is available."
         />
         <div className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-2">
-          {careOptions.map(({ title, description, href, linkLabel, Icon, image }) => (
-            <article key={title} className="group relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl text-brand-white">
+          {careOptions.map(({ title, description, href, linkLabel, Icon, image }, index) => (
+            <article key={title} {...reveal("up", index)} className="group relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-3xl text-brand-white">
               <Image src={image.src} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-primary via-brand-primary/80 to-brand-primary/10" />
               <div className="p-7 sm:p-9">
-                <span className="grid size-12 place-items-center rounded-xl bg-brand-secondary text-brand-text">
+                <span className="grid size-12 place-items-center rounded-xl bg-brand-secondary text-brand-primary">
                   <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
                 </span>
                 <h3 className="mt-5 text-2xl font-bold">{title}</h3>

@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brandMessaging, medivueApproach } from "@/data/brand";
+import { reveal } from "@/lib/motion";
 
 export function BrandApproachSection() {
   return (
@@ -17,7 +18,7 @@ export function BrandApproachSection() {
           />
           <ol className="grid gap-4 sm:grid-cols-2">
             {medivueApproach.map((item, index) => (
-              <li key={item.title} className="rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border sm:p-7">
+              <li key={item.title} {...reveal("up", index)} className="rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border sm:p-7">
                 <span className="inline-block border-b-4 border-brand-secondary pb-1 font-heading text-3xl font-bold text-brand-primary">
                   {String(index + 1).padStart(2, "0")}
                 </span>

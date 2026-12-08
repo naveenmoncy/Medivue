@@ -1,26 +1,33 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { BookingWizard } from "@/components/features/booking/BookingWizard";
+import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Book an Appointment | Medivue",
-  description: "Choose your preferred care option and provide details to begin an appointment request preview.",
+  description: "Request a clinic visit or a home visit with Medivue. The team confirms your appointment by phone.",
 };
 
 export default function BookAppointmentPage() {
   return (
     <>
       <PageHero
-        eyebrow="Appointment Request Preview"
+        eyebrow="Appointments"
         crumb="Book an Appointment"
         title="Book an Appointment"
-        description="Choose your preferred care option and provide your details to begin your appointment request. This website preview does not submit or confirm appointments."
+        description="Choose a clinic visit or a home visit, tell us what you need, and the Medivue team will confirm your appointment by phone."
       >
-        <p className="max-w-2xl rounded-2xl border-l-4 border-brand-secondary bg-brand-white p-4 text-sm leading-6 text-brand-muted">
-          This is a website preview. Do not enter real personal or medical information. Details entered here are not submitted to Medivue.
+        <Notice surface="white" className="max-w-2xl">
+          Online requests are not yet connected to our booking desk: this form prepares a request summary for you. To book right away, call Medivue.
+        </Notice>
+        <p className="mt-4 text-sm text-brand-muted">
+          Prefer to talk?{" "}
+          <a href={siteConfig.phoneHref} className="font-semibold text-brand-primary underline-offset-4 hover:underline">
+            Call Medivue at {siteConfig.phone}
+          </a>
+          .
         </p>
-        <p className="mt-4 text-sm text-brand-muted">Need assistance? <a href={siteConfig.phoneHref} className="font-semibold text-brand-primary underline-offset-4 hover:underline">Call Medivue at {siteConfig.phone}</a>.</p>
       </PageHero>
       <BookingWizard />
     </>

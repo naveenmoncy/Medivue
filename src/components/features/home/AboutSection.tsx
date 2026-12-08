@@ -4,13 +4,14 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brandMessaging } from "@/data/brand";
 import { siteImages } from "@/data/images";
+import { reveal } from "@/lib/motion";
 
 export function AboutSection() {
   return (
     <section className="bg-brand-white py-20 sm:py-24 lg:py-28">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="relative">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] mv-slant-edge">
+        <div {...reveal("left")} className="relative">
+          <div className="relative aspect-[5/4] overflow-hidden mv-slant-edge">
             <Image
               src={siteImages.about.src}
               alt={siteImages.about.alt}
@@ -25,7 +26,7 @@ export function AboutSection() {
               {brandMessaging.promise}
             </p>
           </div>
-          <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue patients or staff.</p>
+          <p className="mt-10 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue patients or staff.</p>
         </div>
         <div>
           <SectionHeading

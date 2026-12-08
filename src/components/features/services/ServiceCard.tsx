@@ -15,15 +15,16 @@ export function ServiceCard({ service, headingLevel = "h2" }: ServiceCardProps) 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-brand-white ring-1 ring-brand-border transition-all hover:-translate-y-1 hover-brand-shadow">
       {image ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={600}
-          height={380}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="aspect-[16/9] w-full object-cover mv-slant-edge transition-transform duration-500 group-hover:scale-[1.03]"
-          style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
-        />
+        <div className="relative aspect-[16/9] overflow-hidden mv-slant-edge">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
+          />
+        </div>
       ) : null}
       <div className="relative flex flex-1 flex-col p-6 pt-8">
         <span className="absolute -top-7 left-6 grid size-14 place-items-center rounded-2xl bg-brand-primary text-brand-white ring-4 ring-brand-white">

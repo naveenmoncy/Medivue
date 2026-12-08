@@ -3,7 +3,7 @@ import { services } from "@/data/services";
 
 export const consultationAreaGroups = [
   {
-    label: "Brochure service pillars",
+    label: "Programme areas",
     areas: servicePillars.map((pillar) => ({
       id: `pillar-${pillar.slug}`,
       name: pillar.title,

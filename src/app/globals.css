@@ -14,9 +14,14 @@
   --color-primary-soft: color-mix(in srgb, var(--color-primary) 8%, var(--color-white));
   --color-secondary-soft: color-mix(in srgb, var(--color-secondary) 22%, var(--color-white));
   --color-primary-deep: color-mix(in srgb, var(--color-primary) 82%, #000);
+  /* Functional error colour for form validation only; not part of the brand palette. */
+  --color-error: #b42318;
+  /* One slant angle for every diagonal motif, so photo edges and green strokes stay parallel. */
+  --mv-slant: 12deg;
+  --mv-slant-tan: 0.2126;
   --font-body-brand: "Source Sans 3", Arial, sans-serif;
-  /* Josefin Sans stands in for Moirest (geometric, as in the printed Medivue collateral). */
-  --font-heading-brand: "Josefin Sans", "Century Gothic", Futura, sans-serif;
+  /* Montserrat stands in for Moirest: a geometric sans with the wide bold capitals of the printed collateral. */
+  --font-heading-brand: "Montserrat", "Century Gothic", Futura, sans-serif;
 }
 
 @theme inline {
@@ -32,226 +37,387 @@
   --color-brand-primary-soft: var(--color-primary-soft);
   --color-brand-secondary-soft: var(--color-secondary-soft);
   --color-brand-primary-deep: var(--color-primary-deep);
+  --color-brand-error: var(--color-error);
   --font-sans: var(--font-body-brand);
   --font-heading: var(--font-heading-brand);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* Base element styles live in the base layer so utility classes keep precedence over them. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html {
-  min-height: 100%;
-  scroll-behavior: smooth;
-  background: var(--color-background);
-}
+  html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    background: var(--color-background);
+  }
 
-body {
-  min-height: 100vh;
-  margin: 0;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-body-brand);
-  font-size: 1rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body-brand);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
 
-.brand-shadow {
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-primary) 14%, transparent);
-}
+  .brand-shadow {
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--color-primary) 14%, transparent);
+  }
 
-.hover-brand-shadow:hover {
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 18%, transparent);
-}
+  .hover-brand-shadow:hover {
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
 
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-heading-brand);
-  line-height: 1.12;
-  letter-spacing: 0;
-}
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading-brand);
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
 
-a {
-  text-decoration: none;
-}
+  a {
+    text-decoration: none;
+  }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
 
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
 
-::selection {
-  background: var(--color-secondary);
-  color: var(--color-text);
-}
-
-/* ---------- Medivue brand motifs (from the printed collateral) ---------- */
-
-/* Spaced capitals used for eyebrows and sub-lines, e.g. "EVERY STEP BACK TO LIFE." */
-.mv-eyebrow {
-  font-family: var(--font-heading-brand);
-  font-weight: 600;
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-}
-
-/* The short green rule that sits above headlines in the brand pieces. */
-.mv-rule {
-  display: block;
-  width: 3.5rem;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--color-secondary);
-}
-
-/* Slanted photo frames, echoing the diagonal strokes of the AV mark. */
-.mv-slant {
-  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
-}
-
-.mv-slant-soft {
-  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
-}
-
-.mv-slant-edge {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
-}
-
-/* A thin green diagonal stroke, used as an accent between photos. */
-.mv-stroke {
-  position: absolute;
-  width: 10px;
-  border-radius: 5px;
-  background: var(--color-secondary);
-  transform: skewX(-22deg);
-}
-
-/* Blue bands with a diagonal top edge, as on the invitation and services sheet. */
-.mv-band-diagonal {
-  clip-path: polygon(0 3.5rem, 100% 0, 100% 100%, 0 100%);
-}
-
-@media (min-width: 1024px) {
-  .mv-band-diagonal {
-    clip-path: polygon(0 5.5rem, 100% 0, 100% 100%, 0 100%);
+  ::selection {
+    background: var(--color-secondary);
+    color: var(--color-text);
   }
 }
 
-/* Faint oversized diagonal strokes in the background, after the brochure watermark. */
-.mv-watermark {
-  pointer-events: none;
-  background-image:
-    linear-gradient(
-      58deg,
-      transparent 0 44%,
-      color-mix(in srgb, var(--color-primary) 5%, transparent) 44% 56%,
-      transparent 56% 100%
-    ),
-    linear-gradient(
-      58deg,
-      transparent 0 62%,
-      color-mix(in srgb, var(--color-primary) 4%, transparent) 62% 70%,
-      transparent 70% 100%
+/* ---------- Medivue brand motifs (from the printed collateral) ---------- */
+@layer components {
+
+  /* Spaced capitals used for eyebrows and sub-lines, e.g. "EVERY STEP BACK TO LIFE." */
+  .mv-eyebrow {
+    font-family: var(--font-heading-brand);
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  /* Outlined pill tag, as "ALL ARE WELCOME" on the invitation. */
+  .mv-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-secondary);
+    border-radius: 9999px;
+    padding: 0.5rem 1.1rem;
+    font-family: var(--font-heading-brand);
+    font-weight: 600;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  /* Citrus Green list numerals, as "01 02 03" on the services sheet. */
+  .mv-num {
+    font-family: var(--font-heading-brand);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-secondary);
+  }
+
+  /* The short green rule that sits above headlines in the brand pieces. */
+  .mv-rule {
+    display: block;
+    width: 3.5rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-secondary);
+  }
+
+  /* Slanted photo frames, echoing the diagonal strokes of the AV mark. The frame is a size container
+     and the cut is applied to its child, measured as a fraction of the frame's height (cqh), so every
+     frame leans at the same --mv-slant angle whatever its aspect ratio. */
+  .mv-slant,
+  .mv-slant-edge {
+    container-type: size;
+  }
+
+  .mv-slant > * {
+    clip-path: polygon(
+      calc(var(--mv-slant-tan) * 100cqh) 0,
+      100% 0,
+      calc(100% - var(--mv-slant-tan) * 100cqh) 100%,
+      0 100%
     );
-}
+  }
 
-.mv-watermark-light {
-  pointer-events: none;
-  background-image:
-    linear-gradient(
-      58deg,
-      transparent 0 44%,
-      color-mix(in srgb, var(--color-white) 6%, transparent) 44% 56%,
-      transparent 56% 100%
-    ),
-    linear-gradient(
-      58deg,
-      transparent 0 62%,
-      color-mix(in srgb, var(--color-white) 5%, transparent) 62% 70%,
-      transparent 70% 100%
-    );
-}
+  /* Only the top-left corner is cut, leaving room for a stroke to sit in the notch. */
+  .mv-slant-edge > * {
+    clip-path: polygon(calc(var(--mv-slant-tan) * 100cqh) 0, 100% 0, 100% 100%, 0 100%);
+  }
 
-/* Business-card texture: a quiet repeat of chevrons on Medivue Blue. */
-.mv-chevrons {
-  background-color: var(--color-primary);
-  background-image:
-    linear-gradient(135deg, color-mix(in srgb, var(--color-white) 3.5%, transparent) 25%, transparent 25%),
-    linear-gradient(225deg, color-mix(in srgb, var(--color-white) 3.5%, transparent) 25%, transparent 25%);
-  background-size: 96px 96px;
-  background-position: 0 0, 48px 0;
-}
+  /* A thin green diagonal stroke, used as an accent beside photos. Its top stays put and the
+     bottom swings left, matching the frames' left edges. */
+  .mv-stroke {
+    position: absolute;
+    width: 10px;
+    border-radius: 5px;
+    background: var(--color-secondary);
+    transform: skewX(calc(-1 * var(--mv-slant)));
+    transform-origin: top center;
+  }
 
-/* Softer sweep for bands that carry white text across their full width. */
-.mv-gradient-cta {
-  background-image: linear-gradient(
-    118deg,
-    var(--color-primary) 0%,
-    var(--color-primary) 58%,
-    color-mix(in srgb, var(--color-primary) 72%, var(--color-secondary)) 84%,
-    color-mix(in srgb, var(--color-primary) 52%, var(--color-secondary)) 100%
-  );
-}
+  /* Blue bands with a diagonal top edge, as on the invitation and services sheet. */
+  .mv-band-diagonal {
+    clip-path: polygon(0 3.5rem, 100% 0, 100% 100%, 0 100%);
+  }
 
-/* Blue-to-green sweep from the brochure cover. */
-.mv-gradient {
-  background-image:
-    linear-gradient(
+  /* Wrap a diagonal band in .mv-band to add the thin Citrus Green edge along its top. */
+  .mv-band {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .mv-band::before {
+    content: "";
+    position: absolute;
+    inset: -0.75rem 0 0 0;
+    z-index: -1;
+    background: var(--color-secondary);
+    clip-path: polygon(0 3.5rem, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .mv-band > .mv-band-diagonal {
+    position: relative;
+  }
+
+  @media (min-width: 1024px) {
+    .mv-band-diagonal,
+    .mv-band::before {
+      clip-path: polygon(0 5.5rem, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  /* Faint oversized diagonal strokes in the background, after the brochure watermark. */
+  .mv-watermark {
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        58deg,
+        transparent 0 44%,
+        color-mix(in srgb, var(--color-primary) 5%, transparent) 44% 56%,
+        transparent 56% 100%
+      ),
+      linear-gradient(
+        58deg,
+        transparent 0 62%,
+        color-mix(in srgb, var(--color-primary) 4%, transparent) 62% 70%,
+        transparent 70% 100%
+      );
+  }
+
+  .mv-watermark-light {
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        58deg,
+        transparent 0 44%,
+        color-mix(in srgb, var(--color-white) 6%, transparent) 44% 56%,
+        transparent 56% 100%
+      ),
+      linear-gradient(
+        58deg,
+        transparent 0 62%,
+        color-mix(in srgb, var(--color-white) 5%, transparent) 62% 70%,
+        transparent 70% 100%
+      );
+  }
+
+  /* Business-card texture: a quiet repeat of chevrons on Medivue Blue. */
+  .mv-chevrons {
+    background-color: var(--color-primary);
+    background-image:
+      linear-gradient(135deg, color-mix(in srgb, var(--color-white) 3.5%, transparent) 25%, transparent 25%),
+      linear-gradient(225deg, color-mix(in srgb, var(--color-white) 3.5%, transparent) 25%, transparent 25%);
+    background-size: 96px 96px;
+    background-position: 0 0, 48px 0;
+  }
+
+  /* Softer sweep for bands that carry white text across their full width. */
+  .mv-gradient-cta {
+    background-image: linear-gradient(
       118deg,
       var(--color-primary) 0%,
-      var(--color-primary) 42%,
-      color-mix(in srgb, var(--color-primary) 55%, var(--color-secondary)) 74%,
-      var(--color-secondary) 100%
+      var(--color-primary) 58%,
+      color-mix(in srgb, var(--color-primary) 72%, var(--color-secondary)) 84%,
+      color-mix(in srgb, var(--color-primary) 52%, var(--color-secondary)) 100%
     );
+  }
+
+  /* Blue-to-green sweep from the brochure cover. */
+  .mv-gradient {
+    background-image:
+      linear-gradient(
+        118deg,
+        var(--color-primary) 0%,
+        var(--color-primary) 42%,
+        color-mix(in srgb, var(--color-primary) 55%, var(--color-secondary)) 74%,
+        var(--color-secondary) 100%
+      );
+  }
+
+  .brand-hero-overlay {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-primary) 0%,
+      color-mix(in srgb, var(--color-primary) 88%, transparent) 45%,
+      color-mix(in srgb, var(--color-primary) 20%, transparent) 100%
+    );
+  }
 }
 
-.brand-hero-overlay {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-primary) 0%,
-    color-mix(in srgb, var(--color-primary) 88%, transparent) 45%,
-    color-mix(in srgb, var(--color-primary) 20%, transparent) 100%
-  );
+/* ---------- Motion (entrance, drawer, scroll reveal) ---------- */
+@keyframes mv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* Kept for pages that still reference the previous hero / CTA backgrounds. */
-.home-hero-background,
-.home-final-cta-background {
-  background-image: linear-gradient(
-    118deg,
-    var(--color-primary) 0%,
-    var(--color-primary) 55%,
-    color-mix(in srgb, var(--color-primary) 60%, var(--color-secondary)) 100%
-  );
+@keyframes mv-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
 }
 
-.home-visual-pattern {
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--color-primary) 18%, transparent) 1.25px,
-    transparent 1.25px
-  );
-  background-size: 20px 20px;
-  mask-image: linear-gradient(to bottom right, black, transparent 80%);
+@keyframes mv-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The slanted stroke keeps its skew while it draws in; a plain translate would flatten it. */
+@keyframes mv-stroke-in {
+  from {
+    opacity: 0;
+    transform: skewX(calc(-1 * var(--mv-slant))) scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(calc(-1 * var(--mv-slant))) scaleY(1);
+  }
+}
+
+@keyframes mv-reveal-safety {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mv-enter {
+    animation: mv-rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  .mv-stroke.mv-enter {
+    animation-name: mv-stroke-in;
+  }
+
+  .mv-drawer {
+    animation: mv-drawer-in 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .mv-backdrop {
+    animation: mv-fade-in 0.25s ease-out both;
+  }
+
+  .js-motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js-motion [data-reveal="left"] {
+    transform: translateX(-26px);
+  }
+
+  .js-motion [data-reveal="right"] {
+    transform: translateX(26px);
+  }
+
+  .js-motion [data-reveal="scale"] {
+    transform: scale(0.96);
+  }
+
+  .js-motion [data-reveal-delay="1"] {
+    --reveal-delay: 100ms;
+  }
+
+  .js-motion [data-reveal-delay="2"] {
+    --reveal-delay: 200ms;
+  }
+
+  .js-motion [data-reveal-delay="3"] {
+    --reveal-delay: 300ms;
+  }
+
+  .js-motion [data-reveal-delay="4"] {
+    --reveal-delay: 400ms;
+  }
+
+  .js-motion [data-reveal-delay="5"] {
+    --reveal-delay: 500ms;
+  }
+
+  .js-motion [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* If the observer never runs (slow hydration), show everything after three seconds. */
+  .js-motion [data-reveal]:not(.is-visible) {
+    animation: mv-reveal-safety 1ms linear 3s forwards;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

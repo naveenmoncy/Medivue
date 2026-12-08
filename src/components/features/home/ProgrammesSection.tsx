@@ -3,14 +3,15 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { brandMessaging, programmeGroups } from "@/data/brand";
 import { siteImages } from "@/data/images";
+import { reveal } from "@/lib/motion";
 
 const { womensHealth, rehabilitation } = programmeGroups;
 
 function GroupHeading({ title, strapline }: { title: string; strapline: string }) {
   return (
     <div>
-      <h3 className="text-2xl font-bold uppercase tracking-[0.04em] text-brand-primary sm:text-3xl">{title}</h3>
-      <p className="mv-eyebrow mt-2 text-[0.72rem] text-brand-text/80">{strapline}</p>
+      <h3 className="text-[1.6rem] font-bold uppercase tracking-[0.04em] text-brand-primary sm:text-3xl">{title}</h3>
+      <p className="mv-eyebrow mt-2 text-[0.68rem] text-brand-secondary">{strapline}</p>
     </div>
   );
 }
@@ -35,8 +36,8 @@ export function ProgrammesSection() {
             <GroupHeading title={womensHealth.title} strapline={womensHealth.strapline} />
             <ol className="mt-8 space-y-6">
               {womensHealth.programmes.map((programme, index) => (
-                <li key={programme.title} className="grid grid-cols-[3rem_1fr] gap-3">
-                  <span className="font-heading text-2xl font-bold text-brand-primary">
+                <li key={programme.title} {...reveal("up", index)} className="grid grid-cols-[3rem_1fr] gap-3">
+                  <span aria-hidden="true" className="mv-num text-2xl">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="border-b border-brand-border pb-5">
@@ -50,10 +51,10 @@ export function ProgrammesSection() {
             </ol>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-[5/4]">
+            <div {...reveal("scale", 1)} className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-[5/4]">
               <Image src={siteImages.brandWellnessStretch.src} alt={siteImages.brandWellnessStretch.alt} fill sizes="(max-width: 1024px) 50vw, 30vw" className="object-cover" />
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-[5/4]">
+            <div {...reveal("scale", 2)} className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-[5/4]">
               <Image src={siteImages.brandPregnancyCare.src} alt={siteImages.brandPregnancyCare.alt} fill sizes="(max-width: 1024px) 50vw, 30vw" className="object-cover object-top" />
             </div>
           </div>
@@ -62,8 +63,8 @@ export function ProgrammesSection() {
         <div className="mt-20">
           <GroupHeading title={rehabilitation.title} strapline={rehabilitation.strapline} />
           <ul className="mt-8 grid gap-x-10 gap-y-2 md:grid-cols-2">
-            {rehabilitation.programmes.map((programme) => (
-              <li key={programme.title} className="border-t-2 border-brand-primary/15 py-5">
+            {rehabilitation.programmes.map((programme, index) => (
+              <li key={programme.title} {...reveal("up", index % 2)} className="border-t-2 border-brand-primary/15 py-5">
                 <h4 className="font-heading text-sm font-bold uppercase tracking-[0.1em] text-brand-primary">
                   {programme.title}
                 </h4>
@@ -82,7 +83,7 @@ export function ProgrammesSection() {
           <p className="mt-2 text-xs text-brand-muted">Illustrative images from Medivue brand materials.</p>
         </div>
 
-        <div className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-brand-white p-7 shadow-[0_1px_0_var(--color-border)] sm:flex-row sm:items-center sm:justify-between sm:p-9">
+        <div {...reveal("up")} className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-brand-white p-7 shadow-[0_1px_0_var(--color-border)] sm:flex-row sm:items-center sm:justify-between sm:p-9">
           <p className="max-w-2xl font-heading text-xl font-semibold italic leading-snug text-brand-primary">
             {programmeGroups.closingLine}
           </p>

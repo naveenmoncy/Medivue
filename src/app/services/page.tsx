@@ -1,20 +1,31 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Building2, House, MonitorSmartphone, type LucideIcon } from "lucide-react";
 import { ServiceCard } from "@/components/features/services/ServiceCard";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { services } from "@/data/services";
-import { servicePillars } from "@/data/brand";
-import Image from "next/image";
-import Link from "next/link";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { IconTile } from "@/components/ui/IconTile";
 import { PageHero } from "@/components/ui/PageHero";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { brandMessaging, programmeGroups, servicePillars } from "@/data/brand";
 import { siteImages } from "@/data/images";
+import { services } from "@/data/services";
+import { reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Our Healthcare Services | Medivue",
   description:
     "Explore Medivue’s healthcare and wellness services, including physiotherapy, occupational therapy, home nursing, and more.",
 };
+
+const careSettings: { title: string; text: string; href: string; linkLabel: string; Icon: LucideIcon }[] = [
+  { title: "Clinic-based care", text: "Visit a Medivue Physiotherapy clinic in Trivandrum, Varkala or Pallikkal.", href: "/clinics", linkLabel: "Our clinics", Icon: Building2 },
+  { title: "Home-based care", text: "Selected services may be available at home. Availability varies by service and area.", href: "/clinics#homecare-availability", linkLabel: "Check homecare availability", Icon: House },
+  { title: "Online consultation", text: "Remote guidance for enquiries where a first conversation can happen online.", href: "/online-consultation", linkLabel: "Online consultation", Icon: MonitorSmartphone },
+];
 
 export default function ServicesPage() {
   return (
@@ -23,61 +34,115 @@ export default function ServicesPage() {
         eyebrow="Medivue Healthcare & Wellness"
         crumb="Services"
         title="Our Healthcare Services"
-        description="Restoring Movement. Rebuilding Strength. Empowering Independence."
+        description={brandMessaging.positioning}
         image={{ src: siteImages.brandWellnessStretch.src, alt: siteImages.brandWellnessStretch.alt, caption: "Illustrative brand visual" }}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Button href="/book-appointment">Book an Appointment</Button>
-          <Button href="/contact" variant="outline">Ask About a Programme</Button>
+          <Button href="/contact" variant="outline">
+            Ask About a Programme
+          </Button>
         </div>
       </PageHero>
 
-      <section className="bg-brand-white py-12 sm:py-16" aria-label="Medivue service pillars">
+      <Section tone="white" aria-label="Medivue service pillars">
         <Container>
-          <SectionHeading subtitle="Our Programmes" title="Four pillars of care" description="Explore Medivue’s brochure service areas. Contact Medivue to discuss programme details and availability." />
-          <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-2">
-            {servicePillars.map((pillar) => (
-              <article key={pillar.slug} id={pillar.slug} className="flex h-full flex-col overflow-hidden rounded-3xl border border-brand-border bg-brand-white">
-                <Image src={pillar.image} alt={pillar.alt} width={900} height={500} sizes="(max-width: 1024px) 100vw, 50vw" className="aspect-[16/7] w-full object-cover" />
+          <SectionHeading
+            level="h2"
+            subtitle="Our Programmes"
+            title="Four pillars of care"
+            description="Four programme areas, one personalised approach. Contact Medivue to discuss programme details and availability at your nearest clinic."
+          />
+          <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-2">
+            {servicePillars.map((pillar, index) => (
+              <article key={pillar.slug} id={pillar.slug} {...reveal("up", index % 2)} className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-brand-white ring-1 ring-brand-border">
+                <div className="relative aspect-[16/8] overflow-hidden mv-slant-edge">
+                  <Image src={pillar.image} alt={pillar.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+                </div>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
-                  <h2 className="text-2xl font-semibold text-brand-primary">{pillar.title}</h2>
-                  {pillar.description ? <p className="mt-3 leading-6 text-brand-muted">{pillar.description}</p> : null}
-                  {pillar.programs.length ? <ul className="mt-4 space-y-2 leading-6">{pillar.programs.map((program) => <li key={program} className="border-l-2 border-brand-secondary pl-3 text-brand-text">{program}</li>)}</ul> : null}
-                  <Link href="/contact" className="mt-auto inline-flex min-h-10 items-center pt-5 font-semibold text-brand-primary hover:underline">Contact Medivue</Link>
+                  <p className="mv-eyebrow text-[0.68rem] text-brand-primary">Programme {String(index + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-2 text-2xl font-bold uppercase tracking-[0.04em] text-brand-primary">{pillar.title}</h3>
+                  {pillar.description ? <p className="mt-3 text-base leading-7 text-brand-muted">{pillar.description}</p> : null}
+                  {pillar.programs.length ? (
+                    <ol className="mt-5 space-y-2.5">
+                      {pillar.programs.map((program, programIndex) => (
+                        <li key={program} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-2 border-t border-brand-border pt-2.5 first:border-t-0 first:pt-0">
+                          <span aria-hidden="true" className="font-heading text-sm font-bold text-brand-primary/60">
+                            {String(programIndex + 1).padStart(2, "0")}
+                          </span>
+                          <span className="text-base text-brand-text">{program}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
+                  <Link
+                    href="/contact"
+                    className="mt-auto inline-flex min-h-10 items-center gap-2 self-start pt-6 font-heading text-xs font-bold uppercase tracking-[0.16em] text-brand-primary transition-colors hover:text-brand-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                  >
+                    Ask about this programme <ArrowRight aria-hidden="true" size={16} />
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
-          <p className="mx-auto mt-5 max-w-3xl text-center text-xs text-brand-muted">Photographs are illustrative stock images; pictured people are not identified as Medivue patients or staff.</p>
+          <p className="mx-auto mt-5 max-w-3xl text-center text-xs text-brand-muted">
+            Photographs are illustrative stock images; pictured people are not identified as Medivue patients or staff.
+          </p>
+          <p className="mx-auto mt-10 max-w-2xl text-center font-heading text-xl font-semibold italic leading-snug text-brand-primary">
+            {programmeGroups.closingLine}
+          </p>
         </Container>
-      </section>
+      </Section>
 
-      <section className="bg-brand-soft py-12 sm:py-16 lg:py-20" aria-label="Additional healthcare services">
+      <Section tone="soft" watermark aria-label="Additional healthcare services">
         <Container>
-          <SectionHeading subtitle="Additional Services" title="More healthcare services" description="These existing service categories remain available to explore. Contact Medivue to confirm current availability." />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <ServiceCard key={service.slug} service={service} />
+          <SectionHeading
+            level="h2"
+            subtitle="Additional Services"
+            title="More healthcare services"
+            description="These service categories remain available to explore. Contact Medivue to confirm current availability."
+          />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((service, index) => (
+              <div key={service.slug} className="h-full" {...reveal("up", index % 3)}>
+                <ServiceCard service={service} headingLevel="h3" />
+              </div>
             ))}
           </div>
         </Container>
-      </section>
+      </Section>
 
-      <section className="bg-brand-soft py-14 sm:py-16">
-        <Container className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-brand-border bg-brand-white p-6 sm:flex-row sm:items-center sm:p-8">
-          <div>
-            <h2 className="text-xl font-bold text-brand-primary sm:text-2xl">
-              Explore the next step for your care
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm text-brand-muted sm:text-base">
-              Appointment information is available from Medivue. Service and location availability may vary.
-            </p>
-          </div>
-          <Button href="/book-appointment" className="shrink-0">
-            Book an Appointment
-          </Button>
+      <Section tone="white">
+        <Container>
+          <SectionHeading
+            level="h2"
+            subtitle="Care Settings"
+            title="Care that fits your lifestyle"
+            description="Choose the setting that may work for you. Services and availability can vary; Medivue will confirm what is possible."
+          />
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {careSettings.map(({ title, text, href, linkLabel, Icon }, index) => (
+              <li key={title} {...reveal("up", index)} className="flex flex-col rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border sm:p-7">
+                <IconTile Icon={Icon} tone="primary" />
+                <h3 className="mt-5 text-xl font-bold text-brand-primary">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-6 text-brand-muted">{text}</p>
+                <Link
+                  href={href}
+                  className="mt-5 inline-flex min-h-10 items-center gap-2 self-start font-heading text-xs font-bold uppercase tracking-[0.16em] text-brand-primary transition-colors hover:text-brand-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                >
+                  {linkLabel} <ArrowRight aria-hidden="true" size={16} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
-      </section>
+      </Section>
+
+      <CtaBand
+        eyebrow="Not sure which service fits?"
+        title="Talk to the Medivue team"
+        description="Call Medivue or send an enquiry. The team can help you explore the right programme and confirm what is available near you."
+      />
     </>
   );
 }

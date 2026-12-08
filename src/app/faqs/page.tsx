@@ -1,35 +1,70 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { faqCategories } from "@/data/faqs";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { FaqList } from "@/components/ui/FaqList";
+import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
+import { Section } from "@/components/ui/Section";
+import { faqCategories } from "@/data/faqs";
+import { reveal } from "@/lib/motion";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions | Medivue",
-  description: "Answers to common questions about Medivue services, clinics, appointment previews, and contact options.",
+  description: "Answers to common questions about Medivue services, clinics, appointments and online consultations.",
 };
 
 export default function FAQsPage() {
   return (
     <>
-      <PageHero eyebrow="Help and information" crumb="FAQs" title="Frequently Asked Questions" description="Find general information about Medivue services and the demonstration features on this website. Contact Medivue to confirm details for your enquiry." />
-      <div className="bg-brand-white py-12 sm:py-16">
-        <Container className="max-w-4xl space-y-10">
-          {faqCategories.map((category, index) => (
-            <section key={category.title} aria-labelledby={`faq-category-${index}`}>
-              <h2 id={`faq-category-${index}`} className="text-2xl font-bold text-brand-primary">{category.title}</h2>
-              <div className="mt-4 divide-y divide-brand-border rounded-2xl border border-brand-border bg-brand-white px-5">
-                {category.questions.map((item) => (
-                  <details key={item.question} className="group py-4">
-                    <summary className="cursor-pointer list-none pr-8 font-semibold text-brand-text marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">{item.question}<span aria-hidden="true" className="float-right -mr-6 text-brand-primary group-open:rotate-45">+</span></summary>
-                    <p className="mt-3 text-sm leading-6 text-brand-muted">{item.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-          ))}
-          <p className="rounded-2xl border border-brand-secondary bg-brand-soft p-5 text-sm leading-6 text-brand-muted">Appointment and online consultation forms on this website are previews only. They do not submit requests or confirm availability.</p>
+      <PageHero
+        eyebrow="Help and information"
+        crumb="FAQs"
+        title="Frequently Asked Questions"
+        description="Everything you need to know about Medivue services, clinics, appointments and online consultations. Still unsure? Call us."
+      />
+
+      <Section tone="white">
+        <Container className="grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-16">
+          <nav aria-label="FAQ categories" className="lg:sticky lg:top-32 lg:self-start">
+            <p className="mv-eyebrow text-[0.68rem] text-brand-primary">Browse by topic</p>
+            <ol className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:gap-1">
+              {faqCategories.map((category, index) => (
+                <li key={category.title}>
+                  <a
+                    href={`#faq-category-${index}`}
+                    className="flex items-baseline gap-3 rounded-full bg-brand-soft px-4 py-2 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-primary-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary lg:rounded-lg lg:bg-transparent lg:px-3"
+                  >
+                    <span aria-hidden="true" className="font-heading text-xs font-bold text-brand-primary/60">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {category.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <div className="min-w-0 space-y-14">
+            {faqCategories.map((category, index) => (
+              <section key={category.title} id={`faq-category-${index}`} aria-labelledby={`faq-category-${index}-title`} {...reveal("up")} className="scroll-mt-32">
+                <span aria-hidden="true" className="mv-rule mb-4" />
+                <h2 id={`faq-category-${index}-title`} className="text-2xl font-bold text-brand-primary sm:text-3xl">
+                  {category.title}
+                </h2>
+                <FaqList items={category.questions} className="mt-6" />
+              </section>
+            ))}
+            <Notice>
+              Online forms on this website are not yet connected to our booking desk. For the quickest response, call Medivue.
+            </Notice>
+          </div>
         </Container>
-      </div>
+      </Section>
+
+      <CtaBand
+        eyebrow="Still have a question?"
+        title="Talk to the Medivue team"
+        description="Call Medivue to confirm details for your enquiry, or send an enquiry preview from the contact page."
+      />
     </>
   );
 }

@@ -1,8 +1,15 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { House } from "lucide-react";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { fieldClassName, fieldDescribedBy, FormField } from "@/components/ui/Field";
+import { IconTile } from "@/components/ui/IconTile";
+import { Notice } from "@/components/ui/Notice";
+
+const pinHint = "Enter six digits. Your PIN is kept in this page preview.";
 
 export function HomecareAvailabilityChecker() {
   const [selectedService, setSelectedService] = useState("");
@@ -25,21 +32,22 @@ export function HomecareAvailabilityChecker() {
   }
 
   return (
-    <section id="homecare-availability" className="scroll-mt-24 bg-brand-soft py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-3xl rounded-3xl border border-brand-border bg-brand-white p-6 brand-shadow sm:p-8 lg:p-10">
-          <p className="mv-eyebrow text-brand-primary">Homecare Preview</p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-brand-primary sm:text-3xl">
-            Check Homecare Availability
-          </h2>
-          <p className="mt-3 text-sm leading-6 text-brand-muted sm:text-base">
-            Enter your PIN code and select a healthcare service to learn more about homecare availability in your area.
+    <section id="homecare-availability" className="relative isolate scroll-mt-28 overflow-hidden bg-brand-soft py-16 sm:py-20 lg:py-24">
+      <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
+      <Container>
+        <div className="mx-auto max-w-3xl rounded-3xl bg-brand-white p-6 ring-1 ring-brand-border brand-shadow sm:p-8 lg:p-10">
+          <div className="flex items-start gap-4">
+            <IconTile Icon={House} tone="primary" size="lg" />
+            <div>
+              <p className="mv-eyebrow text-brand-primary">Home visits</p>
+              <h2 className="mt-2 text-2xl font-bold text-brand-primary sm:text-3xl">Check home visit availability</h2>
+            </div>
+          </div>
+          <p className="mt-5 text-sm leading-6 text-brand-muted sm:text-base">
+            Enter your PIN code and choose a service to check whether home visits may be available in your area.
           </p>
           <form noValidate onSubmit={handleSubmit} className="mt-7 grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="homecare-service" className="mb-2 block text-sm font-semibold text-brand-text">
-                Healthcare service
-              </label>
+            <FormField label="Healthcare service" htmlFor="homecare-service" error={serviceError}>
               <select
                 id="homecare-service"
                 value={selectedService}
@@ -49,20 +57,16 @@ export function HomecareAvailabilityChecker() {
                   setShowPreviewMessage(false);
                 }}
                 aria-invalid={Boolean(serviceError)}
-                aria-describedby={serviceError ? "homecare-service-error" : undefined}
-                className="min-h-12 w-full rounded-xl border border-brand-border bg-brand-white px-4 text-brand-text outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+                aria-describedby={fieldDescribedBy("homecare-service", { error: serviceError })}
+                className={fieldClassName}
               >
                 <option value="">Select a service</option>
                 {services.map((service) => (
                   <option key={service.slug} value={service.name}>{service.name}</option>
                 ))}
               </select>
-              {serviceError ? <p id="homecare-service-error" className="mt-2 text-sm text-red-700">{serviceError}</p> : null}
-            </div>
-            <div>
-              <label htmlFor="homecare-pin" className="mb-2 block text-sm font-semibold text-brand-text">
-                Six-digit PIN code
-              </label>
+            </FormField>
+            <FormField label="Six-digit PIN code" htmlFor="homecare-pin" error={pinError} hint={pinHint}>
               <input
                 id="homecare-pin"
                 type="text"
@@ -77,29 +81,23 @@ export function HomecareAvailabilityChecker() {
                 }}
                 placeholder="e.g. 560001"
                 aria-invalid={Boolean(pinError)}
-                aria-describedby={pinError ? "homecare-pin-error" : "homecare-pin-hint"}
-                className="min-h-12 w-full rounded-xl border border-brand-border bg-brand-white px-4 text-brand-text outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20"
+                aria-describedby={fieldDescribedBy("homecare-pin", { error: pinError, hint: pinHint })}
+                className={fieldClassName}
               />
-              {pinError ? (
-                <p id="homecare-pin-error" className="mt-2 text-sm text-red-700">{pinError}</p>
-              ) : (
-                <p id="homecare-pin-hint" className="mt-2 text-sm text-brand-muted">Enter six digits. Your PIN is kept in this page preview.</p>
-              )}
-            </div>
+            </FormField>
             <div className="sm:col-span-2">
               <Button type="submit" className="w-full sm:w-auto">Check Availability</Button>
             </div>
           </form>
           {showPreviewMessage ? (
-            <div role="status" aria-live="polite" className="mt-6 rounded-2xl border border-brand-secondary bg-brand-soft p-5">
-              <h3 className="font-bold text-brand-primary">Availability preview only</h3>
-              <p className="mt-2 text-sm leading-6 text-brand-muted">
-                Thank you. Live homecare availability checking is not connected in this website preview yet. No availability decision has been made for PIN code {pinCode} and {selectedService}. Please contact Medivue to confirm availability.
-              </p>
+            <div role="status" aria-live="polite" className="mt-6">
+              <Notice title="We will confirm coverage with you">
+                Live coverage checks are not connected yet. Call Medivue to confirm home visits for {selectedService} in PIN code {pinCode}.
+              </Notice>
             </div>
           ) : null}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

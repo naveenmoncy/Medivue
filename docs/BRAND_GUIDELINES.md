@@ -18,9 +18,9 @@ Use central CSS variables and `brand-*` utilities. Abyss Black is permitted only
 
 ## Typography
 
-The official fonts are Moirest (primary) and Euphemia UCAS (secondary). Their free commercial web embedding was not verified, so this prototype uses temporary alternatives: Josefin Sans for headings (closest free match to Moirest and the printed collateral) and Source Sans 3 for body and interface text. Both are loaded through this stylesheet link, with local sans-serif fallbacks:
+The official fonts are Moirest (primary) and Euphemia UCAS (secondary). Their free commercial web embedding was not verified, so this prototype uses temporary alternatives: Montserrat for headings (a geometric sans whose wide, bold capitals match Moirest in the printed collateral) and Source Sans 3 for body and interface text. Both are loaded through this stylesheet link, with local sans-serif fallbacks:
 
-`https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap`
+`https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap`
 
 The root layout preconnects to `fonts.googleapis.com` and `fonts.gstatic.com`. Replace the alternatives centrally in `src/app/globals.css` when licensed brand font files are approved.
 

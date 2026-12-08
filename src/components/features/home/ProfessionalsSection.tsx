@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteImages } from "@/data/images";
+import { reveal } from "@/lib/motion";
 
 export function ProfessionalsSection() {
   return (
@@ -14,14 +15,14 @@ export function ProfessionalsSection() {
             align="left"
             subtitle="Our Professionals"
             title="Care Led by Healthcare Professionals"
-            description="Medivue brings together professional healthcare services for different needs. Learn more about the people and services that may support your care."
+            description="Physiotherapists, therapists, dietitians and nurses working as one team around your goals."
           />
           <Button href="/professionals" variant="outline" className="mt-8">
             Meet Our Professionals
           </Button>
         </div>
-        <div>
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[2rem] mv-slant-edge">
+        <div {...reveal("right")}>
+          <div className="relative aspect-[3/2] overflow-hidden mv-slant-edge">
             <Image src={siteImages.fitness.src} alt={siteImages.fitness.alt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
           </div>
           <p className="mt-2 text-xs text-brand-muted">Illustrative stock photo; pictured people are not identified as Medivue professionals.</p>

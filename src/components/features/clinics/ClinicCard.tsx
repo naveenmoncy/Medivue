@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Building2, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import type { Clinic } from "@/data/clinics";
 import { services } from "@/data/services";
 import { Button } from "@/components/ui/Button";
@@ -14,65 +14,80 @@ export function ClinicCard({ clinic }: ClinicCardProps) {
   const availableServices = clinic.availableServices.filter((name) => serviceNames.has(name));
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-brand-border bg-brand-white">
-      {clinic.image ? (
-        <Image
-          src={clinic.image}
-          alt={clinic.name}
-          width={720}
-          height={420}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="aspect-[12/7] w-full object-cover"
-        />
-      ) : null}
-      <div className="flex flex-1 flex-col p-6">
-        <h2 className="text-xl font-bold text-brand-primary">{clinic.name}</h2>
-        <p className="mt-2 flex items-center gap-2 text-sm text-brand-muted">
-          <MapPin aria-hidden="true" size={16} className="shrink-0 text-brand-primary" />
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-brand-white ring-1 ring-brand-border transition-all hover:-translate-y-1 hover-brand-shadow">
+      <div className="relative aspect-[16/9] overflow-hidden mv-slant-edge">
+        {clinic.image ? (
+          <Image
+            src={clinic.image}
+            alt={clinic.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
+          />
+        ) : (
+          <div className="mv-chevrons grid h-full place-items-center text-brand-white">
+            <span className="grid size-16 place-items-center rounded-full bg-brand-white/10 ring-1 ring-white/25">
+              <Building2 aria-hidden="true" size={30} strokeWidth={1.6} />
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <p className="mv-eyebrow text-[0.68rem] text-brand-primary">Medivue clinic</p>
+        <h2 className="mt-2 text-2xl font-bold text-brand-primary">{clinic.name}</h2>
+        <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-brand-text">
+          <MapPin aria-hidden="true" size={16} className="shrink-0 text-brand-secondary" />
           {[clinic.area, clinic.city].filter(Boolean).join(", ")}
         </p>
         {clinic.address ? <p className="mt-3 text-sm leading-6 text-brand-muted">{clinic.address}</p> : null}
         {clinic.description ? <p className="mt-3 text-sm leading-6 text-brand-muted">{clinic.description}</p> : null}
         {availableServices.length ? (
           <div className="mt-4">
-            <h3 className="text-sm font-bold text-brand-primary">Available services</h3>
+            <h3 className="mv-eyebrow text-[0.62rem] text-brand-muted">Available services</h3>
             <ul className="mt-2 flex flex-wrap gap-2">
               {availableServices.map((service) => (
-                <li key={service} className="rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand-text">
+                <li key={service} className="rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-primary">
                   {service}
                 </li>
               ))}
             </ul>
           </div>
         ) : null}
-        {clinic.phone ? (
-          <a href={siteConfig.phoneHref} className="mt-4 flex items-center gap-2 text-sm text-brand-primary hover:underline">
-            <Phone aria-hidden="true" size={16} /> {clinic.phone}
-          </a>
-        ) : null}
-        {clinic.email ? (
-          <a href={`mailto:${clinic.email}`} className="mt-2 flex items-center gap-2 break-all text-sm text-brand-primary hover:underline">
-            <Mail aria-hidden="true" size={16} className="shrink-0" /> {clinic.email}
-          </a>
-        ) : null}
-        {clinic.openingHours ? (
-          <p className="mt-3 flex items-start gap-2 text-sm text-brand-muted">
-            <Clock3 aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-brand-primary" />
-            {clinic.openingHours}
-          </p>
-        ) : null}
-        <div className="mt-auto flex flex-wrap gap-3 pt-6">
-          <Button href={`/clinics/${clinic.slug}`} variant="outline">View Details</Button>
-          <Button href="/book-appointment">Book Appointment</Button>
-          <Button href="/contact" variant="outline">Contact Medivue</Button>
+        <ul className="mt-5 space-y-2 border-t border-brand-border pt-5 text-sm">
+          {clinic.phone ? (
+            <li>
+              <a href={siteConfig.phoneHref} className="inline-flex items-center gap-2 font-semibold text-brand-primary hover:text-brand-primary-deep">
+                <Phone aria-hidden="true" size={16} className="text-brand-secondary" /> {clinic.phone}
+              </a>
+            </li>
+          ) : null}
+          {clinic.email ? (
+            <li>
+              <a href={`mailto:${clinic.email}`} className="inline-flex items-center gap-2 break-all font-semibold text-brand-primary hover:text-brand-primary-deep">
+                <Mail aria-hidden="true" size={16} className="shrink-0 text-brand-secondary" /> {clinic.email}
+              </a>
+            </li>
+          ) : null}
+          {clinic.openingHours ? (
+            <li className="flex items-start gap-2 text-brand-muted">
+              <Clock3 aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-brand-secondary" />
+              {clinic.openingHours}
+            </li>
+          ) : null}
+        </ul>
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
+          <Button href={`/clinics/${clinic.slug}`}>View Details</Button>
+          <Button href="/book-appointment" variant="outline">
+            Book Appointment
+          </Button>
           {clinic.mapUrl ? (
             <a
               href={clinic.mapUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-border px-5 py-2.5 text-sm font-semibold text-brand-text hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+              className="inline-flex min-h-12 items-center gap-1.5 px-2 font-heading text-xs font-bold uppercase tracking-[0.16em] text-brand-primary transition-colors hover:text-brand-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
             >
-              Directions
+              Directions <ArrowUpRight aria-hidden="true" size={15} />
             </a>
           ) : null}
         </div>
