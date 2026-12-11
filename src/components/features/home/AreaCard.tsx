@@ -19,13 +19,14 @@ export function AreaCard({ area }: AreaCardProps) {
       aria-labelledby={titleId}
       className="mv-card mv-card-hover mv-target group flex h-full scroll-mt-28 flex-col has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand-primary"
     >
-      <div className="relative aspect-video overflow-hidden mv-slant-edge sm:aspect-[4/3]">
+      {/* Wide two-column cards between lg and xl get a landscape crop so the photo does not dominate. */}
+      <div className="relative aspect-video overflow-hidden mv-slant-edge sm:aspect-[4/3] lg:aspect-video xl:aspect-[4/3]">
         <div className="relative h-full">
           <Image
             src={area.image.src}
             alt={area.image.alt}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
             className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-[1.05]"
             style={area.image.objectPosition ? { objectPosition: area.image.objectPosition } : undefined}
           />

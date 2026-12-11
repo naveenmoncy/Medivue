@@ -35,7 +35,7 @@ function WithPathname({ children }: { children: (pathname: string) => React.Reac
   );
 }
 
-function ServicesMenu() {
+function ServicesMenu({ pathname }: { pathname: string }) {
   return (
     <div className="invisible absolute left-1/2 top-full z-50 w-[46rem] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
       <div className="grid grid-cols-[1.15fr_0.85fr] gap-8 mv-card p-7 shadow-[0_28px_70px_-28px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]">
@@ -66,17 +66,21 @@ function ServicesMenu() {
         <div className="border-l border-brand-border pl-8">
           <p className="mv-eyebrow text-[0.62rem] text-brand-primary">Services</p>
           <ul className="mt-4 space-y-0.5">
-            {services.map((service) => (
-              <li key={service.slug}>
-                <Link
-                  href={service.href}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-brand-text transition-colors hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary"
-                >
-                  <service.Icon aria-hidden="true" size={16} className="shrink-0 text-brand-secondary" />
-                  {service.name}
-                </Link>
-              </li>
-            ))}
+            {services.map((service) => {
+              const current = isActive(pathname, service.href);
+              return (
+                <li key={service.slug}>
+                  <Link
+                    href={service.href}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold transition-colors hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary ${current ? "bg-brand-soft text-brand-primary" : "text-brand-text"}`}
+                  >
+                    <service.Icon aria-hidden="true" size={16} className="shrink-0 text-brand-secondary" />
+                    {service.name}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -104,7 +108,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
                 <ChevronDown aria-hidden="true" size={13} className="ml-1 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
               ) : null}
             </Link>
-            {hasMenu ? <ServicesMenu /> : null}
+            {hasMenu ? <ServicesMenu pathname={pathname} /> : null}
           </li>
         );
       })}
@@ -157,18 +161,24 @@ function MobileDrawer({
                   </Link>
                   {link.href === "/services" ? (
                     <ul className="mb-2 mt-1 space-y-0.5 pl-5">
-                      {services.map((service) => (
-                        <li key={service.slug}>
-                          <Link
-                            href={service.href}
-                            onClick={onClose}
-                            className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-brand-muted transition-colors hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary"
-                          >
-                            <service.Icon aria-hidden="true" size={15} className="shrink-0 text-brand-secondary" />
-                            {service.name}
-                          </Link>
-                        </li>
-                      ))}
+                      {services.map((service) => {
+                        // The service page being viewed: soft background, Medivue Blue text and a
+                        // Citrus Green bar, echoing the active top-level item above it.
+                        const current = isActive(pathname, service.href);
+                        return (
+                          <li key={service.slug}>
+                            <Link
+                              href={service.href}
+                              onClick={onClose}
+                              aria-current={current ? "page" : undefined}
+                              className={`relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-primary ${current ? "bg-brand-soft text-brand-primary before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brand-secondary" : "text-brand-muted hover:bg-brand-soft hover:text-brand-primary"}`}
+                            >
+                              <service.Icon aria-hidden="true" size={15} className="shrink-0 text-brand-secondary" />
+                              {service.name}
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
                   ) : null}
                 </li>

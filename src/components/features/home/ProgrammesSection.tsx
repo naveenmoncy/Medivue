@@ -29,7 +29,7 @@ export function ProgrammesSection() {
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
 
       <Container className="pb-24 pt-14 sm:pt-16 lg:pb-32">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {focusAreas.map((area, index) => (
             <li key={area.id} {...reveal("up", index)}>
               <AreaCard area={area} />

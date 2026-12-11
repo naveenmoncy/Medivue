@@ -86,9 +86,9 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
         </div>
       </PageHero>
 
-      {/* B. Primary specialisation */}
+      {/* B. Primary specialisation. overflow-x-clip keeps the photo's slide-in from adding a sideways scroll at 1024px. */}
       {focus ? (
-        <Section tone="white" aria-labelledby="clinic-focus-title">
+        <Section tone="white" aria-labelledby="clinic-focus-title" className="overflow-x-clip">
           <Container className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div {...reveal("up")}>
               <span aria-hidden="true" className="mv-rule mb-5" />
@@ -114,14 +114,16 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
                 <BookingTrigger>Request an Appointment</BookingTrigger>
               </div>
             </div>
-            {/* The photo is decorative support for the copy, so phones and tablets skip it. */}
+            {/* The focus photo shows a clinical scene for the specialisation, so it appears at every width;
+                the rounded frame keeps the whole scene in view. */}
             {focusImage ? (
-              <div {...reveal("right", 1)} className="hidden lg:block">
+              <div {...reveal("right", 1)} className="mx-auto w-full max-w-xl lg:max-w-none">
                 <SlantedMedia
                   image={focusImage}
+                  shape="frame"
                   caption="Illustrative stock photo; not a photograph of this clinic."
-                  aspect="aspect-[4/3]"
-                  sizes="40vw"
+                  aspect="aspect-[3/2]"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                 />
               </div>
             ) : null}
@@ -231,7 +233,7 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
                 href={clinic.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.16em] text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.16em] max-sm:min-h-11 max-sm:px-5 max-sm:py-2.5 max-sm:text-[0.7rem] max-sm:tracking-[0.12em] text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
               >
                 Get directions
               </a>

@@ -17,6 +17,7 @@ export const siteImages = {
   guidedStrengthExercise: {
     src: "/images/homepage/guided-strength-exercise.jpg",
     alt: "A clinician guiding a woman through a light dumbbell exercise",
+    objectPosition: "center 30%",
   },
   tableExerciseGuidance: {
     src: "/images/rehabilitation/table-exercise-guidance.jpg",
@@ -42,9 +43,12 @@ export const siteImages = {
     src: "/images/about/patient-centred-consultation.jpg",
     alt: "A healthcare professional speaking with a woman during a consultation",
   },
-  orthopaedicRehabilitation: {
-    src: "/images/rehabilitation/orthopaedic-mobility.jpg",
-    alt: "A therapist applying kinesiology tape to a person's knee",
+  // Landscape, but set in the smaller frame of the /clinics banner pair: the position keeps both
+  // faces in view and leaves the framed certificates on the left wall out of the crop.
+  clinicNeckAssessment: {
+    src: "/images/clinics/neck-assessment-treatment-room.jpg",
+    alt: "A physiotherapist assessing a young man's neck in a treatment room with anatomy charts on the wall",
+    objectPosition: "60% center",
   },
   onlineConsultation: {
     src: "/images/consultation/online-healthcare-consultation.jpg",
@@ -150,10 +154,11 @@ export const siteImages = {
     alt: "A trainer checking a woman's technique as she lifts light dumbbells beside a bright window",
     objectPosition: "center 35%",
   },
-  womensWellnessPosture: {
-    src: "/images/areas-of-care/womens-wellness-posture-guidance.jpg",
-    alt: "A therapist guiding a woman's posture during an exercise session in a bright studio",
-    objectPosition: "center 35%",
+  // Women's health in a treatment room, for the clinic page's women's health feature. Shown whole in
+  // a rounded frame: the woman's head reaches the photo's left edge.
+  womensHealthAssessment: {
+    src: "/images/womens-health/lower-back-pelvis-assessment.jpg",
+    alt: "A clinician assessing a seated woman's lower back and pelvis on a treatment table",
   },
 } as const;
 

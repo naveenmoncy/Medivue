@@ -58,7 +58,7 @@ export function ClinicCard({ clinic }: ClinicCardProps) {
           <Link
             href={`/clinics/${clinic.slug}`}
             aria-label={`Explore ${clinic.displayName}`}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary bg-brand-primary px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.16em] text-brand-white transition-colors duration-200 after:absolute after:inset-0 after:z-10 group-hover:border-brand-primary-deep group-hover:bg-brand-primary-deep focus-visible:outline-none"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary bg-brand-primary px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.16em] max-sm:min-h-11 max-sm:px-5 max-sm:py-2.5 max-sm:text-[0.7rem] max-sm:tracking-[0.12em] text-brand-white transition-colors duration-200 after:absolute after:inset-0 after:z-10 group-hover:border-brand-primary-deep group-hover:bg-brand-primary-deep focus-visible:outline-none"
           >
             Explore Clinic
             <ArrowRight aria-hidden="true" size={16} className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />

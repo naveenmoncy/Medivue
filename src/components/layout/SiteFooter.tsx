@@ -50,7 +50,8 @@ export function SiteFooter() {
               <MedivueLogo className="w-24 sm:w-28" />
             </Link>
             <p className="mt-5 max-w-xs font-heading text-lg font-semibold leading-snug text-brand-white">{siteConfig.description}</p>
-            <p className="mv-eyebrow mt-3 whitespace-nowrap text-[0.62rem] tracking-[0.2em] text-brand-secondary">Every step back to life.</p>
+            {/* Tighter tracking between lg and xl (as in the header button) keeps the one-line tagline inside its narrow column. */}
+            <p className="mv-eyebrow mt-3 whitespace-nowrap text-[0.62rem] tracking-[0.2em] text-brand-secondary lg:max-xl:tracking-[0.1em]">Every step back to life.</p>
             {socialLinks.length > 0 ? (
               <ul className="mt-5 flex items-center gap-3" aria-label="Social media">
                 {socialLinks.map(({ label, href }) => (

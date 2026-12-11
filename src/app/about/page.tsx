@@ -98,10 +98,11 @@ export default function AboutPage() {
           />
           <ol className="mt-14 grid gap-5 md:grid-cols-2">
             {aboutContent.approach.map((item, index) => (
-              <li key={item.title} {...reveal("up", index)} className="mv-card mv-card-hover grid grid-cols-[3.5rem_1fr] gap-4 p-6 pt-8 sm:p-8">
+              <li key={item.title} {...reveal("up", index)} className="mv-card mv-card-hover grid grid-cols-[2.75rem_1fr] gap-3 p-6 pt-8 sm:grid-cols-[3.5rem_1fr] sm:gap-4 sm:p-8">
                 <span aria-hidden="true" className="mv-num text-4xl leading-none">{String(index + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3 className="font-heading text-lg font-bold uppercase tracking-[0.08em] text-brand-primary">{item.title}</h3>
+                  {/* Slightly smaller below lg so long words such as "Multidisciplinary" fit narrow cards. */}
+                  <h3 className="font-heading text-[1.05rem] font-bold uppercase tracking-[0.06em] text-brand-primary lg:text-lg lg:tracking-[0.08em]">{item.title}</h3>
                   <p className="mt-2 text-base leading-7 text-brand-text">{item.description}</p>
                 </div>
               </li>

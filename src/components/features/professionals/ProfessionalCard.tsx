@@ -142,11 +142,12 @@ export function ProfessionalCard({ professional, headingLevel: Heading = "h3" }:
         ) : null}
 
         <div className="mt-auto flex flex-wrap gap-3 pt-6">
-          <Button href={profileHref} className="flex-1 px-5" aria-label={`View profile of ${name}`}>
+          {/* Short labels stay on one line; the row itself wraps if the card is too narrow. */}
+          <Button href={profileHref} className="flex-1 whitespace-nowrap px-5" aria-label={`View profile of ${name}`}>
             View profile
           </Button>
           {acceptingAppointments ? (
-            <BookingTrigger variant="outline" className="flex-1 px-5" aria-label={`Book an appointment with ${name}`}>
+            <BookingTrigger variant="outline" className="flex-1 whitespace-nowrap px-5" aria-label={`Book an appointment with ${name}`}>
               Book
             </BookingTrigger>
           ) : (

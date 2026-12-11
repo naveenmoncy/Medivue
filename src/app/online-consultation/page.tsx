@@ -66,7 +66,8 @@ export default function OnlineConsultationPage() {
         </Notice>
       </PageHero>
 
-      <Section tone="white">
+      {/* Clips the photo's slide-in from the right so phones never get a sideways scroll. */}
+      <Section tone="white" className="overflow-x-clip">
         <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading

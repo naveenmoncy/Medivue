@@ -152,7 +152,7 @@ export const focusAreas: readonly FocusArea[] = [
     clinic: {
       focusSentence: "Women’s health and wellbeing is this clinic’s main focus, alongside the other services available here.",
       programmesFallback: "Ask the clinic which women’s health programmes are currently available.",
-      image: siteImages.womensWellnessPosture,
+      image: siteImages.womensHealthAssessment,
     },
   },
   {

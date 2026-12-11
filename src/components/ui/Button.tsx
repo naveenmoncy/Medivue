@@ -43,8 +43,13 @@ const variantStyles: Record<ButtonVariant, string> = {
     "border-2 border-brand-white/70 bg-transparent text-brand-white hover:border-brand-white hover:bg-brand-white hover:text-brand-primary",
 };
 
-function getButtonClassName(variant: ButtonVariant, className = "") {
-  return `inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.16em] transition-[color,background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary disabled:pointer-events-none disabled:opacity-50 ${variantStyles[variant]} ${className}`;
+// From the sm breakpoint labels stay on one line. On phones a long label may wrap
+// inside the button instead of pushing the page wider than the screen.
+// Phones get a more compact button (smaller type, tighter tracking and padding) that still
+// keeps a 44px touch target; the max-sm values leave every larger screen unchanged.
+/** The shared button classes, for elements that must look like a Button but are not one (e.g. a PDF download). */
+export function getButtonClassName(variant: ButtonVariant, className = "") {
+  return `inline-flex min-h-12 items-center justify-center gap-2 text-balance rounded-full px-6 py-3 text-center font-heading text-[0.75rem] font-semibold uppercase leading-[1.2] tracking-[0.16em] max-sm:min-h-11 max-sm:px-5 max-sm:py-2.5 max-sm:text-[0.7rem] max-sm:tracking-[0.12em] sm:whitespace-nowrap [&>svg]:shrink-0 transition-[color,background-color,border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary disabled:pointer-events-none disabled:opacity-50 ${variantStyles[variant]} ${className}`;
 }
 
 export function Button(props: ButtonProps) {

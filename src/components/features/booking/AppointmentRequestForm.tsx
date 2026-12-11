@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { CheckCircle2, Download, Info, LoaderCircle, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { CalendarCheck, CheckCircle2, Download, Info, LoaderCircle, MessageSquareText, Phone, Send, UserRound, X, type LucideIcon } from "lucide-react";
+import { Button, getButtonClassName } from "@/components/ui/Button";
+import { IconTile } from "@/components/ui/IconTile";
 import { fieldClassName, fieldDescribedBy, FormField } from "@/components/ui/Field";
 import { SummaryList, SummaryRow } from "@/components/ui/SummaryList";
 import { bookingCopy } from "@/data/booking";
@@ -69,22 +70,41 @@ function PdfButton({ label, busyLabel, create, className = textLinkClassName }: 
   );
 }
 
+/** A field's leading icon, inside the input's left padding (the input carries pl-11). */
+function FieldIcon({ Icon, multiline = false }: { Icon: LucideIcon; multiline?: boolean }) {
+  return (
+    <Icon
+      aria-hidden="true"
+      size={18}
+      strokeWidth={1.8}
+      className={`pointer-events-none absolute left-4 text-brand-primary/60 ${multiline ? "top-3.5" : "top-1/2 -translate-y-1/2"}`}
+    />
+  );
+}
+
+// A soft blue-to-green header with the slanted calendar tile, so the request reads as Medivue's own
+// form; the fields below stay on plain white.
 function DialogHeader({ variant, titleId, descriptionId, onClose }: { variant: "modal" | "page"; titleId: string; descriptionId: string; onClose?: () => void }) {
   return (
-    <div className="relative border-b border-brand-border px-6 pb-5 pt-6 sm:px-8">
-      <span aria-hidden="true" className="mb-3.5 block h-[3px] w-10 rounded-full bg-brand-secondary" />
-      <h2 id={titleId} className="pr-12 text-2xl font-bold leading-tight text-brand-primary sm:text-[1.7rem]">
-        {bookingCopy.title}
-      </h2>
-      <p id={descriptionId} className="mt-1.5 pr-6 text-sm leading-6 text-brand-muted sm:text-[0.95rem]">
-        {bookingCopy.description}
-      </p>
+    <div className="mv-tint relative border-b border-brand-border px-6 pb-6 pt-6 sm:px-8 sm:pt-7">
+      <div className={`flex items-start gap-4 ${variant === "modal" ? "pr-12" : ""}`}>
+        <IconTile Icon={CalendarCheck} tone="primary" className="mt-1 max-sm:hidden" />
+        <div className="min-w-0">
+          <span aria-hidden="true" className="mb-2.5 block h-[3px] w-10 rounded-full bg-brand-secondary" />
+          <h2 id={titleId} className="text-[1.45rem] font-bold leading-tight text-brand-primary sm:text-[1.7rem]">
+            {bookingCopy.title}
+          </h2>
+          <p id={descriptionId} className="mt-1.5 text-sm leading-6 text-brand-muted sm:text-[0.95rem]">
+            {bookingCopy.description}
+          </p>
+        </div>
+      </div>
       {variant === "modal" && onClose ? (
         <button
           type="button"
           onClick={onClose}
           aria-label="Close appointment request"
-          className="absolute right-4 top-4 grid size-11 place-items-center rounded-full text-brand-muted transition-colors hover:bg-brand-soft hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:right-5 sm:top-5"
+          className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-brand-white/70 text-brand-muted transition-colors hover:bg-brand-white hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:right-5 sm:top-5"
         >
           <X aria-hidden="true" size={20} />
         </button>
@@ -174,22 +194,24 @@ export function AppointmentRequestForm({ variant, titleId, descriptionId, onClos
     return (
       <>
         {header}
-        <div className="px-6 py-7 sm:px-8">
-          <div className="flex items-start gap-4">
-            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-secondary-soft text-brand-primary">
-              <CheckCircle2 aria-hidden="true" size={26} />
+        <div className="mv-enter px-6 py-7 sm:px-8 sm:py-8">
+          <div className="flex flex-col items-center text-center">
+            <span className="grid size-16 place-items-center rounded-full bg-brand-secondary-soft text-brand-primary ring-8 ring-brand-secondary-soft/40">
+              <CheckCircle2 aria-hidden="true" size={32} strokeWidth={1.8} />
             </span>
-            <div role="status">
-              <h3 ref={successHeadingRef} tabIndex={-1} className="text-xl font-bold text-brand-primary outline-none">
+            <div role="status" className="mt-4">
+              <h3 ref={successHeadingRef} tabIndex={-1} className="text-2xl font-bold text-brand-primary outline-none">
                 {bookingCopy.successTitle}
               </h3>
-              <p className="mt-1.5 text-base leading-7 text-brand-text">{bookingCopy.successMessage}</p>
+              <p className="mx-auto mt-1.5 max-w-md text-base leading-7 text-brand-text">{bookingCopy.successMessage}</p>
             </div>
           </div>
 
           {result.status === "preview" ? (
-            <div className="mt-5 flex gap-3 rounded-r-md border-l-4 border-brand-secondary bg-brand-soft p-4 text-sm leading-6 text-brand-muted">
-              <Info aria-hidden="true" size={18} className="mt-0.5 shrink-0 text-brand-primary" />
+            <div className="mt-6 flex gap-3 rounded-xl border border-brand-secondary/60 bg-brand-secondary-soft/50 p-3.5 text-sm leading-6 text-brand-text">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-white text-brand-primary">
+                <Info aria-hidden="true" size={15} />
+              </span>
               <p>
                 {bookingCopy.previewNotice}{" "}
                 <Link href="/contact" onClick={onClose} className="font-semibold text-brand-primary underline-offset-4 hover:underline">
@@ -199,18 +221,24 @@ export function AppointmentRequestForm({ variant, titleId, descriptionId, onClos
             </div>
           ) : null}
 
-          <SummaryList className="mt-5 border-y border-brand-border">
-            <SummaryRow label="Patient’s name" value={payload.patientName} />
-            <SummaryRow label="Phone number" value={payload.phone} />
-            <SummaryRow label="Additional information" value={payload.notes ?? "Not provided"} />
-          </SummaryList>
-          <p className="mt-3 text-xs leading-5 text-brand-muted">{bookingCopy.notConfirmedNotice}</p>
+          <div className="mt-6 rounded-2xl border border-brand-border bg-brand-soft px-5 pb-2 pt-4">
+            <p className="mv-eyebrow text-[0.62rem] text-brand-primary">Your request</p>
+            <SummaryList className="mt-1">
+              <SummaryRow label="Patient’s name" value={payload.patientName} />
+              <SummaryRow label="Phone number" value={payload.phone} />
+              <SummaryRow label="Additional information" value={payload.notes ?? "Not provided"} />
+            </SummaryList>
+          </div>
+          <p className="mt-3 flex items-start gap-2 text-xs leading-5 text-brand-muted">
+            <Info aria-hidden="true" size={14} className="mt-0.5 shrink-0 text-brand-primary" />
+            {bookingCopy.notConfirmedNotice}
+          </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
             <PdfButton
               label={bookingCopy.downloadSummaryLabel}
               busyLabel="Preparing PDF…"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-primary bg-brand-primary px-6 py-3 font-heading text-[0.75rem] font-semibold uppercase leading-none tracking-[0.14em] text-brand-white transition-colors hover:border-brand-primary-deep hover:bg-brand-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary aria-busy:cursor-wait"
+              className={getButtonClassName("primary", "w-full aria-busy:cursor-wait sm:w-auto")}
               create={async () => (await import("@/lib/booking/pdf")).downloadRequestSummary(payload, result)}
             />
             {variant === "modal" ? (
@@ -234,57 +262,69 @@ export function AppointmentRequestForm({ variant, titleId, descriptionId, onClos
     <>
       {header}
       <form noValidate onSubmit={handleSubmit} aria-describedby={`${descriptionId} ${noticeId}`}>
-        <div className="space-y-4 px-6 py-6 sm:px-8">
+        <div className="space-y-5 px-6 py-6 sm:px-8">
           <FormField label="Patient’s Name" htmlFor={ids.patientName} error={errors.patientName}>
-            <input
-              id={ids.patientName}
-              name="patientName"
-              type="text"
-              autoComplete="name"
-              required
-              maxLength={requestLimits.patientName}
-              value={values.patientName}
-              onChange={(event) => update("patientName", event.target.value)}
-              onBlur={() => validateOnBlur("patientName")}
-              placeholder="Enter patient’s name"
-              aria-invalid={Boolean(errors.patientName)}
-              aria-describedby={fieldDescribedBy(ids.patientName, { error: errors.patientName })}
-              className={fieldClassName}
-            />
+            <div className="relative">
+              <FieldIcon Icon={UserRound} />
+              <input
+                id={ids.patientName}
+                name="patientName"
+                type="text"
+                autoComplete="name"
+                autoCapitalize="words"
+                enterKeyHint="next"
+                required
+                maxLength={requestLimits.patientName}
+                value={values.patientName}
+                onChange={(event) => update("patientName", event.target.value)}
+                onBlur={() => validateOnBlur("patientName")}
+                placeholder="Enter patient’s name"
+                aria-invalid={Boolean(errors.patientName)}
+                aria-describedby={fieldDescribedBy(ids.patientName, { error: errors.patientName })}
+                className={`${fieldClassName} pl-11`}
+              />
+            </div>
           </FormField>
 
           <FormField label="Phone Number" htmlFor={ids.phone} error={errors.phone} hint={bookingCopy.phoneHint}>
-            <input
-              id={ids.phone}
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel"
-              required
-              maxLength={requestLimits.phone}
-              value={values.phone}
-              onChange={(event) => update("phone", event.target.value)}
-              onBlur={() => validateOnBlur("phone")}
-              placeholder="+ country code and number"
-              aria-invalid={Boolean(errors.phone)}
-              aria-describedby={fieldDescribedBy(ids.phone, { error: errors.phone, hint: "hint" })}
-              className={fieldClassName}
-            />
+            <div className="relative">
+              <FieldIcon Icon={Phone} />
+              <input
+                id={ids.phone}
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                enterKeyHint="next"
+                required
+                maxLength={requestLimits.phone}
+                value={values.phone}
+                onChange={(event) => update("phone", event.target.value)}
+                onBlur={() => validateOnBlur("phone")}
+                placeholder="+ country code and number"
+                aria-invalid={Boolean(errors.phone)}
+                aria-describedby={fieldDescribedBy(ids.phone, { error: errors.phone, hint: "hint" })}
+                className={`${fieldClassName} pl-11`}
+              />
+            </div>
           </FormField>
 
           <FormField label="Additional Information" optional htmlFor={ids.notes} error={errors.notes}>
-            <textarea
-              id={ids.notes}
-              name="notes"
-              rows={3}
-              maxLength={requestLimits.notes}
-              value={values.notes}
-              onChange={(event) => update("notes", event.target.value)}
-              placeholder={bookingCopy.notesPlaceholder}
-              aria-invalid={Boolean(errors.notes)}
-              aria-describedby={errors.notes ? `${ids.notes}-error` : `${ids.notes}-hint`}
-              className={`${fieldClassName} min-h-24 resize-y py-3 leading-6`}
-            />
+            <div className="relative">
+              <FieldIcon Icon={MessageSquareText} multiline />
+              <textarea
+                id={ids.notes}
+                name="notes"
+                rows={3}
+                maxLength={requestLimits.notes}
+                value={values.notes}
+                onChange={(event) => update("notes", event.target.value)}
+                placeholder={bookingCopy.notesPlaceholder}
+                aria-invalid={Boolean(errors.notes)}
+                aria-describedby={errors.notes ? `${ids.notes}-error` : `${ids.notes}-hint`}
+                className={`${fieldClassName} min-h-24 resize-y py-3 pl-11 leading-6`}
+              />
+            </div>
             {errors.notes ? null : (
               <p className="mt-2 flex items-baseline justify-between gap-4 text-sm text-brand-muted">
                 <span id={`${ids.notes}-hint`}>{bookingCopy.privacyNote}</span>
@@ -297,8 +337,11 @@ export function AppointmentRequestForm({ variant, titleId, descriptionId, onClos
         </div>
 
         <div className="space-y-4 border-t border-brand-border px-6 pb-6 pt-5 sm:px-8">
-          <p id={noticeId} className="flex gap-2.5 rounded-r-md border-l-4 border-brand-secondary bg-brand-soft px-4 py-3 text-sm leading-6 text-brand-text">
-            <Info aria-hidden="true" size={16} className="mt-1 shrink-0 text-brand-primary" />
+          {/* Set apart from the fields so the request-only status is read before sending. */}
+          <p id={noticeId} className="flex gap-3 rounded-xl border border-brand-secondary/60 bg-brand-secondary-soft/50 p-3.5 text-sm leading-6 text-brand-text">
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-white text-brand-primary">
+              <Info aria-hidden="true" size={15} />
+            </span>
             <span>{bookingCopy.requestOnlyNotice}</span>
           </p>
 
@@ -321,7 +364,10 @@ export function AppointmentRequestForm({ variant, titleId, descriptionId, onClos
                   Sending request…
                 </>
               ) : (
-                bookingCopy.submitLabel
+                <>
+                  {bookingCopy.submitLabel}
+                  <Send aria-hidden="true" size={15} />
+                </>
               )}
             </Button>
             <p className="sr-only" role="status">
@@ -330,7 +376,7 @@ export function AppointmentRequestForm({ variant, titleId, descriptionId, onClos
             {getSubmissionMode() === "preview" ? <p className="mt-2.5 text-center text-xs leading-5 text-brand-muted">{bookingCopy.previewShort}</p> : null}
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-dashed border-brand-border pt-4 sm:flex-row sm:items-center sm:justify-between">
             <PdfButton
               label={bookingCopy.downloadBlankLabel}
               busyLabel="Preparing the form…"

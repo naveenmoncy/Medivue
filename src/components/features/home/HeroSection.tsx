@@ -73,31 +73,42 @@ export function HeroSection() {
             </p>
           </div>
 
-          {/* Panels and stroke lean at the shared slant, so their edges stay parallel. Phones get one wide
-              panel in a 4:3 field; from sm the second panel joins; from lg the field is square beside the text. */}
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-[28rem] lg:aspect-square lg:max-w-none">
-            <div style={enterDelay(160)} className="mv-enter mv-slant absolute left-0 top-[7%] hidden h-[80%] w-[56%] overflow-hidden sm:block">
+          {/* Phones: both photos side by side in rounded frames, staggered on a soft slanted panel, so each
+              is seen whole. From sm: the overlapping slanted panels of the printed banner, with the stroke
+              parallel to their edges; from lg the field is square beside the text. */}
+          <div className="relative mx-auto aspect-[5/4] w-full max-w-[28rem] sm:aspect-[4/3] lg:aspect-square lg:max-w-none">
+            <div aria-hidden="true" className="mv-slant absolute left-[20%] top-[12%] h-[76%] w-[60%] sm:hidden">
+              <div className="mv-tint h-full" />
+            </div>
+            <div
+              style={enterDelay(160)}
+              className="mv-enter mv-hero-panel absolute bottom-0 left-0 h-[66%] w-[46%] sm:bottom-auto sm:top-[7%] sm:h-[80%] sm:w-[56%]"
+            >
               <Image
                 src={siteImages.guidedStrengthExercise.src}
                 alt={siteImages.guidedStrengthExercise.alt}
                 fill
                 preload
-                sizes="(max-width: 1024px) 60vw, 30vw"
+                sizes="(max-width: 1024px) 50vw, 30vw"
                 className="object-cover"
+                style={{ objectPosition: siteImages.guidedStrengthExercise.objectPosition }}
               />
             </div>
-            <div style={enterDelay(300)} className="mv-enter mv-slant absolute inset-y-0 right-0 w-[75%] overflow-hidden sm:w-[55%] lg:w-[60%]">
+            <div
+              style={enterDelay(300)}
+              className="mv-enter mv-hero-panel absolute right-0 top-0 h-[90%] w-[50%] sm:h-full sm:w-[55%] lg:w-[60%]"
+            >
               <Image
                 src={siteImages.physioAssistedStretch.src}
                 alt={siteImages.physioAssistedStretch.alt}
                 fill
                 preload
-                sizes="(max-width: 1024px) 60vw, 30vw"
+                sizes="(max-width: 1024px) 50vw, 30vw"
                 className="object-cover"
                 style={{ objectPosition: siteImages.physioAssistedStretch.objectPosition }}
               />
             </div>
-            <span aria-hidden="true" style={enterDelay(440)} className="mv-stroke mv-enter left-[30%] top-[10%] h-[50%] sm:left-[6%] sm:top-[14%] sm:h-[42%] lg:left-[10%] lg:h-[46%]" />
+            <span aria-hidden="true" style={enterDelay(440)} className="mv-stroke mv-enter left-[9%] top-[5%] h-[22%] sm:left-[6%] sm:top-[14%] sm:h-[42%] lg:left-[10%] lg:h-[46%]" />
             <p className="absolute -bottom-7 right-0 text-xs text-brand-muted">Illustrative stock photos</p>
           </div>
         </Container>

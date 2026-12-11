@@ -9,8 +9,13 @@ export interface SlantedMediaImage {
 
 interface SlantedMediaProps {
   image: SlantedMediaImage;
-  /** A second photo set as the smaller, lower panel on the left, as in the homepage banner. */
+  /** A second photo, set in its own smaller frame to the left of the main one. */
   secondary?: SlantedMediaImage;
+  /**
+   * Single photos only. "slant" leans the whole photo at the brand angle; "frame" keeps it whole in a
+   * rounded frame with a small slanted notch, for scenes whose people reach the photo's corners.
+   */
+  shape?: "slant" | "frame";
   caption?: string;
   /** Aspect class for the whole field. */
   aspect?: string;
@@ -25,12 +30,13 @@ function imageStyle(image: SlantedMediaImage): CSSProperties | undefined {
   return image.objectPosition ? { objectPosition: image.objectPosition } : undefined;
 }
 
-// Photos framed as slanted panels at the shared brand angle, with the thin green stroke running
-// parallel beside them. With one photo, a soft blue-to-green panel sits offset behind it; with
-// two, the panels overlap as in the homepage banner.
+// Photos framed at the shared brand angle. One photo sits on a soft blue-to-green panel offset behind
+// it, the slanted one with the thin green stroke beside it. Two photos stand side by side in separate
+// rounded frames, staggered and never overlapping, so neither hides the people in the other.
 export function SlantedMedia({
   image,
   secondary,
+  shape = "slant",
   caption,
   aspect = "aspect-[4/3]",
   sizes = "(max-width: 1024px) 100vw, 50vw",
@@ -38,22 +44,33 @@ export function SlantedMedia({
   className = "",
   children,
 }: SlantedMediaProps) {
+  // Each frame of a pair is about half the field wide.
+  const pairSizes = "(max-width: 1024px) 50vw, 25vw";
+
   return (
     <figure className={`relative ${className}`}>
       <div className={`relative ${aspect} [container-type:size]`}>
         {secondary ? (
           <>
-            <div className="mv-slant absolute left-0 top-[9%] h-[78%] w-[55%]">
-              <div className="relative h-full overflow-hidden">
-                <Image src={secondary.src} alt={secondary.alt} fill preload={preload} sizes={sizes} className="object-cover" style={imageStyle(secondary)} />
-              </div>
+            <div aria-hidden="true" className="mv-slant absolute left-[20%] top-[12%] h-[76%] w-[60%]">
+              <div className="mv-tint h-full" />
             </div>
-            <div className="mv-slant absolute inset-y-0 right-0 w-[60%]">
-              <div className="relative h-full overflow-hidden">
-                <Image src={image.src} alt={image.alt} fill preload={preload} sizes={sizes} className="object-cover" style={imageStyle(image)} />
-              </div>
+            <div className="mv-frame absolute bottom-0 left-0 h-[66%] w-[46%]">
+              <Image src={secondary.src} alt={secondary.alt} fill preload={preload} sizes={pairSizes} className="object-cover" style={imageStyle(secondary)} />
             </div>
-            <span aria-hidden="true" className="mv-stroke left-[9%] top-[15%] h-[44%]" />
+            <div className="mv-frame absolute right-0 top-0 h-[90%] w-[50%]">
+              <Image src={image.src} alt={image.alt} fill preload={preload} sizes={pairSizes} className="object-cover" style={imageStyle(image)} />
+            </div>
+            <span aria-hidden="true" className="mv-stroke left-[9%] top-[5%] h-[22%]" />
+          </>
+        ) : shape === "frame" ? (
+          <>
+            <div aria-hidden="true" className="mv-frame absolute inset-0 translate-x-3 translate-y-3 sm:translate-x-5 sm:translate-y-5">
+              <div className="mv-tint h-full" />
+            </div>
+            <div className="mv-frame absolute inset-0">
+              <Image src={image.src} alt={image.alt} fill preload={preload} sizes={sizes} className="object-cover" style={imageStyle(image)} />
+            </div>
           </>
         ) : (
           <>

@@ -426,6 +426,39 @@
     clip-path: polygon(calc(var(--mv-slant-tan) * 100cqh) 0, 100% 0, 100% 100%, 0 100%);
   }
 
+  /* A rounded photo frame with only a small top-left notch at the shared slant: the brand angle
+     without cropping the people in the photo. Used for paired photos and wide clinical scenes. */
+  .mv-frame {
+    overflow: hidden;
+    border-radius: calc(var(--mv-radius) * 2);
+    clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 0 100%, 0 calc(1.25rem / var(--mv-slant-tan)));
+  }
+
+  /* Homepage banner panels: on phones, rounded frames set side by side (a full slant crops too much
+     of a panel that narrow); from sm, the overlapping slanted panels of the printed banner. */
+  .mv-hero-panel {
+    container-type: size;
+    overflow: hidden;
+    border-radius: calc(var(--mv-radius) * 2);
+    clip-path: polygon(1.25rem 0, 100% 0, 100% 100%, 0 100%, 0 calc(1.25rem / var(--mv-slant-tan)));
+  }
+
+  @media (width >= 40rem) {
+    .mv-hero-panel {
+      border-radius: 0;
+      clip-path: none;
+    }
+
+    .mv-hero-panel > * {
+      clip-path: polygon(
+        calc(var(--mv-slant-tan) * 100cqh) 0,
+        100% 0,
+        calc(100% - var(--mv-slant-tan) * 100cqh) 100%,
+        0 100%
+      );
+    }
+  }
+
   /* A thin green diagonal stroke, used as an accent beside photos. Its top stays put and the
      bottom swings left, matching the frames' left edges. */
   .mv-stroke {
