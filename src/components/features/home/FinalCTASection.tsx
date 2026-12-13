@@ -23,7 +23,8 @@ export function FinalCTASection() {
           <div {...reveal("up")}>
             <span aria-hidden="true" className="mv-rule mb-5" />
             <p className="mv-eyebrow text-brand-secondary">Take your first step today.</p>
-            <h2 className="mt-4 text-4xl font-bold uppercase leading-[1.1] tracking-[0.04em] sm:text-5xl">
+            {/* Below 360px the title steps down to 2rem so "APPOINTMENT" fits on one line. */}
+            <h2 className="mt-4 text-4xl font-bold uppercase leading-[1.1] tracking-[0.04em] max-[22.5rem]:text-[2rem] sm:text-5xl">
               <MarkedText text="Book your appointment" light />
             </h2>
             <p className="mt-6 max-w-xl text-lg italic text-brand-white/90">{programmeGroups.closingLine}</p>

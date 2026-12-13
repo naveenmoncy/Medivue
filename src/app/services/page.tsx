@@ -37,8 +37,8 @@ export default function ServicesPage() {
         crumb="Services"
         title="Our Healthcare Services"
         description={brandMessaging.positioning}
-        image={{ ...siteImages.seatedArmStretch, caption: "Illustrative stock photos" }}
-        secondaryImage={siteImages.guidedStrengthExercise}
+        image={{ ...siteImages.walkingFrameSupport, caption: "Illustrative stock photos" }}
+        secondaryImage={siteImages.pictureCardActivity}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <BookingTrigger>Book an Appointment</BookingTrigger>

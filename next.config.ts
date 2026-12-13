@@ -6,6 +6,11 @@ import { getMediaOrigins } from "./src/lib/professionals/media";
 // not cache it and the page can return if a clinic is verified later.
 const retiredClinicSlugs = ["trivandrum", "varkala"];
 
+// Clinic pages whose address changed. Old links keep working through a permanent (308) redirect.
+// "pallikkal" was a misspelling of Pallickal, corrected on 13 December 2026. Keep this list in step
+// with each clinic's `previousSlugs` in src/data/clinics.ts.
+const renamedClinicSlugs = [{ from: "pallikkal", to: "pallickal" }];
+
 const nextConfig: NextConfig = {
   // Development only. A phone or tablet opens the dev server at this computer's network address
   // (for example 192.168.1.33:3001). Next.js blocks that origin by default, so the page never
@@ -15,11 +20,18 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   redirects() {
-    return retiredClinicSlugs.map((slug) => ({
-      source: `/clinics/${slug}`,
-      destination: "/clinics",
-      permanent: false,
-    }));
+    return [
+      ...renamedClinicSlugs.map(({ from, to }) => ({
+        source: `/clinics/${from}`,
+        destination: `/clinics/${to}`,
+        permanent: true,
+      })),
+      ...retiredClinicSlugs.map((slug) => ({
+        source: `/clinics/${slug}`,
+        destination: "/clinics",
+        permanent: false,
+      })),
+    ];
   },
   images: {
     // Professional photos served by the Medivue backend (MEDIVUE_API_URL / MEDIVUE_MEDIA_ORIGINS).

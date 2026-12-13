@@ -4,6 +4,31 @@ All photographs below are illustrative stock images downloaded from Pexels and s
 
 The official site palette remains Medivue Blue `#0E5285`, Citrus Green `#94C000`, White Smoke `#F3F6F3`, White `#FFFFFF`, and Abyss Black `#242424` for text only. Photos were left natural. Bright rooms, neutral settings, and natural greenery harmonise with the palette without recolouring skin or clothing.
 
+## Image refresh (13 December 2026)
+
+This is the current record. Where it differs from the "Website use" columns in the older sections below, this section is correct.
+
+**Why.** The same model (a physiotherapist in light-blue scrubs, from one Pexels series) appeared in the homepage banner, the `/services`, `/clinics` and `/professionals` headers and the homepage Professionals section, and the green-scrubs dumbbell photo appeared in both the homepage banner and the `/services` header. Those pages therefore looked alike. In the `/professionals` photo the patient faced away from the camera. Five photos were replaced so that each of these headers shows different people, with faces, hands and the treatment visible.
+
+All five are Pexels photos. Each source page was checked on 13 December 2026 and showed "Free to use" under the [Pexels license](https://www.pexels.com/license/) (free commercial use, no attribution required). None has a watermark or a readable brand logo; the caregiver in the walking-frame photo wears a small lanyard badge that is not legible at the sizes shown. Each was downloaded once in portrait at 1600 × 2400 (the clinic photo at 1673 × 2400, resized to 1600 wide), re-encoded without its original metadata and stored locally. All are captioned on the site as illustrative stock photos and do not depict Medivue staff, patients or clinics.
+
+| New local file | Replaces (old file, kept in the project) | Website use | Original Pexels page | Photographer | Approval |
+| --- | --- | --- | --- | --- | --- |
+| `public/images/homepage/therapist-guided-arm-stretch.jpg` | `homepage/guided-strength-exercise.jpg` | Homepage banner, now the larger main panel. `homepage/physiotherapy-assisted-stretch.jpg` stays and moves to the smaller panel. | [A woman sitting on the therapy bed while stretching her arm](https://www.pexels.com/photo/a-woman-sitting-on-the-therapy-bed-while-stretching-her-arm-5793798/) (Pexels 5793798) | Yan Krukau | Awaiting Medivue approval |
+| `public/images/services/walking-frame-support.jpg` | `rehabilitation/seated-arm-stretch.jpg` | `/services` header, tall photo | [Caregiver talking to a senior woman in a corridor](https://www.pexels.com/photo/caregiver-talking-to-a-senior-woman-in-a-corridor-18429415/) (Pexels 18429415) | Jsme MILA | Awaiting Medivue approval |
+| `public/images/services/picture-card-language-activity.jpg` | `homepage/guided-strength-exercise.jpg` | `/services` header, smaller photo | [Man and boy sitting at the table and playing with cards](https://www.pexels.com/photo/man-and-boy-sitting-at-the-table-and-playing-with-cards-8654583/) (Pexels 8654583) | Mikhail Nilov | Awaiting Medivue approval |
+| `public/images/clinics/treatment-room-leg-stretch.jpg` | `clinics/clinic-leg-treatment.jpg` | `/clinics` header, tall photo (`clinics/neck-assessment-treatment-room.jpg` stays as the smaller photo) | [Physiotherapist holding patient's leg](https://www.pexels.com/photo/physiotherapist-holding-patients-leg-5794025/) (Pexels 5794025) | Yan Krukau | Awaiting Medivue approval |
+| `public/images/professionals/neck-assessment-in-clinic.jpg` | `rehabilitation/neck-shoulder-assessment.jpg` | `/professionals` header and homepage Professionals section, tall photo (`brand/physiotherapy-rehab-scrubs-illustrative.jpg` stays as the smaller photo) | [Professional massage therapist treating a female patient's injured neck](https://www.pexels.com/photo/professional-massage-therapist-treating-a-female-patient-s-injured-neck-4506213/) (Pexels 4506213) | kaboompics | Awaiting Medivue approval |
+
+Reviewed and kept unchanged, because they already show their subject clearly:
+
+- **Pallickal clinic page:** the women's health feature `womens-health/lower-back-pelvis-assessment.jpg` (a lower-back assessment in a treatment room, approved on 11 December 2026) and the general clinic photo `clinics/illustrative-physiotherapy-clinic.jpg`.
+- **About page:** `about/patient-centred-consultation.jpg`, `about/guided-mobility-stretch.jpg` and `homepage/guided-rehabilitation.jpg`.
+- **Services:** the four pillar photos and the six service photos. For Occupational Therapy, a landscape photo of a therapist guiding a daily-living or fine-motor activity was searched for on Pexels; none suitable was found (the closest was portrait only, and a landscape crop lost either the faces or the activity), so `services/hand-therapy.jpg` stays. Hand therapy is part of occupational therapy.
+- **Homepage:** the About, Areas of Care, service, care-option, clinic and online-consultation photos.
+
+Not displayed but kept in the project on purpose (do not delete): the four replaced files above, and `areas-of-care/womens-wellness-posture-guidance.jpg` and `rehabilitation/orthopaedic-mobility.jpg` from 10 December 2026.
+
 ## Frame-fit update (December 2026)
 
 The redesigned site frames photos in slanted panels. Each photo is now chosen for the shape it fills, so the subject stays whole and the scene reads at a glance:
@@ -48,23 +73,23 @@ Notes:
 
 ## Consolidated UI update (10 December 2026)
 
-Paired photos (page headers, the homepage About and Professionals sections, and the homepage banner on phones) now stand side by side in separate rounded frames instead of overlapping slanted panels, so neither photo hides the people in the other. The Pallikkal women's health feature uses a rounded frame that shows its photo whole. Two Pexels photos were added; both were checked on their Pexels pages as free downloads under the [Pexels license](https://www.pexels.com/license/) (free commercial use, no attribution required), downloaded once at 2400 × 1600, re-encoded without their original metadata and stored locally. They are captioned as illustrative stock photos and do not depict Medivue staff, patients or clinics.
+Paired photos (page headers, the homepage About and Professionals sections, and the homepage banner on phones) now stand side by side in separate rounded frames instead of overlapping slanted panels, so neither photo hides the people in the other. The Pallickal women's health feature uses a rounded frame that shows its photo whole. Two Pexels photos were added; both were checked on their Pexels pages as free downloads under the [Pexels license](https://www.pexels.com/license/) (free commercial use, no attribution required), downloaded once at 2400 × 1600, re-encoded without their original metadata and stored locally. They are captioned as illustrative stock photos and do not depict Medivue staff, patients or clinics.
 
 | Local file | Frame | Website use | Original Pexels page | Photographer |
 | --- | --- | --- | --- | --- |
-| `public/images/womens-health/lower-back-pelvis-assessment.jpg` | Landscape, rounded frame | Pallikkal clinic page, women's health feature (all screen sizes) | [A woman stretching her lower back in the clinic](https://www.pexels.com/photo/a-woman-stretching-her-lower-back-in-the-message-clinic-5793794/) (Pexels 5793794) | Yan Krukau |
+| `public/images/womens-health/lower-back-pelvis-assessment.jpg` | Landscape, rounded frame | Pallickal clinic page, women's health feature (all screen sizes) | [A woman stretching her lower back in the clinic](https://www.pexels.com/photo/a-woman-stretching-her-lower-back-in-the-message-clinic-5793794/) (Pexels 5793794) | Yan Krukau |
 | `public/images/clinics/neck-assessment-treatment-room.jpg` | Landscape, set in the smaller frame of a pair | `/clinics` header (second photo) | [Young man being examined by a physiotherapist](https://www.pexels.com/photo/young-man-on-being-examined-by-a-physiotherapist-14797755/) (Pexels 14797755) | World Sikh Organization of Canada |
 
 Notes:
 
 - No free stock photo of prenatal or postnatal physiotherapy in a clinic was found on Pexels or Unsplash (results were home yoga, gym classes, spa massage or paid Unsplash+ images), so the women's health feature shows a lower-back and pelvis assessment in a treatment room.
 - The neck-assessment photo has framed certificates on the left wall, one with a readable logo. Its `objectPosition` ("60% center" in `src/data/images.ts`) keeps them outside the crop; check this if the photo is ever used in a wider frame. The original file's embedded metadata carried a generic copyright line; the Pexels page lists the photo as free under the Pexels license.
-- Replaced and no longer displayed (files kept, not deleted): `areas-of-care/womens-wellness-posture-guidance.jpg` (exercise-studio scene, formerly the Pallikkal women's health feature) and `rehabilitation/orthopaedic-mobility.jpg` (knee taping on a sports-hall floor, formerly the `/clinics` header's second photo).
-- All new subjects still need Medivue approval before launch.
+- Replaced and no longer displayed, but kept in the project on purpose (do not delete): `areas-of-care/womens-wellness-posture-guidance.jpg` (exercise-studio scene, formerly the Pallickal women's health feature) and `rehabilitation/orthopaedic-mobility.jpg` (knee taping on a sports-hall floor, formerly the `/clinics` header's second photo).
+- Approved on 11 December 2026: the two photos above and the redesigned image frames.
 
 ## Areas of Care and clinic focus update (December 2026)
 
-The homepage "Our Areas of Care" section has four landscape cards, one per focus area, and the Pallikkal clinic page has a women's health feature. These five Pexels photos were added for them. They are landscape 3:2, stored locally, not recoloured and captioned as illustrative stock photos. None depicts Medivue staff, patients or clinics.
+The homepage "Our Areas of Care" section has four landscape cards, one per focus area, and the Pallickal clinic page has a women's health feature. These five Pexels photos were added for them. They are landscape 3:2, stored locally, not recoloured and captioned as illustrative stock photos. None depicts Medivue staff, patients or clinics.
 
 | Local file | Frame | Website use | Original Pexels page | Photographer |
 | --- | --- | --- | --- | --- |
@@ -72,7 +97,7 @@ The homepage "Our Areas of Care" section has four landscape cards, one per focus
 | `public/images/areas-of-care/neurological-balance-practice.jpg` | Landscape | Homepage Areas of Care: Neurological card | [A fitness coach supervising an older woman's workout](https://www.pexels.com/photo/a-fitness-coach-supervising-an-elderly-woman-workout-4587382/) | Anna Shvets |
 | `public/images/areas-of-care/womens-health-pregnancy-exercise.jpg` | Landscape | Homepage Areas of Care: Women's Health card | [A pregnant woman exercising with her trainer](https://www.pexels.com/photo/a-pregnant-woman-exercising-at-home-with-her-personal-trainer-7055680/) | Pavel Danilyuk |
 | `public/images/areas-of-care/fitness-strength-training.jpg` | Landscape | Homepage Areas of Care: Fitness, Strength & Conditioning card | [Man and woman with dumbbells](https://www.pexels.com/photo/man-and-woman-with-dumbbells-6496085/) | Gustavo Fring |
-| `public/images/areas-of-care/womens-wellness-posture-guidance.jpg` | Landscape | No longer displayed (replaced on the Pallikkal page, 10 December 2026) | [Therapist helping a client with her exercises](https://www.pexels.com/photo/therapist-helping-a-client-in-her-exercises-5992858/) | Kampus Production |
+| `public/images/areas-of-care/womens-wellness-posture-guidance.jpg` | Landscape | No longer displayed (replaced on the Pallickal page, 10 December 2026) | [Therapist helping a client with her exercises](https://www.pexels.com/photo/therapist-helping-a-client-in-her-exercises-5992858/) | Kampus Production |
 
 Notes:
 
@@ -98,7 +123,7 @@ Notes:
 | `public/images/services/speech-language-communication.jpg` | Speech and Language Therapy card and detail page | [Woman Holding Card Illustrations](https://www.pexels.com/photo/woman-holding-card-illustrations-7156130/) | Gustavo Fring | A bright, neutral conversation scene with picture flashcards. Used as a language-learning concept only; it is not presented as a speech-therapy session. Soft whites and greys harmonise with the blue-and-white interface; the orange cards remain natural. | Medivue approval before launch; stock subjects are illustrative. |
 | `public/images/services/home-nursing-support.jpg` | Home Nursing card and detail page | [Woman Measuring an Older Man’s Blood Pressure](https://www.pexels.com/photo/woman-measuring-the-blood-pressure-of-an-elderly-man-with-a-blood-pressure-monitor-7345476/) | Antoni Shkraba | A healthcare worker and older adult in a bright home-like room, with a clear supportive interaction. The source describes a healthcare worker, so the page does not identify her as a nurse or Medivue professional. Natural whites and soft neutrals complement Medivue Blue and White Smoke. | Medivue approval before launch; stock subjects are illustrative. |
 | `public/images/services/elder-care.jpg` | Elder Care card and detail page | [Elderly Caregiver Assisting Senior Woman at Home](https://www.pexels.com/photo/elderly-caregiver-assisting-senior-woman-at-home-29372727/) | Jsme MILA | Shows a caregiver assisting an older woman at home, a direct elder-care context with natural, warm light. It is not described as nursing. | Medivue approval before launch. |
-| `public/images/clinics/illustrative-physiotherapy-clinic.jpg` | Clinic directory introduction and homepage clinic section | [Physiotherapist in Examination Room](https://www.pexels.com/photo/physiotherapist-in-examination-room-7942574/) | Basil Otshudi | A clinical treatment room with daylight and neutral surfaces. It is captioned as illustrative and explicitly not the Pallikkal clinic. | Medivue approval before launch; replace with an authentic Pallikkal photo when available. |
+| `public/images/clinics/illustrative-physiotherapy-clinic.jpg` | Clinic directory introduction and homepage clinic section | [Physiotherapist in Examination Room](https://www.pexels.com/photo/physiotherapist-in-examination-room-7942574/) | Basil Otshudi | A clinical treatment room with daylight and neutral surfaces. It is captioned as illustrative and explicitly not the Pallickal clinic. | Medivue approval before launch; replace with an authentic Pallickal photo when available. |
 | `public/images/consultation/online-healthcare-consultation.jpg` | Homepage online-consultation section and `/online-consultation` hero | [A Doctor Doing Online Consultation](https://www.pexels.com/photo/a-doctor-doing-online-consultation-8376266/) | Tima Miroshnichenko | A professional shown during a remote consultation; bright, neutral office colours harmonise with the brand. The route provides consultation information and a demonstration request workflow; no live scheduling or consultation is connected. | Medivue approval before launch. |
 
 ## Candidate comparison
@@ -187,6 +212,6 @@ The existing [services-candidates.jpg](image-review/services-candidates.jpg) rem
 - Speech and Language Therapy uses a conceptual flashcard-learning photo, not a therapy session. Home Nursing uses a general home healthcare interaction; it is not identified as nursing or a Medivue visit.
 - The Professionals page keeps its verified-profile empty state. Its introductory stock image is explicitly labelled as illustrative and does not create a profile or claim the subjects work at Medivue.
 - The online-consultation photograph is used in the homepage section and on the `/online-consultation` route. Phase 7's consultation information and demonstration request workflow are implemented; live scheduling and consultations are not connected.
-- The clinic photograph is illustrative only and is accompanied by a caption that it is not the Pallikkal clinic. Replace it with an authentic, company-approved location photo when one is available.
+- The clinic photograph is illustrative only and is accompanied by a caption that it is not the Pallickal clinic. Replace it with an authentic, company-approved location photo when one is available.
 - No image with an unrelated visible logo was selected. The logo-bearing physiotherapy candidate was rejected and was not copied into the project.
 - No image was recoloured or externally hotlinked. All production photographs are local files under `public/images/`.

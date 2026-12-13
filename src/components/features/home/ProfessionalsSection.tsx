@@ -24,7 +24,7 @@ export function ProfessionalsSection() {
         </div>
         <div {...reveal("right")}>
           <SlantedMedia
-            image={siteImages.neckShoulderAssessment}
+            image={siteImages.professionalNeckAssessment}
             secondary={siteImages.brandScrubsRehab}
             aspect="aspect-[5/4]"
             caption="Illustrative photos; pictured people are not identified as Medivue professionals."

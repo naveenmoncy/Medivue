@@ -60,7 +60,8 @@ export function PageHero({ eyebrow, title, description, crumb, parent, image, se
           </nav>
           <span aria-hidden="true" style={enterDelay(40)} className="mv-rule mv-enter mb-5" />
           <p style={enterDelay(80)} className="mv-eyebrow mv-enter mb-4 text-brand-primary">{eyebrow}</p>
-          <h1 style={enterDelay(120)} className="mv-enter text-[2.25rem] font-bold leading-[1.08] text-brand-primary sm:text-5xl lg:text-[3.35rem]">
+          {/* Below 360px the title steps down to 2rem so long words such as "Physiotherapist" fit. */}
+          <h1 style={enterDelay(120)} className="mv-enter text-[2.25rem] font-bold leading-[1.08] text-brand-primary max-[22.5rem]:text-[2rem] sm:text-5xl lg:text-[3.35rem]">
             <MarkedText text={title} />
           </h1>
           {description ? (

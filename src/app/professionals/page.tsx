@@ -37,7 +37,7 @@ export default function ProfessionalsPage() {
         eyebrow="Our Professionals"
         title="Our Healthcare Professionals"
         description="Physiotherapists, rehabilitation specialists, dietitians and nurses who work as one team around your recovery."
-        image={{ ...siteImages.neckShoulderAssessment, caption: "Illustrative photos; pictured people are not identified as Medivue professionals." }}
+        image={{ ...siteImages.professionalNeckAssessment, caption: "Illustrative photos; pictured people are not identified as Medivue professionals." }}
         secondaryImage={siteImages.brandScrubsRehab}
       />
 

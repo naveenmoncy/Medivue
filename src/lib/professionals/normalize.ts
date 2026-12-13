@@ -167,7 +167,9 @@ function readClinics(value: unknown): ProfessionalLink[] {
     const key = (slug ?? name ?? "").toLocaleLowerCase();
     if (!key) return undefined;
     const match = clinics.find((clinic) =>
-      [clinic.slug, clinic.name, clinic.city, clinic.city.split(",")[0]].some((candidate) => candidate.trim().toLocaleLowerCase() === key),
+      [clinic.slug, ...(clinic.previousSlugs ?? []), clinic.name, clinic.city, clinic.city.split(",")[0]].some(
+        (candidate) => candidate.trim().toLocaleLowerCase() === key,
+      ),
     );
     return match ? { name: match.displayName, slug: match.slug } : { name: humanize(name ?? key) };
   });

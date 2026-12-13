@@ -85,20 +85,6 @@ export function HeroSection() {
               className="mv-enter mv-hero-panel absolute bottom-0 left-0 h-[66%] w-[46%] sm:bottom-auto sm:top-[7%] sm:h-[80%] sm:w-[56%]"
             >
               <Image
-                src={siteImages.guidedStrengthExercise.src}
-                alt={siteImages.guidedStrengthExercise.alt}
-                fill
-                preload
-                sizes="(max-width: 1024px) 50vw, 30vw"
-                className="object-cover"
-                style={{ objectPosition: siteImages.guidedStrengthExercise.objectPosition }}
-              />
-            </div>
-            <div
-              style={enterDelay(300)}
-              className="mv-enter mv-hero-panel absolute right-0 top-0 h-[90%] w-[50%] sm:h-full sm:w-[55%] lg:w-[60%]"
-            >
-              <Image
                 src={siteImages.physioAssistedStretch.src}
                 alt={siteImages.physioAssistedStretch.alt}
                 fill
@@ -106,6 +92,20 @@ export function HeroSection() {
                 sizes="(max-width: 1024px) 50vw, 30vw"
                 className="object-cover"
                 style={{ objectPosition: siteImages.physioAssistedStretch.objectPosition }}
+              />
+            </div>
+            <div
+              style={enterDelay(300)}
+              className="mv-enter mv-hero-panel absolute right-0 top-0 h-[90%] w-[50%] sm:h-full sm:w-[55%] lg:w-[60%]"
+            >
+              <Image
+                src={siteImages.therapistGuidedArmStretch.src}
+                alt={siteImages.therapistGuidedArmStretch.alt}
+                fill
+                preload
+                sizes="(max-width: 1024px) 50vw, 30vw"
+                className="object-cover"
+                style={{ objectPosition: siteImages.therapistGuidedArmStretch.objectPosition }}
               />
             </div>
             <span aria-hidden="true" style={enterDelay(440)} className="mv-stroke mv-enter left-[9%] top-[5%] h-[22%] sm:left-[6%] sm:top-[14%] sm:h-[42%] lg:left-[10%] lg:h-[46%]" />

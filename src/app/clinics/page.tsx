@@ -26,7 +26,7 @@ export default function ClinicsPage() {
         eyebrow="Our Clinics"
         title="Find a Medivue Clinic"
         description={`${hasMultipleClinics ? "Medivue Physiotherapy clinics share one personalised, multidisciplinary approach." : "Personalised, multidisciplinary care at the Medivue Physiotherapy clinic."} Each clinic’s page lists its location and contact details; contact ${clinicReference} to confirm services and timings.`}
-        image={{ ...siteImages.clinicLegTreatment, caption: "Illustrative stock photos; not photographs of a Medivue clinic." }}
+        image={{ ...siteImages.clinicTreatmentRoom, caption: "Illustrative stock photos; not photographs of a Medivue clinic." }}
         secondaryImage={siteImages.clinicNeckAssessment}
       />
 

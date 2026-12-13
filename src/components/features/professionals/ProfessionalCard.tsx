@@ -54,8 +54,9 @@ export function ProfessionalCard({ professional, headingLevel: Heading = "h3" }:
         </span>
       ) : null}
 
-      <div className="flex items-start gap-4 px-5 pb-5 pt-8 sm:gap-5 sm:px-6">
-        <Link href={profileHref} tabIndex={-1} aria-hidden="true" className="w-20 shrink-0 sm:w-[6.5rem]">
+      {/* Below 360px a slightly smaller portrait and gap leave room for the discipline label. */}
+      <div className="flex items-start gap-4 px-5 pb-5 pt-8 max-[22.5rem]:gap-3 sm:gap-5 sm:px-6">
+        <Link href={profileHref} tabIndex={-1} aria-hidden="true" className="w-20 shrink-0 max-[22.5rem]:w-16 sm:w-[6.5rem]">
           <ProfessionalAvatar professional={professional} sizes="112px" />
         </Link>
         <div className={`min-w-0 flex-1 ${isSample ? "pr-12" : ""}`}>

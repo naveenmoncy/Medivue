@@ -14,6 +14,34 @@ export const siteImages = {
     alt: "A physiotherapist guiding a seated man through an assisted arm stretch in a bright clinic",
     objectPosition: "center 25%",
   },
+  // Added 13 December 2026 so the homepage banner, the /services, /clinics and /professionals headers
+  // and the homepage Professionals section no longer repeat the same therapist. Portrait 2:3.
+  therapistGuidedArmStretch: {
+    src: "/images/homepage/therapist-guided-arm-stretch.jpg",
+    alt: "A smiling therapist guiding a woman through an arm stretch as she sits on a treatment table",
+    objectPosition: "center 30%",
+  },
+  clinicTreatmentRoom: {
+    src: "/images/clinics/treatment-room-leg-stretch.jpg",
+    alt: "A physiotherapist stretching a patient's leg on a treatment table in a bright clinic room",
+    objectPosition: "center 40%",
+  },
+  professionalNeckAssessment: {
+    src: "/images/professionals/neck-assessment-in-clinic.jpg",
+    alt: "A clinician in scrubs gently assessing a woman's neck and posture",
+    objectPosition: "center 30%",
+  },
+  walkingFrameSupport: {
+    src: "/images/services/walking-frame-support.jpg",
+    alt: "A caregiver supporting an older woman who is walking with a walking frame",
+    objectPosition: "center 45%",
+  },
+  pictureCardActivity: {
+    src: "/images/services/picture-card-language-activity.jpg",
+    alt: "An adult holding up a picture card for a child during a table-top activity",
+    objectPosition: "center 40%",
+  },
+  // No longer displayed (replaced on 13 December 2026); the file stays in the project.
   guidedStrengthExercise: {
     src: "/images/homepage/guided-strength-exercise.jpg",
     alt: "A clinician guiding a woman through a light dumbbell exercise",
@@ -23,14 +51,17 @@ export const siteImages = {
     src: "/images/rehabilitation/table-exercise-guidance.jpg",
     alt: "A therapist guiding a woman through an arm exercise on a treatment table",
   },
+  // No longer displayed (replaced on 13 December 2026); the file stays in the project.
   clinicLegTreatment: {
     src: "/images/clinics/clinic-leg-treatment.jpg",
     alt: "A physiotherapist treating a patient's leg on a treatment table in a bright clinic room",
   },
+  // No longer displayed (replaced on 13 December 2026); the file stays in the project.
   neckShoulderAssessment: {
     src: "/images/rehabilitation/neck-shoulder-assessment.jpg",
     alt: "A physiotherapist assessing a seated man's neck and shoulder",
   },
+  // No longer displayed (replaced on 13 December 2026); the file stays in the project.
   seatedArmStretch: {
     src: "/images/rehabilitation/seated-arm-stretch.jpg",
     alt: "A physiotherapist helping a seated man stretch his arm and shoulder",

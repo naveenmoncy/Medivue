@@ -19,12 +19,15 @@ export interface ClinicCareOption {
 export interface Clinic {
   id: string;
   slug: string;
+  /** Earlier page addresses (slugs) of this clinic. next.config.ts redirects each one to the current
+      page, and professional records that still use one are matched to this clinic. */
+  previousSlugs?: string[];
   /** Full verified clinic name, shown only on the Contact page and the clinic's own page. */
   name: string;
   /** Name shown everywhere else (homepage, clinic directory, professionals, booking), without a location.
       Give each clinic a distinct one once there are several, so visitors can tell them apart. */
   displayName: string;
-  /** Town and state or region, e.g. "Pallikkal, Kerala". */
+  /** Town and state or region, e.g. "Pallickal, Kerala". */
   city: string;
   /** Country name as shown to visitors; the network is international, so every clinic states it. */
   country: string;
@@ -54,7 +57,7 @@ export interface Clinic {
 
 // Pending company approval: a neutral description that names the confirmed focus without
 // listing programmes the clinic has not confirmed.
-const pallikkalDescription =
+const pallickalDescription =
   "A Medivue Physiotherapy clinic of Medivue International Rehab Centre, with a particular focus on women’s health and wellness.";
 
 // Only company-confirmed clinics are listed here. Add a clinic only once the company confirms it;
@@ -63,13 +66,15 @@ const pallikkalDescription =
 // Street addresses, opening hours and map links are added as the company confirms them.
 export const clinics: Clinic[] = [
   {
-    id: "pallikkal",
-    slug: "pallikkal",
-    name: "Medivue Physiotherapy – Pallikkal",
+    id: "pallickal",
+    slug: "pallickal",
+    // "Pallikkal" was a misspelling, corrected on 13 December 2026.
+    previousSlugs: ["pallikkal"],
+    name: "Medivue Physiotherapy – Pallickal",
     displayName: "Medivue Physiotherapy",
-    city: "Pallikkal, Kerala",
+    city: "Pallickal, Kerala",
     country: "India",
-    description: pallikkalDescription,
+    description: pallickalDescription,
     availableServices: [],
     phone: siteConfig.phone,
     primaryFocus: "womens-health",
@@ -93,7 +98,7 @@ export const clinicVisitText = hasMultipleClinics
 /** How copy refers to where to call: "the clinic", or "the clinic nearest you" once there are several. */
 export const clinicReference = hasMultipleClinics ? "the clinic nearest you" : "the clinic";
 
-/** Full location line for the Contact and clinic pages: "Pallikkal, Kerala, India". */
+/** Full location line for the Contact and clinic pages: "Pallickal, Kerala, India". */
 export function clinicLocation(clinic: Clinic) {
   return [clinic.area, clinic.city, clinic.country].filter(Boolean).join(", ");
 }
