@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { AppointmentRequestForm } from "@/components/features/booking/AppointmentRequestForm";
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 interface BookingContextValue {
   openBooking: (options?: { returnFocus?: HTMLElement | null }) => void;
@@ -11,19 +12,6 @@ const BookingContext = createContext<BookingContextValue | null>(null);
 
 /** Null outside the provider, so booking buttons fall back to the /book-appointment page. */
 export const useBooking = () => useContext(BookingContext);
-
-function lockScroll() {
-  const root = document.documentElement;
-  const scrollbar = window.innerWidth - root.clientWidth;
-  root.style.overflow = "hidden";
-  // Keep the page from shifting sideways when its scrollbar disappears.
-  if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
-}
-
-function unlockScroll() {
-  document.documentElement.style.overflow = "";
-  document.body.style.paddingRight = "";
-}
 
 /**
  * One booking dialog for the whole site. Every booking button opens it through useBooking(); the

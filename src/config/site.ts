@@ -7,6 +7,10 @@ const links = {
   consultation: { label: "Online Consultation", href: "/online-consultation" },
   contact: { label: "Contact", href: "/contact" },
   resources: { label: "Health and Wellness Resources", href: "/resources" },
+  // The header's short label for the resources section (blog, events and the resources overview).
+  resourcesMenu: { label: "Resources", href: "/resources" },
+  blog: { label: "Patient Education Blog", href: "/blogs" },
+  events: { label: "Events", href: "/events" },
   appointment: { label: "Book Appointment", href: "/book-appointment" },
   faqs: { label: "FAQs", href: "/faqs" },
   privacy: { label: "Privacy Policy", href: "/privacy-policy" },
@@ -35,7 +39,8 @@ export const siteConfig = {
     whatsappUrl: null as string | null,
   },
   social: {
-    instagram: null as string | null,
+    // The official Instagram profile, confirmed by Medivue on 13 December 2026.
+    instagram: "https://www.instagram.com/medivu.e/" as string | null,
     facebook: null as string | null,
     linkedin: null as string | null,
   },
@@ -47,18 +52,26 @@ export const siteConfig = {
       links.clinics,
       links.professionals,
       links.consultation,
+      links.resourcesMenu,
       links.contact,
+    ],
+    /** The Resources menu in the header, in order. */
+    resourceLinks: [
+      { ...links.blog, description: "Articles on movement, recovery and healthy living" },
+      { ...links.events, description: "Workshops, awareness programmes and community events" },
+      { label: "All resources", href: links.resources.href, description: "Health and wellness topics from the Medivue team" },
     ],
     appointment: links.appointment,
   },
   footer: {
-    companyLinks: [links.about, links.professionals],
+    companyLinks: [links.about, links.professionals, links.events],
     serviceLinks,
     quickLinks: [
       links.clinics,
       links.consultation,
       links.appointment,
       links.resources,
+      links.blog,
       links.faqs,
       links.contact,
     ],

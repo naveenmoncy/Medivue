@@ -18,9 +18,13 @@ import { siteImages } from "@/data/images";
 import { reveal } from "@/lib/motion";
 import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 import { FocusTag } from "@/components/features/clinics/FocusTag";
+import { ClinicMediaSections } from "@/components/features/clinic-media/ClinicMediaSections";
+import type { ClinicMedia } from "@/lib/content/types";
 
 interface ClinicDetailTemplateProps {
   clinic: Clinic;
+  /** Video and gallery from the content provider; the sections are left out when a clinic has none. */
+  media?: ClinicMedia | null;
 }
 
 const linkClassName =
@@ -43,8 +47,9 @@ function missingContactLine(clinic: Clinic) {
 
 // A clinic's own page. Sections appear only when the clinic has confirmed content for them, so a
 // new clinic needs nothing but its data entry in src/data/clinics.ts:
-// banner → primary specialisation → services, care options and features → location and contact.
-export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
+// banner → primary specialisation → services, care options and features → video and gallery →
+// location and contact.
+export function ClinicDetailTemplate({ clinic, media }: ClinicDetailTemplateProps) {
   const serviceNames = new Set(services.map((service) => service.name));
   const availableServices = clinic.availableServices.filter((name) => serviceNames.has(name));
   const focus = clinic.primaryFocus ? getFocusArea(clinic.primaryFocus) : undefined;
@@ -198,6 +203,9 @@ export function ClinicDetailTemplate({ clinic }: ClinicDetailTemplateProps) {
           ) : null}
         </Container>
       </Section>
+
+      {/* Video and gallery, from the content provider */}
+      {media ? <ClinicMediaSections clinicName={clinic.name} media={media} /> : null}
 
       {/* F. Location and contact */}
       <Section tone="white" id="clinic-contact" className="scroll-mt-28">

@@ -4,6 +4,23 @@ All photographs below are illustrative stock images downloaded from Pexels and s
 
 The official site palette remains Medivue Blue `#0E5285`, Citrus Green `#94C000`, White Smoke `#F3F6F3`, White `#FFFFFF`, and Abyss Black `#242424` for text only. Photos were left natural. Bright rooms, neutral settings, and natural greenery harmonise with the palette without recolouring skin or clothing.
 
+## Patient education blog images (13 December 2026)
+
+The eight demonstration articles on `/blogs` reuse photos already in the project and recorded below; no new photos were downloaded. Each is captioned on the article page as an illustrative stock photo that does not show Medivue staff or patients. When an article is approved for publication, Medivue may keep or replace its photo.
+
+| Article (slug) | Photo (`src/data/images.ts` key and file) |
+| --- | --- |
+| `understanding-pcos-and-its-impact-on-womens-health` | `womensHealth`, `womens-health/health-consultation.jpg` |
+| `understanding-pelvic-floor-health` | `prenatalExercise`, `womens-health/prenatal-exercise-ball.jpg` |
+| `common-causes-of-lower-back-pain` | `legRehabilitation`, `rehabilitation/leg-rehabilitation.jpg` |
+| `why-posture-matters-for-your-spine` | `postureGuidance` (new key), `areas-of-care/womens-wellness-posture-guidance.jpg`, which was kept but not displayed since 10 December 2026 |
+| `understanding-neurological-rehabilitation` | `areaNeurological`, `areas-of-care/neurological-balance-practice.jpg` |
+| `the-importance-of-strength-and-mobility-training` | `guidedStrengthExercise`, `homepage/guided-strength-exercise.jpg` (no longer used in the homepage banner) |
+| `building-sustainable-healthy-eating-habits` | `nutrition`, `weight-management/nutrition-consultation.jpg` |
+| `maintaining-mobility-and-independence-as-we-age` | `elderCare`, `services/elder-care-arm-exercise.jpg` |
+
+Events have no photos: each demonstration event shows a branded poster drawn from its details, so no photo implies that an event took place. The Pallickal clinic gallery and video show labelled placeholders until Medivue supplies genuine clinic photographs and footage; stock photos are not used for them.
+
 ## Image refresh (13 December 2026)
 
 This is the current record. Where it differs from the "Website use" columns in the older sections below, this section is correct.

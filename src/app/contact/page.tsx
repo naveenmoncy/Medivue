@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/features/contact/ContactForm";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { IconTile } from "@/components/ui/IconTile";
+import { IconTile, type IconComponent } from "@/components/ui/IconTile";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { siteConfig } from "@/config/site";
@@ -12,6 +12,8 @@ import { clinicLocation, clinics, phoneHref } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
 import { siteImages } from "@/data/images";
 import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
+import { InstagramIcon } from "@/components/features/instagram/InstagramIcon";
+import { instagramProfile } from "@/lib/content/instagram-config";
 
 export const metadata: Metadata = {
   title: "Contact Us | Medivue",
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
 interface ContactChannel {
   title: string;
   text: string;
-  Icon: LucideIcon;
+  Icon: LucideIcon | IconComponent;
   action: { label: string; href: string; external?: boolean };
 }
 
@@ -38,6 +40,14 @@ const channels: ContactChannel[] = [
         text: "Contact Medivue through its verified WhatsApp channel.",
         Icon: MessageCircle,
         action: { label: "Open WhatsApp", href: siteConfig.contact.whatsappUrl, external: true },
+      }]
+    : []),
+  ...(siteConfig.social.instagram
+    ? [{
+        title: "Instagram",
+        text: "Follow Medivue’s official Instagram profile for news, health tips and updates.",
+        Icon: InstagramIcon,
+        action: { label: `@${instagramProfile.handle}`, href: instagramProfile.url, external: true },
       }]
     : []),
   ...(siteConfig.contact.email
@@ -85,6 +95,7 @@ export default function ContactPage() {
                   className="mt-5 inline-flex min-h-10 items-center break-all font-heading text-base font-bold text-brand-primary underline-offset-4 hover:underline"
                 >
                   {action.label}
+                  {action.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                 </a>
               </li>
             ))}

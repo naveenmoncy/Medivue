@@ -10,7 +10,8 @@
 - Phase 7 – Online Consultation: Frontend implementation and browser/static validation complete. Production build validation remains pending because of the unresolved Windows `.next` EPERM failure.
 - Phase 8 – Customer Engagement and Supporting Features: Frontend implementation complete; company and legal review items remain before public launch.
 - Phase 9 – Final Frontend Testing and Refinement: In progress. The route inventory, four-width responsive browser pass, appointment and consultation previews, clinic PIN checker, and supporting pages were reviewed. Final lint and TypeScript checks are pending. Production build remains blocked by the known Windows `.next/server/app/` EPERM issue and was not retried.
-- Phase 10: Backend and ERP Integration, only after company permission.
+- Phase 10 – Content Features and ERP-Ready Architecture (December 2026): Frontend complete with demonstration content. Added `/events` and `/events/[slug]`, `/blogs` and `/blogs/[slug]` (search, categories, sharing, medical disclaimer), the homepage testimonials section with a Google Reviews panel and empty state, the homepage Instagram section (approved post embeds, list empty for now) with footer and Contact links, and the Pallickal clinic video and gallery placeholders with a keyboard-accessible lightbox. All content flows through the provider in `src/lib/content/`; demonstration content is labelled and kept out of search engines. No ERP code was written: `docs/ERP_CONTENT_INTEGRATION.md` lists what the ERP must supply. Pending: ERP documentation and access, real events, clinician-reviewed articles and named authors, consented testimonials, the Google Reviews link, approved Instagram post URLs, and genuine clinic photographs and video.
+- Backend and ERP Integration: only after company permission.
 - Phase 11: Future business expansions.
 
 ## Deferred

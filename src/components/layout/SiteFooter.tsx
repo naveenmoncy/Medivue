@@ -4,12 +4,14 @@ import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { MedivueLogo } from "@/components/layout/MedivueLogo";
 import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
+import { InstagramIcon } from "@/components/features/instagram/InstagramIcon";
 
+// Only profiles Medivue has confirmed are listed (src/config/site.ts). Those without a glyph show their name.
 const socialLinks = [
-  { label: "Instagram", href: siteConfig.social.instagram },
-  { label: "Facebook", href: siteConfig.social.facebook },
-  { label: "LinkedIn", href: siteConfig.social.linkedin },
-].filter((link): link is { label: string; href: string } => Boolean(link.href));
+  { label: "Instagram", href: siteConfig.social.instagram, Icon: InstagramIcon },
+  { label: "Facebook", href: siteConfig.social.facebook, Icon: undefined },
+  { label: "LinkedIn", href: siteConfig.social.linkedin, Icon: undefined },
+].filter((link): link is typeof link & { href: string } => Boolean(link.href));
 
 const footerLinkClassName =
   "text-sm text-white/70 transition-colors hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary";
@@ -54,16 +56,16 @@ export function SiteFooter() {
             <p className="mv-eyebrow mt-3 whitespace-nowrap text-[0.62rem] tracking-[0.2em] text-brand-secondary lg:max-xl:tracking-[0.1em]">Every step back to life.</p>
             {socialLinks.length > 0 ? (
               <ul className="mt-5 flex items-center gap-3" aria-label="Social media">
-                {socialLinks.map(({ label, href }) => (
+                {socialLinks.map(({ label, href, Icon }) => (
                   <li key={label}>
                     <a
                       href={href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={label}
-                      className="inline-flex size-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-brand-secondary hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary"
+                      aria-label={`Medivue on ${label} (opens in a new tab)`}
+                      className={`inline-flex h-11 min-w-11 items-center justify-center rounded-full border border-white/25 text-white/85 transition-colors hover:border-brand-secondary hover:text-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary ${Icon ? "" : "px-4 text-xs font-semibold"}`}
                     >
-                      {label}
+                      {Icon ? <Icon size={20} /> : label}
                     </a>
                   </li>
                 ))}

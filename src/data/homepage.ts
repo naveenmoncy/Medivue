@@ -35,11 +35,5 @@ export const careSteps: CareStep[] = [
   },
 ];
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  service?: string;
-}
-
-// Keep this empty until Medivue approves real patient stories for publication.
-export const testimonials: Testimonial[] = [];
+// Patient testimonials moved to the content provider on 13 December 2026: see src/data/demo-testimonials.ts
+// and src/lib/content/api.ts.

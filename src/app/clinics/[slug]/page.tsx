@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ClinicDetailTemplate } from "@/components/features/clinics/ClinicDetailTemplate";
 import { Container } from "@/components/ui/Container";
 import { getClinicBySlug } from "@/data/clinics";
+import { getClinicMedia } from "@/lib/content/api";
 
 interface ClinicPageProps {
   params: Promise<{ slug: string }>;
@@ -40,7 +41,8 @@ async function ClinicDetailContent({ params }: ClinicPageProps) {
 
   if (!clinic) notFound();
 
-  return <ClinicDetailTemplate clinic={clinic} />;
+  const media = await getClinicMedia(clinic.slug);
+  return <ClinicDetailTemplate clinic={clinic} media={media} />;
 }
 
 function ClinicPageSkeleton() {

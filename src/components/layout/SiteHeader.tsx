@@ -13,12 +13,20 @@ import { servicePillars } from "@/data/brand";
 import { services } from "@/data/services";
 
 const navLinks = siteConfig.navigation.links;
+const resourceLinks = siteConfig.navigation.resourceLinks;
+const RESOURCES_HREF = "/resources";
 
 /** "Your Partner in Recovery." and "Your Partner in Life.", set either side of a Citrus Green dot. */
 const taglineParts = brandMessaging.tagline.split(". ").map((part, index, all) => (index < all.length - 1 ? `${part}.` : part));
 
 function isActive(pathname: string, href: string) {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+}
+
+/** The Resources item covers the blog and events as well as the resources page itself. */
+function isNavItemActive(pathname: string, href: string) {
+  if (href === RESOURCES_HREF) return [RESOURCES_HREF, ...resourceLinks.map((link) => link.href)].some((item) => isActive(pathname, item));
+  return isActive(pathname, href);
 }
 
 function RoutePathname({ children }: { children: (pathname: string) => React.ReactNode }) {
@@ -88,12 +96,38 @@ function ServicesMenu({ pathname }: { pathname: string }) {
   );
 }
 
+function ResourcesMenu({ pathname }: { pathname: string }) {
+  return (
+    <div className="invisible absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+      <div className="mv-card p-4 shadow-[0_28px_70px_-28px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]">
+        <ul className="space-y-0.5">
+          {resourceLinks.map((link) => {
+            const current = isActive(pathname, link.href);
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`block rounded-xl px-3.5 py-3 transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-brand-primary ${current ? "bg-brand-soft" : ""}`}
+                >
+                  <span className="font-heading text-sm font-bold text-brand-primary">{link.label}</span>
+                  <span className="mt-0.5 block text-xs leading-5 text-brand-muted">{link.description}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <ul className="flex items-center gap-4 xl:gap-7">
+    <ul className="flex items-center gap-2.5 xl:gap-5">
       {navLinks.map((link) => {
-        const active = isActive(pathname, link.href);
-        const hasMenu = link.href === "/services";
+        const active = isNavItemActive(pathname, link.href);
+        const hasMenu = link.href === "/services" || link.href === RESOURCES_HREF;
         // The logo already leads home, so the Home link waits for the roomier xl header.
         const isHome = link.href === "/";
         return (
@@ -101,14 +135,15 @@ function DesktopNav({ pathname }: { pathname: string }) {
             <Link
               href={link.href}
               aria-current={active ? "page" : undefined}
-              className={`relative inline-flex items-center whitespace-nowrap py-2 font-heading text-[0.68rem] font-semibold uppercase tracking-[0.1em] transition-colors xl:text-[0.72rem] xl:tracking-[0.16em] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-brand-secondary after:transition-transform hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary ${active ? "text-brand-primary after:scale-x-100" : "text-brand-text after:scale-x-0 hover:after:scale-x-100"}`}
+              className={`relative inline-flex items-center whitespace-nowrap py-2 font-heading text-[0.68rem] font-semibold uppercase tracking-[0.08em] transition-colors xl:text-[0.72rem] xl:tracking-[0.14em] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-brand-secondary after:transition-transform hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary ${active ? "text-brand-primary after:scale-x-100" : "text-brand-text after:scale-x-0 hover:after:scale-x-100"}`}
             >
               {link.label}
               {hasMenu ? (
                 <ChevronDown aria-hidden="true" size={13} className="ml-1 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
               ) : null}
             </Link>
-            {hasMenu ? <ServicesMenu pathname={pathname} /> : null}
+            {link.href === "/services" ? <ServicesMenu pathname={pathname} /> : null}
+            {link.href === RESOURCES_HREF ? <ResourcesMenu pathname={pathname} /> : null}
           </li>
         );
       })}
@@ -147,7 +182,7 @@ function MobileDrawer({
         <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-5 py-4">
           <ul className="space-y-1">
             {navLinks.map((link) => {
-              const active = isActive(pathname, link.href);
+              const active = isNavItemActive(pathname, link.href);
               return (
                 <li key={link.href}>
                   <Link
@@ -179,6 +214,27 @@ function MobileDrawer({
                           </li>
                         );
                       })}
+                    </ul>
+                  ) : null}
+                  {link.href === RESOURCES_HREF ? (
+                    <ul className="mb-2 mt-1 space-y-0.5 pl-5">
+                      {resourceLinks
+                        .filter((item) => item.href !== RESOURCES_HREF)
+                        .map((item) => {
+                          const current = isActive(pathname, item.href);
+                          return (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                onClick={onClose}
+                                aria-current={current ? "page" : undefined}
+                                className={`relative flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-brand-primary ${current ? "bg-brand-soft text-brand-primary before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-brand-secondary" : "text-brand-muted hover:bg-brand-soft hover:text-brand-primary"}`}
+                              >
+                                {item.label}
+                              </Link>
+                            </li>
+                          );
+                        })}
                     </ul>
                   ) : null}
                 </li>
@@ -290,7 +346,7 @@ export function SiteHeader() {
           <MedivueLogo />
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-10">
+        <nav aria-label="Main navigation" className="hidden items-center gap-3 lg:flex xl:gap-8">
           <WithPathname>{(pathname) => <DesktopNav pathname={pathname} />}</WithPathname>
           <BookingTrigger variant="secondary" className="lg:max-xl:px-4 lg:max-xl:tracking-[0.12em]">
             {siteConfig.navigation.appointment.label}

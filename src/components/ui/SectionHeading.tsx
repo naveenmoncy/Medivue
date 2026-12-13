@@ -14,6 +14,8 @@ interface SectionHeadingProps {
   uppercase?: boolean;
   /** Draw the slanted green marker under the title's last word, as in the homepage banner. */
   marked?: boolean;
+  /** Id for the heading element, for a section's aria-labelledby. */
+  id?: string;
 }
 
 export function SectionHeading({
@@ -26,6 +28,7 @@ export function SectionHeading({
   tone = "light",
   uppercase = false,
   marked = true,
+  id,
 }: SectionHeadingProps) {
   const Heading = level;
   const onDark = tone === "dark";
@@ -40,6 +43,7 @@ export function SectionHeading({
         </p>
       ) : null}
       <Heading
+        id={id}
         className={`font-bold leading-[1.12] ${uppercase ? "text-[1.75rem] uppercase tracking-[0.04em] sm:text-4xl lg:text-[2.5rem]" : "text-[1.9rem] sm:text-4xl lg:text-[2.75rem]"} ${onDark ? "text-brand-white" : "text-brand-primary"}`}
       >
         {marked ? <MarkedText text={title} light={onDark} /> : title}

@@ -1,4 +1,7 @@
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+
+/** A lucide icon, or a custom glyph that takes the same basic props (e.g. the Instagram glyph). */
+export type IconComponent = ComponentType<{ size?: number; strokeWidth?: number; className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
 type IconTileTone = "primary" | "soft" | "secondary" | "white";
 type IconTileSize = "sm" | "md" | "lg";
@@ -18,7 +21,7 @@ const sizes: Record<IconTileSize, { box: string; icon: number }> = {
 };
 
 interface IconTileProps {
-  Icon: LucideIcon;
+  Icon: IconComponent;
   tone?: IconTileTone;
   size?: IconTileSize;
   className?: string;

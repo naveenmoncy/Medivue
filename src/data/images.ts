@@ -185,6 +185,13 @@ export const siteImages = {
     alt: "A trainer checking a woman's technique as she lifts light dumbbells beside a bright window",
     objectPosition: "center 35%",
   },
+  // Formerly the Pallickal women's health feature (replaced on 10 December 2026); since 13 December 2026
+  // the featured image of the demonstration posture article.
+  postureGuidance: {
+    src: "/images/areas-of-care/womens-wellness-posture-guidance.jpg",
+    alt: "A trainer guiding a woman's standing posture in a bright exercise studio",
+    objectPosition: "center 30%",
+  },
   // Women's health in a treatment room, for the clinic page's women's health feature. Shown whole in
   // a rounded frame: the woman's head reaches the photo's left edge.
   womensHealthAssessment: {

@@ -4,9 +4,12 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { MotionProvider } from "@/components/layout/MotionProvider";
 import { BookingProvider } from "@/components/features/booking/BookingProvider";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Set from MEDIVUE_SITE_URL once the production domain is confirmed (src/lib/seo.ts).
+  ...(siteUrl ? { metadataBase: siteUrl } : {}),
   title: "Medivue | Your Partner in Recovery. Your Partner in Life.",
   description: "Your Partner in Recovery. Your Partner in Life.",
 };
