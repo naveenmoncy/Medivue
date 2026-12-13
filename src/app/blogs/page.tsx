@@ -13,21 +13,15 @@ import { ArticleCard } from "@/components/features/blogs/ArticleCard";
 import { FeaturedArticle } from "@/components/features/blogs/FeaturedArticle";
 import { MedicalDisclaimer } from "@/components/features/blogs/MedicalDisclaimer";
 import { getArticlesOverview } from "@/lib/content/api";
-import { canonical, demoRobots, openGraph } from "@/lib/seo";
+import { demoRobots, pageMetadata } from "@/lib/seo/metadata";
 
-const title = "Patient Education Blog | Medivue";
-const description = "Clear, practical articles on women’s health, back pain, posture, rehabilitation, fitness, nutrition and healthy ageing from Medivue.";
+const title = "Patient Education Blog";
+const description = "Clear, practical articles on women’s health, back pain, posture, rehabilitation, fitness, nutrition and healthy ageing from Medivue International.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { source } = await getArticlesOverview();
-  return {
-    title,
-    description,
-    openGraph: openGraph({ title, description, path: "/blogs" }),
-    alternates: canonical("/blogs"),
-    // Demonstration articles are never offered to search engines.
-    ...(source === "demo" ? { robots: demoRobots } : {}),
-  };
+  // Demonstration articles are never offered to search engines.
+  return pageMetadata({ title, description, path: "/blogs", robots: source === "demo" ? demoRobots : undefined });
 }
 
 export default async function BlogsPage() {

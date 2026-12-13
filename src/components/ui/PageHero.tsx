@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Building2, ChevronRight, House, MonitorSmartphone } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
-import { MarkedText } from "@/components/ui/MarkedText";
+import { fitTitleStyle, MarkedText } from "@/components/ui/MarkedText";
 import { SlantedMedia, type SlantedMediaImage } from "@/components/ui/SlantedMedia";
 import { brandMessaging } from "@/data/brand";
 import { enterDelay } from "@/lib/motion";
@@ -36,7 +36,7 @@ export function PageHero({ eyebrow, title, description, crumb, parent, image, se
     <section className="relative isolate overflow-hidden bg-brand-white">
       <div aria-hidden="true" className="mv-watermark absolute inset-0 -z-10" />
       <Container className={`grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:pb-20 lg:pt-16 ${image || aside ? "lg:grid-cols-[1.1fr_0.9fr] lg:gap-14" : ""}`}>
-        <div className="max-w-3xl">
+        <div className="mv-fit max-w-3xl">
           <nav aria-label="Breadcrumb" className="mv-enter mb-8">
             <ol className="mv-eyebrow flex flex-wrap items-center gap-1.5 text-[0.62rem] text-brand-muted">
               <li>
@@ -60,8 +60,10 @@ export function PageHero({ eyebrow, title, description, crumb, parent, image, se
           </nav>
           <span aria-hidden="true" style={enterDelay(40)} className="mv-rule mv-enter mb-5" />
           <p style={enterDelay(80)} className="mv-eyebrow mv-enter mb-4 text-brand-primary">{eyebrow}</p>
-          {/* Below 360px the title steps down to 2rem so long words such as "Physiotherapist" fit. */}
-          <h1 style={enterDelay(120)} className="mv-enter text-[2.25rem] font-bold leading-[1.08] text-brand-primary max-[22.5rem]:text-[2rem] sm:text-5xl lg:text-[3.35rem]">
+          <h1
+            style={{ ...enterDelay(120), ...fitTitleStyle(title) }}
+            className="mv-enter mv-fit-title text-[length:min(2.25rem,var(--mv-fit))] font-bold leading-[1.08] text-brand-primary sm:text-[length:min(3rem,var(--mv-fit))] lg:text-[length:min(3.35rem,var(--mv-fit))]"
+          >
             <MarkedText text={title} />
           </h1>
           {description ? (

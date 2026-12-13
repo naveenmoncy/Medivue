@@ -11,6 +11,10 @@ const retiredClinicSlugs = ["trivandrum", "varkala"];
 // with each clinic's `previousSlugs` in src/data/clinics.ts.
 const renamedClinicSlugs = [{ from: "pallikkal", to: "pallickal" }];
 
+// Areas We Serve pages whose address changed (same misspelling). The live site already redirects
+// /locations/pallikkal, so the redirect is kept.
+const renamedAreaSlugs = [{ from: "pallikkal", to: "pallickal" }];
+
 const nextConfig: NextConfig = {
   // Development only. A phone or tablet opens the dev server at this computer's network address
   // (for example 192.168.1.33:3001). Next.js blocks that origin by default, so the page never
@@ -24,6 +28,11 @@ const nextConfig: NextConfig = {
       ...renamedClinicSlugs.map(({ from, to }) => ({
         source: `/clinics/${from}`,
         destination: `/clinics/${to}`,
+        permanent: true,
+      })),
+      ...renamedAreaSlugs.map(({ from, to }) => ({
+        source: `/locations/${from}`,
+        destination: `/locations/${to}`,
         permanent: true,
       })),
       ...retiredClinicSlugs.map((slug) => ({

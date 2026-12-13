@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ProfessionalProfile } from "@/components/features/professionals/ProfessionalProfile";
 import { Container } from "@/components/ui/Container";
 import { getProfessional } from "@/lib/professionals/api";
+import { hiddenRobots, pageMetadata } from "@/lib/seo/metadata";
 
 // Profiles come from the Medivue API, so there is no fixed list to prerender: each profile is
 // rendered on its first visit from the cached API data (see src/lib/professionals/api.ts).
@@ -18,19 +19,22 @@ export async function generateMetadata({ params }: ProfessionalPageProps): Promi
 
   if (!professional) {
     return {
-      title: "Healthcare Professional | Medivue",
-      description: "Learn about Medivue’s healthcare professionals and explore the services they support.",
+      title: "Healthcare Professional",
+      description: "Learn about Medivue International’s healthcare professionals and explore the services they support.",
+      robots: hiddenRobots,
     };
   }
 
   const role = professional.designation ?? professional.discipline;
-  return {
-    title: `${professional.name}${role ? `, ${role}` : ""} | Medivue`,
+  return pageMetadata({
+    title: `${professional.name}${role ? `, ${role}` : ""}`,
     description:
       professional.summary ??
-      `Profile of ${professional.name}${role ? `, ${role}` : ""} at Medivue: specialisations, qualifications, languages and clinics.`,
-    ...(professional.isSample ? { robots: { index: false, follow: false } } : {}),
-  };
+      `Profile of ${professional.name}${role ? `, ${role}` : ""} at Medivue International: specialisations, qualifications, languages and clinics.`,
+    path: `/professionals/${professional.slug}`,
+    // Sample profiles are placeholders and never offered to search engines.
+    robots: professional.isSample ? hiddenRobots : undefined,
+  });
 }
 
 export default function ProfessionalPage({ params }: ProfessionalPageProps) {

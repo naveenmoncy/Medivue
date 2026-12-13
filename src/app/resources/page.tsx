@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpenCheck, CalendarDays, Newspaper } from "lucide-react";
@@ -13,10 +14,11 @@ import { reveal } from "@/lib/motion";
 import { siteImages } from "@/data/images";
 import { getArticlesOverview } from "@/lib/content/api";
 
-export const metadata: Metadata = {
-  title: "Health and Wellness Resources | Medivue",
-  description: "Patient education articles, events and health and wellness topics from Medivue.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Health and Wellness Resources",
+  description: "Patient education articles, events and health and wellness topics from Medivue International.",
+  path: "/resources",
+});
 
 export default async function ResourcesPage() {
   const { articles, source } = await getArticlesOverview();

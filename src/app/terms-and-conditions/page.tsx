@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { LegalDocument, type LegalSection } from "@/components/features/legal/LegalDocument";
 import { PageHero } from "@/components/ui/PageHero";
 
-export const metadata: Metadata = {
-  title: "Terms and Conditions | Medivue",
+export const metadata: Metadata = pageMetadata({
+  title: "Terms and Conditions",
   description: "Preliminary website terms for review by Medivue management and legal advisers.",
-};
+  path: "/terms-and-conditions",
+});
 
 const termsSections: LegalSection[] = [
   {

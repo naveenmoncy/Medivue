@@ -43,9 +43,12 @@ function WithPathname({ children }: { children: (pathname: string) => React.Reac
   );
 }
 
+// The panel opens from the Services item rightwards, offset by its own padding so the Programmes
+// heading lines up with the word Services. Centred on the item, the 46rem panel ran off the left edge
+// of the screen between 1024px and 1280px, where Services sits close to the logo.
 function ServicesMenu({ pathname }: { pathname: string }) {
   return (
-    <div className="invisible absolute left-1/2 top-full z-50 w-[46rem] -translate-x-1/2 translate-y-2 pt-4 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+    <div className="invisible absolute -left-7 top-full z-50 w-[46rem] translate-y-2 pt-4 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
       <div className="grid grid-cols-[1.15fr_0.85fr] gap-8 mv-card p-7 shadow-[0_28px_70px_-28px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]">
         <div>
           <p className="mv-eyebrow text-[0.62rem] text-brand-primary">Programmes</p>

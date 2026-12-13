@@ -26,7 +26,7 @@ export function HeroSection() {
           <div className="relative z-10">
             <span aria-hidden="true" className="mv-rule mv-enter mb-5" />
             <p style={enterDelay(40)} className="mv-eyebrow mv-enter mb-4 text-[0.62rem] text-brand-primary sm:text-xs">
-              {siteConfig.company}
+              {siteConfig.name}
             </p>
             <h1
               style={enterDelay(100)}

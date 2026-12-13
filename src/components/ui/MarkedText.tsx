@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 interface MarkedTextProps {
   text: string;
   /** Use the thin underline version of the marker, for white text on blue. */
@@ -21,4 +23,11 @@ export function MarkedText({ text, light = false }: MarkedTextProps) {
       <span className={markClassName}>{trimmed.slice(splitAt + 1)}</span>
     </>
   );
+}
+
+/** Style for a `.mv-fit-title` heading: the letter count of the title's longest word, so the
+ *  title can scale down on narrow screens just enough for that word to fit (see globals.css). */
+export function fitTitleStyle(text: string): CSSProperties {
+  const longestWord = Math.max(0, ...text.split(/\s+/).map((word) => word.length));
+  return { "--mv-title-chars": String(longestWord) } as CSSProperties;
 }

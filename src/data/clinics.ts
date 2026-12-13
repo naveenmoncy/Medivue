@@ -58,7 +58,7 @@ export interface Clinic {
 // Pending company approval: a neutral description that names the confirmed focus without
 // listing programmes the clinic has not confirmed.
 const pallickalDescription =
-  "A Medivue Physiotherapy clinic of Medivue International Rehab Centre, with a particular focus on women’s health and wellness.";
+  "A Medivue Physiotherapy clinic of Medivue International, with a particular focus on women’s health and wellness.";
 
 // Only company-confirmed clinics are listed here. Add a clinic only once the company confirms it;
 // the site's wording adapts to the number of clinics on its own.
@@ -88,7 +88,9 @@ export function isConfirmed(item: { status: VerificationStatus }) {
 }
 
 /** Switches site copy between singular and plural wording as clinics are added. */
-export const hasMultipleClinics = clinics.length > 1;
+// Medivue runs several clinics; only company-confirmed ones are listed here, so copy always uses the
+// plural wording and never presents one clinic as the company's base.
+export const hasMultipleClinics = true;
 
 /** One-line invitation to visit, without naming a location. */
 export const clinicVisitText = hasMultipleClinics

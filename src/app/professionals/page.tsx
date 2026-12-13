@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Award, GraduationCap, Languages, Stethoscope, type LucideIcon } from "lucide-react";
@@ -17,11 +18,12 @@ import { getProfessionals } from "@/lib/professionals/api";
 import type { Professional } from "@/lib/professionals/types";
 import { reveal } from "@/lib/motion";
 
-export const metadata: Metadata = {
-  title: "Our Healthcare Professionals | Medivue",
+export const metadata: Metadata = pageMetadata({
+  title: "Our Healthcare Professionals",
   description:
-    "Learn about Medivue’s healthcare professionals and explore the services they support.",
-};
+    "Meet the healthcare professionals of Medivue International: qualifications, specialisations, languages and ways to consult.",
+  path: "/professionals",
+});
 
 const profileFields: { title: string; text: string; Icon: LucideIcon }[] = [
   { title: "Qualifications", text: "Verified degrees, registrations and training.", Icon: GraduationCap },

@@ -23,7 +23,7 @@ export function FaqList({ items, numbered = true, className = "" }: FaqListProps
                 {String(index + 1).padStart(2, "0")}
               </span>
             ) : null}
-            <span className="flex-1 font-heading text-base font-bold leading-snug text-brand-primary sm:text-lg">{item.question}</span>
+            <span className="min-w-0 flex-1 font-heading [overflow-wrap:anywhere] text-base font-bold leading-snug text-brand-primary sm:text-lg">{item.question}</span>
             <span
               aria-hidden="true"
               className="grid size-8 shrink-0 place-items-center rounded-full border border-brand-border text-brand-primary transition-all group-hover:border-brand-bridge group-open:rotate-45 group-open:border-brand-secondary group-open:bg-brand-secondary group-open:text-brand-primary"

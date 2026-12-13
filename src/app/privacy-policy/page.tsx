@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { LegalDocument, type LegalSection } from "@/components/features/legal/LegalDocument";
 import { PageHero } from "@/components/ui/PageHero";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Medivue",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description: "Preliminary website privacy information for review by Medivue management and legal advisers.",
-};
+  path: "/privacy-policy",
+});
 
 const policySections: LegalSection[] = [
   {
@@ -26,7 +28,7 @@ const policySections: LegalSection[] = [
   },
   {
     title: "External links and resources",
-    paragraphs: ["The site may link to third-party websites. Their content and privacy practices are managed by those providers. The current site also references Google Fonts stylesheets; the implications of external font requests should be reviewed by Medivue before publication of a final policy."],
+    paragraphs: ["The site may link to third-party websites. Their content and privacy practices are managed by those providers. The website's fonts are served from the website itself, so viewing its pages does not send requests to third-party font services."],
   },
   {
     title: "Future website integrations",

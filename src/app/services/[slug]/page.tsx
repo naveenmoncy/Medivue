@@ -2,12 +2,21 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { ServicePageTemplate } from "@/components/features/services/ServicePageTemplate";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getServiceBySlug, services } from "@/data/services";
 import { Container } from "@/components/ui/Container";
+import { businessRegion } from "@/config/seo";
+import { hiddenRobots, pageMetadata } from "@/lib/seo/metadata";
+import { breadcrumbSchema, schemaGraph, serviceSchema } from "@/lib/seo/schema";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
 }
+
+// Unknown slugs must answer with a real 404. Requiring the complete page to be static makes the first
+// visit to an unlisted slug wait for its render instead of streaming the fallback shell first (which
+// would lock the status at 200), so notFound() still sets the status. See ensureStatic in the Next.js docs.
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
@@ -18,16 +27,14 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const service = getServiceBySlug(slug);
 
   if (!service) {
-    return {
-      title: "Healthcare Service | Medivue",
-      description: "Explore healthcare and wellness services with Medivue.",
-    };
+    return { title: "Service not found", description: "Physiotherapy, rehabilitation and wellness services from Medivue International.", robots: hiddenRobots };
   }
 
-  return {
-    title: `${service.name} | Medivue Healthcare & Wellness`,
-    description: service.description,
-  };
+  return pageMetadata({
+    title: `${service.name} in ${businessRegion.state}`,
+    description: `${service.description} From Medivue International in ${businessRegion.state}; the team confirms where and how it can be offered.`,
+    path: service.href,
+  });
 }
 
 export default function ServiceDetailPage({ params }: ServicePageProps) {
@@ -44,7 +51,20 @@ async function ServiceDetailContent({ params }: ServicePageProps) {
 
   if (!service) notFound();
 
-  return <ServicePageTemplate service={service} />;
+  return (
+    <>
+      <JsonLd
+        data={schemaGraph(
+          serviceSchema(service),
+          breadcrumbSchema([
+            { name: "Services", path: "/services" },
+            { name: service.name, path: service.href },
+          ]),
+        )}
+      />
+      <ServicePageTemplate service={service} />
+    </>
+  );
 }
 
 function ServicePageSkeleton() {

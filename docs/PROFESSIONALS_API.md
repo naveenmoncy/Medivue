@@ -96,7 +96,7 @@ Only `name` is required. Every other field is optional and simply left off the p
 | `specialisations` | string[] | Chips on the card (first three) and the profile (all). Searchable. |
 | `conditionsTreated` | string[] | Profile list. Searchable. |
 | `services` | string[] | Website service slugs, linked to the service pages: `physiotherapy`, `occupational-therapy`, `speech-and-language-therapy`, `nutrition-and-dietetics`, `home-nursing`, `elder-care`. Service names also match. |
-| `clinics` | string[] | Website clinic slugs, linked to the clinic pages. Today the only confirmed clinic is `pallickal`; slugs for future clinics come from `src/data/clinics.ts` as each one is added. Other values are shown as plain text. Drives the clinic filter. |
+| `clinics` | string[] | Website clinic slugs, linked to the clinic pages. Clinic slugs come from `src/data/clinics.ts`, e.g. `pallickal` (the earlier spelling `pallikkal` is still accepted). Other values are shown as plain text. Drives the clinic filter. |
 | `consultationModes` | string[] | Any of `clinic`, `home`, `online`. Drives the "type of visit" filter. |
 | `languages` | string[] | Card and profile. Searchable. |
 | `availability` | string | Free text on the profile. |

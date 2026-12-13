@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { MarkedText } from "@/components/ui/MarkedText";
+import { fitTitleStyle, MarkedText } from "@/components/ui/MarkedText";
 import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
 interface CtaBandProps {
@@ -27,10 +27,13 @@ export function CtaBand({
       <div className="mv-band-diagonal mv-gradient-cta relative isolate overflow-hidden pb-16 pt-24 text-brand-white sm:pb-20 lg:pt-32">
         <div aria-hidden="true" className="mv-watermark-light absolute inset-0 -z-10" />
         <Container className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
-          <div data-reveal="up" suppressHydrationWarning>
+          <div data-reveal="up" suppressHydrationWarning className="mv-fit">
             <span aria-hidden="true" className="mv-rule mb-5" />
             <p className="mv-eyebrow text-brand-secondary">{eyebrow}</p>
-            <h2 className="mt-4 text-3xl font-bold uppercase leading-[1.12] tracking-[0.04em] sm:text-4xl lg:text-[2.75rem]">
+            <h2
+              style={fitTitleStyle(title)}
+              className="mv-fit-title mt-4 text-[length:min(1.875rem,var(--mv-fit))] font-bold uppercase leading-[1.12] tracking-[0.04em] [--mv-char-em:0.82] sm:text-[length:min(2.25rem,var(--mv-fit))] lg:text-[length:min(2.75rem,var(--mv-fit))]"
+            >
               <MarkedText text={title} light />
             </h2>
             {description ? (

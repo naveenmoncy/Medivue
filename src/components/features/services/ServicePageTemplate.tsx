@@ -27,7 +27,7 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
   return (
     <>
       <PageHero
-        eyebrow="Medivue Healthcare Service"
+        eyebrow="Medivue International"
         crumb={name}
         parent={{ label: "Services", href: "/services" }}
         title={name}

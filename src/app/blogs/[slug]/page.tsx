@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { ArticleTemplate } from "@/components/features/blogs/ArticleTemplate";
 import { getArticle, getArticlesOverview, getRelatedArticles } from "@/lib/content/api";
-import { canonical, demoRobots, openGraph } from "@/lib/seo";
+import { demoRobots, hiddenRobots, pageMetadata } from "@/lib/seo/metadata";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -12,6 +12,11 @@ interface ArticlePageProps {
 
 // Cache Components needs at least one entry; with no articles the placeholder slug simply 404s.
 const NO_ARTICLES = "__no-articles__";
+
+// Unknown slugs must answer with a real 404. Requiring the complete page to be static makes the first
+// visit to an unlisted slug wait for its render instead of streaming the fallback shell first (which
+// would lock the status at 200), so notFound() still sets the status. See ensureStatic in the Next.js docs.
+export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
   const { articles } = await getArticlesOverview();
@@ -23,27 +28,24 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = await getArticle(slug);
 
   if (!article) {
-    return { title: "Article | Medivue", description: "Patient education articles from Medivue." };
+    return { title: "Article not found", description: "Patient education articles from Medivue International.", robots: hiddenRobots };
   }
 
-  const title = `${article.title} | Medivue Blog`;
-  return {
-    title,
+  const { image } = article;
+  return pageMetadata({
+    title: article.title,
     description: article.excerpt,
-    authors: article.author.isPlaceholder ? undefined : [{ name: article.author.name }],
-    openGraph: openGraph({
-      title,
-      description: article.excerpt,
-      path: `/blogs/${article.slug}`,
-      type: "article",
-      image: article.image,
+    path: `/blogs/${article.slug}`,
+    image: image ? { url: image.src, alt: image.alt, width: image.width, height: image.height } : undefined,
+    article: {
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt,
       section: article.category.name,
-    }),
-    alternates: canonical(`/blogs/${article.slug}`),
-    ...(article.isDemo ? { robots: demoRobots } : {}),
-  };
+      authors: article.author.isPlaceholder ? undefined : [article.author.name],
+    },
+    // Demonstration articles are never offered to search engines.
+    robots: article.isDemo ? demoRobots : undefined,
+  });
 }
 
 export default function ArticlePage({ params }: ArticlePageProps) {

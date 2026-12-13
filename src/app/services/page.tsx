@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, House, MonitorSmartphone, type LucideIcon } from "lucide-react";
@@ -17,11 +18,12 @@ import { services } from "@/data/services";
 import { reveal } from "@/lib/motion";
 import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 
-export const metadata: Metadata = {
-  title: "Our Healthcare Services | Medivue",
+export const metadata: Metadata = pageMetadata({
+  title: "Our Healthcare Services in Kerala",
   description:
-    "Explore Medivue’s healthcare and wellness services, including physiotherapy, occupational therapy, home nursing, and more.",
-};
+    "Physiotherapy, occupational therapy, speech and language therapy, nutrition, home nursing and elder care from Medivue International: at Medivue Physiotherapy clinics, at home for selected services, or online where suitable.",
+  path: "/services",
+});
 
 const careSettings: { title: string; text: string; href: string; linkLabel: string; Icon: LucideIcon }[] = [
   { title: "Clinic-based care", text: clinicVisitText, href: "/clinics", linkLabel: hasMultipleClinics ? "Our clinics" : "Our clinic", Icon: Building2 },
@@ -33,7 +35,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Medivue Healthcare & Wellness"
+        eyebrow="Medivue International"
         crumb="Services"
         title="Our Healthcare Services"
         description={brandMessaging.positioning}

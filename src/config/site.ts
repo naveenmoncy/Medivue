@@ -3,6 +3,7 @@ const links = {
   about: { label: "About", href: "/about" },
   services: { label: "Services", href: "/services" },
   clinics: { label: "Clinics", href: "/clinics" },
+  locations: { label: "Areas We Serve", href: "/locations" },
   professionals: { label: "Professionals", href: "/professionals" },
   consultation: { label: "Online Consultation", href: "/online-consultation" },
   contact: { label: "Contact", href: "/contact" },
@@ -28,8 +29,12 @@ export const serviceLinks = [
 
 // The website speaks for the company; individual clinics live in src/data/clinics.ts.
 export const siteConfig = {
-  name: "Medivue",
-  company: "Medivue International Rehab Centre",
+  /** The global website brand. */
+  name: "Medivue International",
+  /** The legal company name, for copyright, legal pages and structured data. */
+  company: "Medivue International Rehab Centre Pvt. Ltd.",
+  /** The general display name of Medivue clinics; each clinic adds its place, e.g. "Medivue Physiotherapy – Pallickal". */
+  clinicBrand: "Medivue Physiotherapy",
   description: "Your Partner in Recovery. Your Partner in Life.",
   phone: "+91 77365 00313",
   phoneHref: "tel:+917736500313",
@@ -68,6 +73,7 @@ export const siteConfig = {
     serviceLinks,
     quickLinks: [
       links.clinics,
+      links.locations,
       links.consultation,
       links.appointment,
       links.resources,

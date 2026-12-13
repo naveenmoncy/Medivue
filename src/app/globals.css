@@ -39,10 +39,11 @@
   --mv-slant: 12deg;
   --mv-slant-tan: 0.2126;
   /* Official fonts: Moirest (headings) and Euphemia UCAS (body). Their licensed files have not been supplied yet,
-     so these two variables hold temporary stand-ins: Source Sans 3 and Montserrat, loaded in src/app/layout.tsx.
-     They are not approved replacements. To switch, see "Switching to the official fonts" in docs/BRAND_GUIDELINES.md. */
-  --font-body-brand: "Source Sans 3", Arial, sans-serif;
-  --font-heading-brand: "Montserrat", "Century Gothic", Futura, sans-serif;
+     so these two variables hold temporary stand-ins: Source Sans 3 and Montserrat, self-hosted through next/font
+     in src/app/layout.tsx, which sets --font-source-sans and --font-montserrat on <html>. They are not approved
+     replacements. To switch, see "Switching to the official fonts" in docs/BRAND_GUIDELINES.md. */
+  --font-body-brand: var(--font-source-sans), "Source Sans 3", Arial, sans-serif;
+  --font-heading-brand: var(--font-montserrat), "Montserrat", "Century Gothic", Futura, sans-serif;
 }
 
 @theme inline {
@@ -209,6 +210,22 @@
     bottom: -0.02em;
     height: 0.14em;
     background: var(--color-secondary);
+  }
+
+  /* Big titles that must fit a phone screen. A long single word, such as the place name
+     "Thiruvananthapuram", cannot wrap, so at full size it widened its column past the screen and
+     the section cut off the title, text and buttons. .mv-fit makes the column measure its own width
+     instead of growing to its longest word; .mv-fit-title gives the title --mv-fit, the largest size
+     at which that word (its length in --mv-title-chars, from fitTitleStyle) still fits the column.
+     Titles use min(their normal size, --mv-fit), so a title that already fits keeps its size.
+     --mv-char-em is the average letter width in em; spaced capitals need a larger value. */
+  .mv-fit {
+    container-type: inline-size;
+  }
+
+  .mv-fit-title {
+    --mv-fit: max(1rem, calc(100cqi / (var(--mv-title-chars, 1) * var(--mv-char-em, 0.66))));
+    overflow-wrap: break-word;
   }
 
   /* Blue-to-green sweep for thin accents: rules, strokes, card tabs. */

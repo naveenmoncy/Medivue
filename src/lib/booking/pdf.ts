@@ -305,7 +305,7 @@ function drawHeader(current: PdfPage, logo: { name: string; ratio: number } | nu
   const tagline = brandMessaging.tagline.toUpperCase();
   const taglineWidth = textWidth(tagline, "F2", 7, 1.1);
   current.text(tagline, page.width - margin - taglineWidth, 70, "F2", 7, color.blue, 1.1);
-  const company = siteConfig.company;
+  const company = siteConfig.name; // the brand; the legal company name is in the footer
   current.text(company, page.width - margin - textWidth(company, "F1", 8.5), 84, "F1", 8.5, color.muted);
 
   current.slant(margin, 112, 22, 5, color.green);

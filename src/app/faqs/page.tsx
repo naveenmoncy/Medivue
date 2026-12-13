@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Container } from "@/components/ui/Container";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { FaqList } from "@/components/ui/FaqList";
 import { Notice } from "@/components/ui/Notice";
 import { PageHero } from "@/components/ui/PageHero";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, faqSchema, schemaGraph } from "@/lib/seo/schema";
 import { Section } from "@/components/ui/Section";
 import { faqCategories } from "@/data/faqs";
 import { reveal } from "@/lib/motion";
 import { siteImages } from "@/data/images";
 
-export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Medivue",
-  description: "Answers to common questions about Medivue services, clinics, appointments and online consultations.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Frequently Asked Questions",
+  description:
+    "Answers about Medivue International and Medivue Physiotherapy clinics: services, areas served, home visits, appointments and online consultations.",
+  path: "/faqs",
+});
 
 export default function FAQsPage() {
   return (
     <>
+      <JsonLd data={schemaGraph(faqSchema(faqCategories.flatMap((category) => category.questions)), breadcrumbSchema([{ name: "FAQs", path: "/faqs" }]))} />
       <PageHero
         eyebrow="Help and information"
         crumb="FAQs"

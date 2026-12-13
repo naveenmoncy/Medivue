@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Container } from "@/components/ui/Container";
 import { EventDetail } from "@/components/features/events/EventDetail";
 import { getEvent, getEventsOverview, getOtherEvents } from "@/lib/content/api";
-import { canonical, demoRobots, openGraph } from "@/lib/seo";
+import { demoRobots, hiddenRobots, pageMetadata } from "@/lib/seo/metadata";
 
 interface EventPageProps {
   params: Promise<{ slug: string }>;
@@ -12,6 +12,11 @@ interface EventPageProps {
 
 // Cache Components needs at least one entry; with no events the placeholder slug simply 404s.
 const NO_EVENTS = "__no-events__";
+
+// Unknown slugs must answer with a real 404. Requiring the complete page to be static makes the first
+// visit to an unlisted slug wait for its render instead of streaming the fallback shell first (which
+// would lock the status at 200), so notFound() still sets the status. See ensureStatic in the Next.js docs.
+export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
   const { upcoming, past } = await getEventsOverview();
@@ -24,17 +29,18 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
   const event = await getEvent(slug);
 
   if (!event) {
-    return { title: "Event | Medivue", description: "Events and workshops from Medivue." };
+    return { title: "Event not found", description: "Events and workshops from Medivue International.", robots: hiddenRobots };
   }
 
-  const title = `${event.title} | Medivue Events`;
-  return {
-    title,
+  const { image } = event;
+  return pageMetadata({
+    title: event.title,
     description: event.summary,
-    openGraph: openGraph({ title, description: event.summary, path: `/events/${event.slug}`, image: event.image }),
-    alternates: canonical(`/events/${event.slug}`),
-    ...(event.isDemo ? { robots: demoRobots } : {}),
-  };
+    path: `/events/${event.slug}`,
+    image: image ? { url: image.src, alt: image.alt, width: image.width, height: image.height } : undefined,
+    // Demonstration events are never offered to search engines.
+    robots: event.isDemo ? demoRobots : undefined,
+  });
 }
 
 export default function EventPage({ params }: EventPageProps) {

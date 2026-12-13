@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { ArrowRight, Building2, HeartPulse, House, Layers, MonitorSmartphone, ShieldCheck, type LucideIcon } from "lucide-react";
 import { aboutContent } from "@/data/about";
@@ -7,6 +8,8 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { IconTile } from "@/components/ui/IconTile";
 import { MarkedText } from "@/components/ui/MarkedText";
 import { PageHero } from "@/components/ui/PageHero";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, schemaGraph } from "@/lib/seo/schema";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SlantedMedia } from "@/components/ui/SlantedMedia";
@@ -16,10 +19,12 @@ import { siteImages } from "@/data/images";
 import { clinicReference, clinicVisitText, hasMultipleClinics } from "@/data/clinics";
 import { reveal } from "@/lib/motion";
 
-export const metadata: Metadata = {
-  title: "About Medivue | Your Partner in Recovery",
-  description: aboutContent.introduction,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About Medivue International",
+  description:
+    "Medivue International, the healthcare brand of Medivue International Rehab Centre Pvt. Ltd., runs Medivue Physiotherapy clinics in Kerala with a personalised, multidisciplinary approach.",
+  path: "/about",
+});
 
 const positioningLines = aboutContent.positioning
   .split(".")
@@ -33,15 +38,16 @@ const careSettings: { title: string; text: string; href: string; Icon: LucideIco
 ];
 
 const facts: { label: string; value: string; href?: string; Icon: LucideIcon }[] = [
-  { label: "Company", value: siteConfig.company, Icon: Building2 },
+  { label: "Company", value: siteConfig.company, Icon: ShieldCheck },
   { label: "Programmes", value: `${servicePillars.length} programme areas`, href: "/services", Icon: Layers },
   { label: "Ways to receive care", value: "Clinic · Home · Online", href: "/services", Icon: HeartPulse },
-  { label: "Managed by", value: siteConfig.managedBy, Icon: ShieldCheck },
+  { label: "Clinics", value: siteConfig.clinicBrand, href: "/clinics", Icon: Building2 },
 ];
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={schemaGraph(breadcrumbSchema([{ name: "About", path: "/about" }]))} />
       <PageHero
         eyebrow="About Medivue"
         title={aboutContent.tagline}
@@ -149,7 +155,7 @@ export default function AboutPage() {
               align="left"
               subtitle="Medivue at a glance"
               title="One group, one approach"
-              description={`${hasMultipleClinics ? "Medivue Physiotherapy clinics share" : "Medivue Physiotherapy shares"} one approach and one team behind every programme. Contact ${clinicReference} to confirm the services available.`}
+              description={`${hasMultipleClinics ? "Medivue Physiotherapy clinics share" : "Medivue International shares"} one approach and one team behind every programme. Contact ${clinicReference} to confirm the services available.`}
             />
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {facts.map(({ label, value, href, Icon }, index) => (

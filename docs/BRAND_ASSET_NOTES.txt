@@ -1,6 +1,10 @@
 Medivue brand assets extracted from the PDFs supplied in this conversation.
 
 Files:
+- public/images/medivue-logo.png (current, 2026-12-10): the Medivue International lockup (AV mark above MEDIVUE INTERNATIONAL) supplied by the company as a 2000x2000 image, trimmed to the artwork (1400x983, opaque white background). The AV mark alone is the site icon (src/app/icon.png, apple-icon.png, favicon.ico). It replaces the earlier MEDIVUE PHYSIOTHERAPY lockup below.
+  Provenance (2026-12-13): the logo, favicon.ico, icon.png and apple-icon.png were copied byte for byte from the company repository (azzaar/Medivue, commit 515eb03; the same files run on the live www.medivue.life). Git object ids: medivue-logo.png abdeb04, favicon.ico a5e0084, icon.png f6d7219, apple-icon.png f266411. The favicon replaced the default Next.js icon this site still had.
+- public/images/medivue-av-mark.png (2026-12-13): a byte-for-byte copy of src/app/icon.png (the AV mark on a white 512x512 square, git object f6d7219, identical to the company file). MedivueLogo crops its white margin and sets MEDIVUE INTERNATIONAL beneath it as text, because the supplied lockup is unreadable at header size. The company deleted an older public/assets/logo-mark.png in commit 48da2cf (2026-12-09), so it is not used.
+- public/images/medivue-physiotherapy-logo.png: the previous MEDIVUE PHYSIOTHERAPY lockup (transparent, 973x660), kept unused for possible clinic materials.
 - medivue-logo-full-lockup-transparent.png: Full AV + MEDIVUE + PHYSIOTHERAPY logo lockup, cropped from MEDIVUE FONT, COLOR, SCRUBS, VC.pdf page 1.
 - photos/*: Illustrative photographs cropped from Brochure.pdf page 2 and MEDIVUE FONT, COLOR, SCRUBS, VC.pdf page 3.
 

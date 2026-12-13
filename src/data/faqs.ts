@@ -1,4 +1,5 @@
 import { clinicReference, hasMultipleClinics } from "@/data/clinics";
+import { serviceAreaSentence } from "@/data/locations";
 
 export interface FAQItem {
   question: string;
@@ -10,13 +11,59 @@ export interface FAQCategory {
   questions: FAQItem[];
 }
 
+/** Where the clinics are and where the team goes; the homepage, the FAQ page and the structured data all use these. */
+export const locationFaqs: FAQItem[] = [
+  {
+    question: "Where are the Medivue Physiotherapy clinics?",
+    answer: "Medivue International runs Medivue Physiotherapy clinics in Kerala. The Our Clinics page lists each clinic with its location and contact details, and the team suggests the most convenient one when you call.",
+  },
+  {
+    question: "Which areas do you cover for home visits?",
+    answer: `Selected services may be provided at home in parts of Thiruvananthapuram and Kollam districts, including ${serviceAreaSentence}. Coverage depends on the service and the locality, so the team confirms it when you call.`,
+  },
+  {
+    question: "Which places does Medivue serve?",
+    answer: `${serviceAreaSentence}: through clinic visits, with home visits for selected services and online consultations where available. Areas We Serve has a page for each place.`,
+  },
+];
+
+/** The questions answered on the homepage: location, coverage, conditions, booking, referrals, online care and language. */
+export const homeFaqs: FAQItem[] = [
+  locationFaqs[0],
+  locationFaqs[1],
+  {
+    question: "What conditions does Medivue treat?",
+    answer:
+      "Back, neck and shoulder pain; knee, hip and heel pain; sports injuries; recovery after surgery or a fracture; movement and balance problems after a stroke or other neurological conditions; women’s health concerns such as pelvic health, pregnancy and postnatal recovery, PCOS and menopause; and weight, fitness and healthy-ageing goals.",
+  },
+  {
+    question: "How do I book an appointment?",
+    answer:
+      "Call Medivue to book. You can also prepare an appointment request on this website, but online requests are not yet connected to the booking desk, so please call to arrange your appointment. Every appointment is confirmed by the Medivue team by phone, including the professional, the setting and the time.",
+  },
+  {
+    question: "Do I need a doctor’s referral?",
+    answer:
+      "You can contact Medivue without a referral. If you have a referral, scan reports or a discharge summary, bring them along: they help the team plan your care, and the team advises if a doctor’s review is needed first.",
+  },
+  {
+    question: "Do you offer online consultations?",
+    answer:
+      "Yes, where it is suitable. Many first conversations, exercise reviews and follow-ups can happen online. The team arranges a time by phone and advises when an in-person assessment is needed instead.",
+  },
+  {
+    question: "Which languages does the team speak?",
+    answer: "Malayalam and English.",
+  },
+];
+
 export const faqCategories: FAQCategory[] = [
   {
     title: "General Information",
     questions: [
       {
         question: "What is Medivue?",
-        answer: "Medivue International Rehab Centre Pvt. Ltd. is a physiotherapy and rehabilitation group. Medivue Physiotherapy brings together physiotherapy, rehabilitation, women’s health and fitness programmes under one personalised, multidisciplinary approach.",
+        answer: "Medivue International is the healthcare and rehabilitation brand of Medivue International Rehab Centre Pvt. Ltd. Its Medivue Physiotherapy clinics bring together physiotherapy, rehabilitation, women’s health and fitness programmes under one personalised, multidisciplinary approach.",
       },
       {
         question: "How do I know which service is right for me?",
@@ -36,6 +83,10 @@ export const faqCategories: FAQCategory[] = [
         answer: `${hasMultipleClinics ? "Programmes vary by clinic. " : ""}Contact ${clinicReference} to confirm which services are offered there.`,
       },
     ],
+  },
+  {
+    title: "Locations and Areas Served",
+    questions: locationFaqs,
   },
   {
     title: "Homecare and Clinics",

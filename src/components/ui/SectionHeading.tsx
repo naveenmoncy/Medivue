@@ -1,4 +1,4 @@
-import { MarkedText } from "@/components/ui/MarkedText";
+import { fitTitleStyle, MarkedText } from "@/components/ui/MarkedText";
 
 interface SectionHeadingProps {
   title: string;
@@ -35,7 +35,7 @@ export function SectionHeading({
   const centered = align === "center";
 
   return (
-    <div data-reveal="up" suppressHydrationWarning className={`max-w-3xl ${centered ? "mx-auto text-center" : "text-left"}`}>
+    <div data-reveal="up" suppressHydrationWarning className={`mv-fit w-full max-w-3xl ${centered ? "mx-auto text-center" : "text-left"}`}>
       <span aria-hidden="true" className={`mv-rule mb-5 ${centered ? "mx-auto" : ""}`} />
       {subtitle ? (
         <p className={`mv-eyebrow mb-4 ${onDark ? "text-brand-secondary" : "text-brand-primary"}`}>
@@ -44,7 +44,8 @@ export function SectionHeading({
       ) : null}
       <Heading
         id={id}
-        className={`font-bold leading-[1.12] ${uppercase ? "text-[1.75rem] uppercase tracking-[0.04em] sm:text-4xl lg:text-[2.5rem]" : "text-[1.9rem] sm:text-4xl lg:text-[2.75rem]"} ${onDark ? "text-brand-white" : "text-brand-primary"}`}
+        style={fitTitleStyle(title)}
+        className={`mv-fit-title font-bold leading-[1.12] ${uppercase ? "text-[length:min(1.75rem,var(--mv-fit))] uppercase tracking-[0.04em] [--mv-char-em:0.82] sm:text-[length:min(2.25rem,var(--mv-fit))] lg:text-[length:min(2.5rem,var(--mv-fit))]" : "text-[length:min(1.9rem,var(--mv-fit))] sm:text-[length:min(2.25rem,var(--mv-fit))] lg:text-[length:min(2.75rem,var(--mv-fit))]"} ${onDark ? "text-brand-white" : "text-brand-primary"}`}
       >
         {marked ? <MarkedText text={title} light={onDark} /> : title}
       </Heading>

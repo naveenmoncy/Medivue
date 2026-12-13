@@ -2,12 +2,24 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ClinicDetailTemplate } from "@/components/features/clinics/ClinicDetailTemplate";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
-import { getClinicBySlug } from "@/data/clinics";
+import { clinics, getClinicBySlug } from "@/data/clinics";
 import { getClinicMedia } from "@/lib/content/api";
+import { hiddenRobots, pageMetadata } from "@/lib/seo/metadata";
+import { breadcrumbSchema, clinicSchema, schemaGraph } from "@/lib/seo/schema";
 
 interface ClinicPageProps {
   params: Promise<{ slug: string }>;
+}
+
+// Unknown slugs must answer with a real 404. Requiring the complete page to be static makes the first
+// visit to an unlisted slug wait for its render instead of streaming the fallback shell first (which
+// would lock the status at 200), so notFound() still sets the status. See ensureStatic in the Next.js docs.
+export const ensureStatic = "navigation";
+
+export function generateStaticParams() {
+  return clinics.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: ClinicPageProps): Promise<Metadata> {
@@ -15,16 +27,14 @@ export async function generateMetadata({ params }: ClinicPageProps): Promise<Met
   const clinic = getClinicBySlug(slug);
 
   if (!clinic) {
-    return {
-      title: "Clinic Information | Medivue",
-      description: "Explore verified clinic information from Medivue.",
-    };
+    return { title: "Clinic not found", description: "Medivue Physiotherapy clinic information from Medivue International.", robots: hiddenRobots };
   }
 
-  return {
-    title: `${clinic.name} | Medivue Clinics`,
-    description: clinic.description || `Clinic information for ${clinic.name} in ${clinic.city}.`,
-  };
+  return pageMetadata({
+    title: clinic.name,
+    description: `${clinic.description ?? "A Medivue Physiotherapy clinic of Medivue International."} Location in ${clinic.city}, contact details and how to book.`,
+    path: `/clinics/${clinic.slug}`,
+  });
 }
 
 export default function ClinicDetailPage({ params }: ClinicPageProps) {
@@ -41,8 +51,22 @@ async function ClinicDetailContent({ params }: ClinicPageProps) {
 
   if (!clinic) notFound();
 
+  // Clinic video and gallery from the content provider (Phase 10); null when there is none.
   const media = await getClinicMedia(clinic.slug);
-  return <ClinicDetailTemplate clinic={clinic} media={media} />;
+  return (
+    <>
+      <JsonLd
+        data={schemaGraph(
+          clinicSchema(clinic),
+          breadcrumbSchema([
+            { name: "Our Clinics", path: "/clinics" },
+            { name: clinic.name, path: `/clinics/${clinic.slug}` },
+          ]),
+        )}
+      />
+      <ClinicDetailTemplate clinic={clinic} media={media} />
+    </>
+  );
 }
 
 function ClinicPageSkeleton() {

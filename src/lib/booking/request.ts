@@ -70,8 +70,9 @@ export interface AppointmentRequestResult {
 }
 
 /**
- * Requests stay in preview mode until Medivue supplies the documentation for its approved ERP API.
- * Switch this to "live" only together with a real implementation in submitAppointmentRequest.
+ * Requests stay in preview mode until Medivue confirms the Servio booking endpoint, required fields,
+ * authentication, a test environment and the privacy and consent wording (docs/SERVIO_BOOKING_INTEGRATION.md).
+ * Switch this to "live" only together with a real, server-side implementation in submitAppointmentRequest.
  */
 export function getSubmissionMode(): "preview" | "live" {
   return "preview";
@@ -83,6 +84,7 @@ export async function submitAppointmentRequest(payload: AppointmentRequestPayloa
     await new Promise((resolve) => setTimeout(resolve, 500));
     return { status: "preview", submittedAt: new Date(payload.submittedAt) };
   }
-  // Connect Medivue's approved ERP endpoint here once its API documentation is supplied.
+  // Connect Medivue's confirmed Servio endpoint here, through the website's own server (see the doc above).
+  // Never call a company system from the browser, and never send test bookings to production.
   throw new Error("Online appointment requests are not connected yet.");
 }

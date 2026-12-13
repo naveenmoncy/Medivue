@@ -48,7 +48,7 @@ export function SiteFooter() {
       <Container className="py-14 sm:py-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-8">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <Link href="/" aria-label="Medivue home" className="inline-flex rounded-md bg-brand-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary">
+            <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-flex rounded-md bg-brand-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-secondary">
               <MedivueLogo className="w-24 sm:w-28" />
             </Link>
             <p className="mt-5 max-w-xs font-heading text-lg font-semibold leading-snug text-brand-white">{siteConfig.description}</p>
@@ -98,7 +98,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {siteConfig.name}. All rights reserved.</p>
+          {/* The company name already ends in "Ltd.", so no second full stop is added after it. */}
+          <p>© {siteConfig.company.replace(/\.$/, "")}. All rights reserved.</p>
           <nav aria-label="Legal links" className="flex flex-wrap gap-x-5 gap-y-2">
             {siteConfig.footer.legalLinks.map((link) => (
               <Link key={link.href} href={link.href} className="transition-colors hover:text-brand-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-secondary">

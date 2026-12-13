@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Building2, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { Button } from "@/components/ui/Button";
@@ -15,10 +16,12 @@ import { BookingTrigger } from "@/components/features/booking/BookingTrigger";
 import { InstagramIcon } from "@/components/features/instagram/InstagramIcon";
 import { instagramProfile } from "@/lib/content/instagram-config";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Medivue",
-  description: "Contact Medivue about healthcare services, clinic information, or care options.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us",
+  description:
+    "Call Medivue International to book physiotherapy or rehabilitation, or to ask about a home visit or an online consultation. Phone number and clinic details.",
+  path: "/contact",
+});
 
 interface ContactChannel {
   title: string;
@@ -133,7 +136,7 @@ export default function ContactPage() {
               <p className="mv-eyebrow text-brand-secondary">Company information</p>
               <h2 className="mt-3 text-2xl font-bold leading-snug text-brand-white">We’re ready to help you find the right next step.</h2>
               <p className="mt-4 text-sm leading-6 text-brand-white/80">
-                Contact {siteConfig.managedBy} about service information, appointment requests or clinic visits.
+                Contact {siteConfig.name} about service information, appointment requests or clinic visits.
               </p>
               <BookingTrigger variant="secondary" className="mt-6">
                 Request an Appointment

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Building2 } from "lucide-react";
 import { ClinicDirectory } from "@/components/features/clinics/ClinicDirectory";
 import { HomecareAvailabilityChecker } from "@/components/features/clinics/HomecareAvailabilityChecker";
@@ -13,11 +14,12 @@ import { PageHero } from "@/components/ui/PageHero";
 /** Search and service filters only help once there are several clinics to choose between. */
 const MIN_CLINICS_FOR_FILTERS = 4;
 
-export const metadata: Metadata = {
-  title: "Our Clinics | Medivue Healthcare & Wellness",
+export const metadata: Metadata = pageMetadata({
+  title: "Our Physiotherapy Clinics in Kerala",
   description:
-    "Explore Medivue clinic locations and learn about the healthcare services offered through our clinics.",
-};
+    "Medivue Physiotherapy clinics in Kerala, run by Medivue International: clinic locations, contact details and the services each clinic offers.",
+  path: "/clinics",
+});
 
 export default function ClinicsPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ArrowRight, CheckCircle2, Clock3, Globe2, MessageCircle, ShieldCheck } from "lucide-react";
 import { BookingFormCard } from "@/components/features/booking/BookingPageForm";
 import { Button } from "@/components/ui/Button";
@@ -16,10 +17,12 @@ import { siteImages } from "@/data/images";
 import { services } from "@/data/services";
 import { reveal } from "@/lib/motion";
 
-export const metadata: Metadata = {
-  title: "Online Consultation | Medivue",
-  description: "Online physiotherapy and rehabilitation guidance from Medivue, wherever you are.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Online Physiotherapy Consultation in Kerala",
+  description:
+    "Online physiotherapy and rehabilitation guidance from Medivue International, where it is suitable: first conversations, exercise reviews and follow-ups, arranged by phone.",
+  path: "/online-consultation",
+});
 
 const journeySteps = [
   { title: "Select your consultation area", description: "Choose the healthcare area you would like to discuss." },

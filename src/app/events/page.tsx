@@ -12,21 +12,15 @@ import { EventCard } from "@/components/features/events/EventCard";
 import { EventPoster } from "@/components/features/events/EventPoster";
 import { getEventsOverview } from "@/lib/content/api";
 import type { ScheduledEvent } from "@/lib/content/types";
-import { canonical, demoRobots, openGraph } from "@/lib/seo";
+import { demoRobots, pageMetadata } from "@/lib/seo/metadata";
 
-const title = "Events and Workshops | Medivue";
-const description = "Health awareness programmes, practical workshops and community events from Medivue International Rehab Centre.";
+const title = "Events and Workshops";
+const description = "Health awareness programmes, practical workshops and community events from Medivue International.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { source } = await getEventsOverview();
-  return {
-    title,
-    description,
-    openGraph: openGraph({ title, description, path: "/events" }),
-    alternates: canonical("/events"),
-    // Demonstration events are never offered to search engines.
-    ...(source === "demo" ? { robots: demoRobots } : {}),
-  };
+  // Demonstration events are never offered to search engines.
+  return pageMetadata({ title, description, path: "/events", robots: source === "demo" ? demoRobots : undefined });
 }
 
 const toItem = (event: ScheduledEvent): CollectionItem => ({
